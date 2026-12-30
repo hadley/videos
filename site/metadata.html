@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metadata review</title>
+<style>
+body{background:#f8f8f4;color:#192f2b;font:14px system-ui;margin:3%}
+a{color:#175a48;font-weight:600}h1{font:42px Georgia;margin:22px 0}
+input,select,button{font:inherit;color:inherit;border:1px solid #ced6cf;background:white;padding:8px;border-radius:6px}
+button{background:#175a48;color:white;cursor:pointer}div{overflow:auto;margin-top:18px;max-height:75vh}
+table{border-collapse:collapse;background:white;width:100%}th,td{padding:10px;text-align:left;border-bottom:1px solid #dde3de;vertical-align:top}
+th{position:sticky;top:0;background:#e7ede8}td input{width:100%;box-sizing:border-box}
+small{display:block;margin:5px;color:#68756d}td:first-child{min-width:245px}td:nth-child(2){min-width:260px}td:nth-child(3){min-width:145px}td:nth-child(4){min-width:185px}td:last-child{min-width:175px}
+</style>
+<a href="../index.html">← Recording review</a>
+<h1>Metadata review</h1>
+<input id="query" type="search" placeholder="Search recordings">
+<select id="filter"><option>All recordings</option><option>Flagged</option><option>Edited</option></select>
+<button id="export">Export overrides.csv</button>
+<span id="count"></span>
+<p>Edits save in this browser. Save the export in data/overrides.csv to apply it on the next normalization run.</p>
+<div><table><thead><tr><th>Original title</th><th>Title / participants</th><th>Date / published</th><th>Event / year</th><th>Type / seconds</th><th>Notes / slides</th></tr></thead><tbody></tbody></table></div>
+<script src="recordings.js"></script>
+<script>
+const key='metadata-edits-v1'
+const edits=JSON.parse(localStorage.getItem(key)||'{}')
+const groups=[['title','participants'],['date','published'],['event','event_year'],['type','duration'],['notes','slides_url']]
+const query=document.querySelector('#query')
+const filter=document.querySelector('#filter')
+const count=document.querySelector('#count')
+function draw(){
+ const body=document.querySelector('tbody')
+ body.replaceChildren()
+ for(const item of recordings){
+  const row={...item,...edits[item.url]}
+  if(!Object.values(row).join(' ').toLowerCase().includes(query.value.toLowerCase()))continue
+  if(filter.selectedIndex===1&&!row.notes)continue
+  if(filter.selectedIndex===2&&!edits[row.url])continue
+  const tr=body.insertRow()
+  const source=tr.insertCell()
+  for(const [url,label] of [[row.url,row.original],[row.alternate_url,'Alternate'],[row.slides_url,'Slides']]){
+   if(!/^https?:/.test(url))continue
+   const a=document.createElement('a')
+   a.href=url
+   a.target='_blank'
+   a.textContent=label
+   source.append(a,document.createElement('br'))
+  }
+  for(const fields of groups){
+   const cell=tr.insertCell()
+   for(const name of fields){
+    const input=document.createElement('input')
+    input.value=row[name]
+    input.placeholder=input.title=name
+    input.oninput=()=>{
+     const change=edits[row.url]??={}
+     change[name]=input.value
+     if(input.value===item[name])delete change[name]
+     if(!Object.keys(change).length)delete edits[row.url]
+     localStorage.setItem(key,JSON.stringify(edits))
+    }
+    cell.append(input)
+   }
+  }
+ }
+ count.textContent=body.rows.length+' recordings'
+}
+query.oninput=filter.onchange=draw
+document.getElementById('export').onclick=()=>{
+ const rows=[['url','field','value']]
+ for(const [url,fields] of Object.entries(edits)){
+  for(const [field,value] of Object.entries(fields))rows.push([url,field,value])
+ }
+ const csv=rows.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+ a.download='overrides.csv'
+ a.click()
+}
+draw()
+</script>
