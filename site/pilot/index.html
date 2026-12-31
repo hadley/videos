@@ -76,6 +76,7 @@ aside>label{display:block;margin-top:16px}
  .reading h1{font-size:32px}
 }
 </style>
+<link rel="stylesheet" href="zoom.css"><script defer src="zoom.js"></script>
 <header>
 <strong>Illustrated transcripts</strong>
 <select id="pick" aria-label="Recording"></select>
@@ -225,6 +226,12 @@ function renderImages(number){
    target.dataset.index=i
    target.title='Inspect '+stamp(s.time)
    target.onclick=()=>inspect(i)
+   if(s.keep){
+    const enlarge=element('button',target.parentElement,'⤢')
+    enlarge.className='zoom-open'
+    enlarge.setAttribute('aria-label','Enlarge screenshot at '+stamp(s.time))
+    enlarge.onclick=()=>zoomScreenshot(img)
+   }
   }
  }
  if(gallery)parent.append(gallery)

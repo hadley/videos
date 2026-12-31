@@ -57,7 +57,7 @@ img{width:100%;display:block;border-radius:4px}
 figcaption{margin-top:7px}figcaption a{margin-right:10px}
 code{font-size:.83em}
 @media(min-width:900px){small{position:absolute;right:104%;top:4px;white-space:nowrap}}
-</style><main><nav><a href="../index.html?talk=__SLUG__#read">Review editor ↗</a></nav>
+</style><link rel="stylesheet" href="../zoom.css"><script defer src="../zoom.js"></script><body class="reader"><main><nav><a href="../index.html?talk=__SLUG__#read">Review editor ↗</a></nav>
 <h1>__TITLE__</h1>''']
 page[0] = page[0].replace("__TITLE__",html.escape(title)).replace("__SLUG__",folder.name)
 def stamp(t):
