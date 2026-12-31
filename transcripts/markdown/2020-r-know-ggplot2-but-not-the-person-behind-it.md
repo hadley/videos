@@ -1,7 +1,5 @@
 # R: Know ggplot2, But Not the Person Behind It
 
-This is Hadley Wickham, and take it away.
-
 Thanks, Mara. So, I wanted to talk not about visualization, unfortunately, but a little bit about the tidyverse generally. I wanted to give you a little bit of an update, like where things are going in the tidyverse, where are we today, talk a little bit about tidy eval, which I know has caused some unhappiness in various places in the R community, and then talk a little bit about what we're doing to address some of those problems in the future.
 
 So, I made a few plots to show how things are going. The first one is just the cumulative number of package downloads. So, 2018 on the left, 2019 on the right. This data is not super trustworthy. I would love to believe that three quarters of a million people decided to use the tidyverse, I guess, basically on my birthday.

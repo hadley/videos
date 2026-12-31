@@ -1,13 +1,5 @@
 # Episode 19: Climbing the Ladder of Shiny Mastery
 
-Hello friends, and welcome to episode 19 of the Shiny Developer Series. My name is Eric Nance, and I am so happy that you've joined me for this episode. This one's an exciting one because you've heard me say in previous episodes that if you're getting into Shiny and you're trying to level up your skill set, this is really one of the best times to be doing it.
-
-You've heard some excellent guests in our previous episodes that have been authoring some great materials on leveling up your Shiny skills. And the guest today is on that same thread, so to speak. And it is none other than RStudio's chief scientist, Hadley Wickham, the author of the soon-to-be-published *Mastering Shiny*.
-
-In this episode, you're going to hear us talk about the origins of Shiny from his perspective and get some of his advice for just starting out with Shiny. And for those that are already familiar with Shiny, we're going to talk about some great lessons with debugging, how to level up your skills, and best practices for seeking help and contributing to the Shiny community. Well, let's not wait any longer. It is a real thrill to share with you our interview with Hadley Wickham.
-
-Well, hello friends, and welcome to another exciting episode of the Shiny Developer Series. And I am absolutely thrilled to welcome as my guest of this episode the chief scientist at RStudio, architect of the tidyverse, and many other accolades that you probably know about. I'd like to welcome Hadley Wickham to the Shiny Developer Series. So Hadley, thank you so much for joining me today.
-
 Yeah, thanks for having me, Eric.
 
 Absolutely. So certainly many in the community, I alluded to it earlier, know you best for your contributions to the tidyverse and many contributions before that. But not many might know about your involvement with the early days of designing Shiny. So first, maybe in your own words, why do you think Shiny is so important in the R ecosystem? And then maybe you could elaborate a bit on how you were involved with the early days of Shiny development.

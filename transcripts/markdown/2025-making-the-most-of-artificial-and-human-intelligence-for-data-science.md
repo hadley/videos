@@ -1,19 +1,5 @@
 # Making the most of artificial and human intelligence for data science
 
-Good afternoon. Welcome back. Right now we're about to begin our afternoon keynote, and this keynote is on the topic of AI, so I thought I would use AI to write the speaker introductions.
-
-But, you know, I think we've all been spoiled by the recently really good AI, and we've forgotten that AI mostly used to be made of Markov chains with spelling errors. And so here is today's keynote introduction with yesterday's AI.
-
-Hadley Wickham arrived on Earth at the age of new and immediately began organizing his toys into tidy datasets. The chief data scientist at Posit PBC, Hadley is mostly made of code and polite enthusiasm. He has science and models. He invented the tidyverse while waiting for the bus, and the bus has still not arrived.
-
-Hadley loves writing packages, writing functions that write functions, and teaching humans to pivot longer and wider until they disappear entirely. He once tried to eat spaghetti but turned it into a graph instead. His hobbies include wrangling data, wrangling more data, and quietly becoming data himself. The community gave him a syntax because he spoke like a plot and he looked like a plot, and in many ways, Hadley was a plot. We owe him so many vignettes.
-
-Joe Cheng is the former, sorry, current CEO of Posit PBC, a former child, and the original inventor of Shiny, which is both an R package and a lifestyle choice. Joe once discovered that data wanted to become apps, and instead of ignoring it like the rest of us, he simply allowed it. He has been programming since before computers were invented.
-
-Colleagues describe him as compile once, run away, and garbage collected but still extremely memory safe. His hobbies include inventing recursion, collecting bugs for sport, and disguising machine learning as small talk. Joe is widely respected as a thought leader, but only by thoughts. He has no servers, but he thinks he is one. Joe speaks in dashboard, his teeth are reactive inputs, and he frequently reminds reality that consistency models are just very polite disagreements.
-
-Please welcome to the stage Joe Cheng and Hadley Wickham.
-
 Thanks, Jonathan. So Joe and I are going to talk about AI today, and I think whenever you talk about AI, it's really important to acknowledge the big feelings that many of us have about AI. My pendulum of existential dread sort of swings between mild and moderate depending on the day.
 
 There's so many cool things that LLMs can help us do, but there's also so many things that are just clearly so evil and we should be worried about, whether it's the fact that they're worsening climate change or just the blatant theft of copyrighted materials, the misleading answers they generate, the fact that they're destroying jobs or concentrating wealth into the hands of those that are already incredibly wealthy. There's a lot to worry about when it comes to AI. And I think it's very easy in the midst of all this to feel kind of disempowered. Like, what can you as an individual do?

@@ -1,7 +1,5 @@
 # Interview
 
-How do web visualization tools compare to traditional visualization tools?
-
 So I think one of the big differences right now, and I’m thinking mainly of D3, which is one of the most popular toolkits, is basically the investment, how much time you need to put in to make a really compelling visualization. And I think web visualization tools currently, you need to put in like hours or days. And that’s only really worthwhile if you’re trying to reach thousands or hundreds of thousands of people.
 
 So that said, I mean, the reason you have to put so much time in is you just have an incredible amount of power and flexibility, which is fantastic when you’re trying to tailor something really unique for a given problem. I mean, the type of visualization I do, however, like most of the time there’s only one person who sees the visualization, that’s me, and I look at it for like five seconds and I throw it in the trash.

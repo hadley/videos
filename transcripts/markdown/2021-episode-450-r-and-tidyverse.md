@@ -1,9 +1,5 @@
 # Episode 450: R and Tidyverse
 
-This is Software Engineering Radio, the podcast for professional developers on the web at se-radio.net. SE Radio is brought to you by the IEEE Computer Society and by IEEE Software Magazine, online at computer.org/software.
-
-Hello everyone, this is Felienne for Software Engineering Radio. Today with me on the show, Dr. Hadley Wickham. He is the Chief Scientist at RStudio, the leading IDE for R, and he's also an adjunct professor of statistics at the University of Auckland, Stanford University, and Rice University. He is the creator of the topic of today's show, the tidyverse package, which supports the tidy data approach to data import, analysis, and modeling in R. Welcome to the show, Hadley.
-
 Hi Felienne, thanks for having me.
 
 So, first up, what is R? Most of our listeners are programmers but not statisticians, so they might have heard of R as a programming language, but what is R? What makes it unique?

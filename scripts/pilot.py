@@ -3,6 +3,7 @@
 # dependencies = ["parakeet-mlx", "rapidfuzz", "opencv-python-headless", "pillow"]
 # ///
 import csv
+from editorial import clean
 import json
 import re
 import subprocess
@@ -306,4 +307,4 @@ def players():
 
 if __name__ == '__main__' and 'publish' in sys.argv:
     players()
-    (root/'data.js').write_text('const talks = '+json.dumps([publish(r) for r in rows])+';')
+    (root/'data.js').write_text('const talks = '+json.dumps([clean(publish(r)) for r in rows])+';')

@@ -8,8 +8,14 @@ paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
 shots <- read.csv(file.path(folder, "screenshots.csv"))
 shots <- shots[order(shots$time), ]
 shots$anchor <- pmax(1, findInterval(shots$time, paragraphs$start))
-shots$probability <- vapply(
-  seq_len(nrow(shots)),
+shots$probability <- NA_real_
+if (nzchar(Sys.getenv("HEADING_SEED"))) {
+  seed <- read.csv(Sys.getenv("HEADING_SEED"))
+  shots$probability <- seed$probability[match(shots$time, seed$time)]
+}
+missing_ids <- which(is.na(shots$probability))
+shots$probability[missing_ids] <- vapply(
+  missing_ids,
   function(i) ask(i, i, "section", image_only = TRUE),
   numeric(1)
 )

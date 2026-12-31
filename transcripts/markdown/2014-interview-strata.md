@@ -1,7 +1,5 @@
 # Interview
 
-Hi, I'm Julia Steele with O'Reilly Media, and I'm here with Hadley Wickham of RStudio, and we're hoping to talk a little dataviz today. So tell me, first of all, I know you're very well known for ggplot and ggplot2, and now there's ggvis. So what is that?
-
 Sure. So the goal of ggvis is to basically take ggplot2 on the web and make it interactive and dynamic and sort of do some of this cool stuff that D3 can do, but without having to write a thousand lines of JavaScript code, and to make it just part of the workflow of a statistician, of a data analyst, of a data scientist.
 
 Speaking of D3, it seems like there's become this, like, D3, ggplot, and there's Processing, and there's Tableau, but how do you see the different tools and how they're interacting and whether there's a rivalry or—

@@ -1,9 +1,5 @@
 # Spreadsheets, bikes, and the accidental empire of R packages
 
-Welcome to The Test Set. Here we talk with some of the brightest thinkers and tinkerers in statistical analysis, scientific computing, and machine learning, digging into what makes them tick plus the insights, experiments, and OMG moments that shape the field. On this episode, we sit down with Hadley Wickham, Hall of Fame statistician, open source programmer, writer, and Chief Scientist at Posit. I'm Michael Chow. Thanks for joining us.
-
-You're the Chief Scientist at Posit, formerly RStudio, and you created this really great ecosystem of R packages for making data analysis delightful in R.
-
 Yep.
 
 And you work on the tidyverse, which is a collection of tools in R.

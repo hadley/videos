@@ -1,7 +1,5 @@
 # 779: The Tidyverse of Essential R Libraries and their Python Analogues
 
-Do you personally encourage teams to be multilingual, or do you often write in multiple different languages, maybe even within the same project?
-
 I think most people tend to be 90% R or 90% Python, but in general, it's just better to be pragmatic. And I think that's one area where generative AI is really interesting. It's really easy to translate between them. Maybe this means the barriers between them are going to erode a little bit more.
 
 If we were going to have a metric that me and my team were going to try and optimize, I think the metric that I want to optimize is the amount of time you spend in flow state.

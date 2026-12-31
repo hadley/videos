@@ -1,7 +1,5 @@
 # R in Production
 
-Our next speaker represents the year 2018, and his current favorite spirit is Rum Fire. Please welcome Hadley.
-
 Hey everyone. So today I wanted to talk about putting R in production. And this is a talk about a topic I don't really know anything about and I've never done myself. I'm not going to be showing you any code today.
 
 What I'm going to be showing you is kind of my efforts to understand what this thing is all about, with the hope that a few months down the road, it'll start to maybe influence some open source packages or maybe some of Posit's pro tools.

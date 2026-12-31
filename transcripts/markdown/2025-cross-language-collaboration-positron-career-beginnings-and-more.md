@@ -1,23 +1,5 @@
 # Cross-language collaboration, Positron, career beginnings, & more
 
-Hi all, thanks so much for taking the time to join us today. If we haven't had the chance to meet before, I'm Rachel, I lead customer marketing at Posit, and I also co-host our weekly data science hangout. I'm joined by my other co-host here behind the scenes, Libby.
-
-I know many of you are already Posit customers, but just in case Posit is new to you today, Posit builds enterprise solutions and open source tools for people who do data science with R and Python. We are also the company formerly called RStudio, which is why my mug is the RStudio one, not the Posit one today. But I'm so excited to have you here for this special event today.
-
-So I'm joined by Wes McKinney, entrepreneur and open source software developer focusing on data science tools and analytical computing. Wes is co-creator of the pandas, Apache Arrow, and Ibis projects, and currently principal architect at Posit. And I'm also joined by Hadley Wickham, chief scientist at Posit. Hadley builds tools to make data science easier, faster, and more fun. His work includes packages for data science like the tidyverse, which includes ggplot2 and dplyr.
-
-So for today's session, this is going to be a casual chat for us all to ask questions and exchange insights with each other about cross-language collaboration. But we at Posit are also really excited to learn from you and to better understand how your teams work with both our free and open source projects, but also our professional products like Posit Workbench and Posit Connect.
-
-So I do encourage you all to connect with each other here too in the chat. If you've been on our data science hangouts before, this is one of my favorite things: people getting to know each other through the chat. So if you want to briefly introduce yourself and say hi, maybe include your role, where you're based, something you do for fun, or feel free to share LinkedIn as well. The chat is yours to share resources with each other.
-
-There were so many great questions submitted ahead of time, which I can definitely start with. However, today you can jump in too and ask questions that come up live and share your own experience. So you could put questions in the chat. If it's anything you want me to read out loud instead, you could put a little asterisk next to it. But we do also have a Slido link where you can ask questions anonymously too. And if I end up missing something, feel free to raise your hand on Zoom and we can call you to jump in there too.
-
-Real quickly, we did keep this to a smaller group today, so I will be sharing the recording more broadly. I just want to make sure I let everybody know that, but I can also send the recording to you all later this week as well. But thank you again so much for being here today, and let's jump in.
-
-I know, Wes and Hadley, I just briefly introduced you, but if you want to say hello here first too and maybe also let us know something you do for fun outside of work. Okay, Hadley, you go first.
-
-Go ahead, let Hadley go first.
-
 Okay. Hi, I'm Hadley. As Rachel said, I'm chief scientist. I make lots of R packages. And outside of work lately, I've been doing crochet.
 
 I was just thinking of buying one of those the other day, those kits.

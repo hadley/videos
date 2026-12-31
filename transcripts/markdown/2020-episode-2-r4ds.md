@@ -1,11 +1,5 @@
 # Episode 2
 
-Well, welcome. Again today we're talking to Hadley Wickham, author of many of the books that we are reading in our book clubs, and of the tidyverse, and just a great guy who makes the R community a lot of what it is, or helps make it what it is. So thank you for being here.
-
-So a lot of our questions today are around package authoring because that is the latest book that our first cohort has read, but we also have clubs for R for DS and for Advanced R going now. It's just been ballooning, and it's really exciting. So questions may go, you know, kind of all over the R programming world.
-
-All right, so up first, Jake Riley asked: Reproducible examples in the reprex package make it easier to ask for help. Do you have any tips for how to create a reproducible example for something like an error with devtools checks or, you know, something like that? It's a little tougher.
-
 I mean, in that case, the best thing you can do—in those cases where there's some error in `R CMD check` that I just can't figure out, I will just progressively delete parts of the package to try and figure out exactly where it's coming from. And I think that's useful. A lot of the times, if you do that, you'll eventually figure out what is causing the problem anyway, and so you might eliminate the need for a reprex because you figured it out yourself.
 
 So that's kind of like the reductive approach. The other approach is to, depending on the problem, start from scratch with usethis and use usethis to create a little package that illustrates the problem. Typically that tends to be more of a workflow-y kind of question, like, “Why doesn't this thing work?” Because if you've got some package that's failing `R CMD check`, you don't know exactly what the problem was. But that's a pretty good approach too.

@@ -29,7 +29,9 @@ ask <- function(indices, targets, mode, image_only = FALSE) {
       sep = "\n"
     )
   ))
-  if (image_only) content <- list()
+  if (image_only) {
+    content <- list()
+  }
   for (i in indices) {
     path <- file.path(folder, shots$image[i])
     content <- c(
@@ -57,7 +59,7 @@ ask <- function(indices, targets, mode, image_only = FALSE) {
   for (i in targets) {
     label <- paste("Evaluate frame", shots$time[i], ".")
     if (mode == "section") {
-      qs <- c(qs, list(question(paste0("section",i),paste(label,prompt))))
+      qs <- c(qs, list(question(paste0("section", i), paste(label, prompt))))
     } else if (mode == "slides") {
       qs <- c(
         qs,
@@ -144,9 +146,21 @@ run <- function(mode) {
     last <- tail(c(last, ids[result$selected[ids]]), 1)
   }
   stopifnot(!anyNA(result$selected))
-  write.csv(result, paste0("cache/compare/", mode, ".csv"), row.names = FALSE)
+  write.csv(
+    result,
+    paste0(
+      "cache/compare/",
+      if (nzchar(Sys.getenv("TALK_DIR"))) paste0(basename(folder), "-") else "",
+      mode,
+      ".csv"
+    ),
+    row.names = FALSE
+  )
   print(result$time[result$selected])
+  invisible(result)
 }
-for (mode in commandArgs(TRUE)) {
-  run(mode)
+if (sys.nframe() == 0) {
+  for (mode in commandArgs(TRUE)) {
+    run(mode)
+  }
 }

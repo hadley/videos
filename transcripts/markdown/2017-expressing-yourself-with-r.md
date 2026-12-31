@@ -1,27 +1,5 @@
 # Expressing yourself with R
 
-My name is John Hosking. I'm the Dean of Science here at the University of Auckland. It's my very great pleasure to welcome you to the inaugural lecture of the Ihaka lecture series. This series is named in honour of Ross Ihaka, sitting here.
-
-Ross, of course, is one of the co-founders, along with Robert Gentleman, of the statistical programming environment R. Both were here in the Department of Statistics when they decided to build some experimental software back in 1991–92, so a wee while ago now. One of the key decisions that they made was that it was to be free software—that's free to download and freely modifiable. And this has been one of the reasons for its extraordinary success.
-
-And that success is extraordinary. By standard academic standards, the paper that Ross and Robert wrote has attracted nearly 9,000 citations. I wish I had a paper like that. But its real impact, R's real impact, is the number of users worldwide that make use of R. So that's estimated in 2014 to be over 2 million. I'm sure it's grown considerably since then.
-
-R is now ranked fifth in the top programming languages behind C, Java, Python, and C++, but ahead of languages like C# and other academic programming environments such as MATLAB and domain-specific languages in the stats area such as SAS. This is almost a textbook example of curiosity, inventiveness, great ideas, and sharing and openness leading to good science, great science.
-
-Ross, through R, has had a profound impact on the practice of modern statistics. In 2008, Ross was awarded the Pickering Medal from the Royal Society of New Zealand in recognition of his achievement. He has a rock star status amongst statisticians, but as anyone who knows Ross knows, he remains extraordinarily modest about his achievements. Asked about his work, he said simply, “I had fun.” And he finds the accolades he's received kind of embarrassing.
-
-So Ross, embarrassment aside, this is a great occasion to celebrate the impact that you've had as an academic, and I think this is a very fitting series to commemorate that. So it's a very great pleasure to open this lecture series to be held annually in Ross's honour. Thank you.
-
-So good evening. My name is James Curran. I'm a professor here in the Statistics Department, and let me say at the outset that it's just absolutely fantastic to see so many people prepared to give up their Wednesday night to come along and listen to a statistician. Who would have believed it? We have a fantastic lineup for you over the next four weeks, and tonight we're going to start with one of the best.
-
-So in some sense, Dr. Hadley Wickham needs no introduction, but I did promise him that I would embarrass him. So we'll start out with a brief one. So Hadley is actually a former graduate of our department. After graduating with a master's degree from here, he went away to Ohio State and got a PhD. Some people might say that he actually rewrote the field of statistical graphics.
-
-He then went on to a position at Rice University in Texas and then was snatched up by RStudio, which is a product I'm sure most of you are familiar with. John used the word rock star to describe Ross earlier, and perhaps the same can be used for Hadley.
-
-So I remember seeing a talk with the academic Peter Donnelly telling a joke about how can you tell the difference between an introvert and an extrovert statistician, and the extrovert is the one that looks at somebody else's shoes. But I think we can take the metaphor or the rock star thing just sort of one step further for Hadley. So I don't know if you can all see this, but when you meet somebody and you don't have a piece of paper, you ask for something to be signed. I'll never wash my laptop again.
-
-So jokes aside, it's hard to overstate the impact that Hadley has had, especially in the R world, and just as evidence of that, this is from an article called “The Hitchhiker's Guide to the Hadleyverse.” Hadley is far too modest a person to use the word Hadleyverse, and I believe last year he suggested that we should use the word tidyverse. These are, I believe, in the order of 55 packages—that was as of August 2015—that Hadley has authored. They are packages that are shaping our field and are shaping the field of data science, which is extraordinarily important to us. So without much further ado, would you please join me in bidding Hadley a warm welcome, and I'll hand the floor over to him.
-
 Thanks, James. So what I wanted to do today is to talk about some of the things that I've been spending a lot of time thinking about lately around the kind of theme of how can you most easily and naturally express yourself in R.
 
 And to this end, my goal as a tool builder is to engineer something I like to think of as a pit of success. Now, this is not a pinnacle of success, right? Because to reach a pinnacle, you have to strive, you have to work really hard. The goal of a pit of success is you kind of almost fall into it without even trying.

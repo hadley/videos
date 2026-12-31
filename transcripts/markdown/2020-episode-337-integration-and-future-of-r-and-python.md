@@ -1,23 +1,5 @@
 # Episode 337: Integration and Future of R and Python
 
-This is episode number 337 with Chief Scientist at RStudio, Hadley Wickham. Welcome to the Super Data Science Podcast. My name is Kirill Eremenko, Data Science Coach and Lifestyle Entrepreneur, and each week we bring you inspiring people and ideas to help you build your successful career in data science. Thanks for being here today, and now let's make the complex simple.
-
-This episode is brought to you by Super Data Science, our online membership platform for learning data science at any level. We've got over 2,500 video tutorials, over 200 hours of content, and 30-plus courses, with new courses being added on average once per month. So all of that and more you get as part of your membership at Super Data Science. So don't hold off, sign up today at www.superdatascience.com, secure your membership, and take your data science skills to the next level.
-
-Welcome back to the Super Data Science Podcast, everybody. Super excited to have you back here on the show. Today we have none other than the legendary Hadley Wickham. This is a person who doesn't need much introduction.
-
-He's the author of ggplot2, of dplyr, of tidyverse, of many, many, many R packages. He's a professor. He recently received the COPSS Award, which is a very prestigious award. It's the equivalent of the Nobel Prize for statisticians. It's the first time in history it's been awarded not for theoretical development in statistics, but actually for software development.
-
-This is a person with tens of thousands of followers online, who's written multiple books, makes appearances at conferences, and runs presentations. Hadley is one of the key people driving RStudio and the R programming language forward. So very, very excited. I was very excited to talk to Hadley, and we covered off a lot of topics.
-
-So we talked about packages in R and how they compare to Python, and specifically we talked about the differences between R and Python. I learned quite a lot of new things for myself. Production development in R, looking at things from a fresh mindset, different conferences. We talked about the useR! conference and the RStudio conference.
-
-And then I actually posted on LinkedIn a request for questions for Hadley, and quite a lot of questions came in, so I asked them, and you will get to hear not just what I'm interested in learning from Hadley, but also what your peers, other fellow data scientists listening to this show, are interested in hearing from Hadley. So you will get answers to a lot of those questions, which are diverse, ranging from the questions about the future to career questions to more technical questions to community questions.
-
-Well, to sum it up, it was a lot of fun having Hadley on the podcast. I learned a lot, and I'm sure you will learn a lot too from one of the most influential people in data science right now. So without further ado, I bring to you Chief Scientist at RStudio, Hadley Wickham.
-
-Welcome back to the Super Data Science Podcast, ladies and gentlemen. Super excited to have you on the show, and today I have a legendary guest, Mr. Hadley Wickham is with us today. Hadley, how are you going?
-
 Good, thanks. How are you?
 
 I'm very good, very good. And you are in Houston today. When was the last time you went to New Zealand?

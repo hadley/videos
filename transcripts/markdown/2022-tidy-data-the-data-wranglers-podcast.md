@@ -1,15 +1,5 @@
 # Tidy Data
 
-Hello and welcome to The Data Wranglers, a conversation about the latest trends in data engineering, hot takes, and insights on the data industry. I am your host, Joe Hellerstein.
-
-And I'm Jeff Hammerbacher, and I'm excited to have Hadley Wickham on the podcast today. We're going to talk about data science tools and also quite a bit about tidy data. So, Joe, what have you been keeping tidy lately?
-
-Well, you know, it's funny you ask, Jeff. If you can see me, if this is on video, I have my maybe monthly COVID haircut, which is to say I go out on the porch and I have this hockey puck thing and I like zip my head with it and, you know, it's pretty good. I kind of like the tidy hair thing. It's working for me. So I hope this is all on point today as we talk to Hadley and his leadership on things like tidy data.
-
-So that does bring us to our guest. Let me introduce him properly. Hadley Wickham is the Chief Scientist at RStudio. He's an adjunct professor of statistics at the University of Auckland, at Stanford University, and at Rice University, which is a lot of masters to please, so that's impressive. He must avoid administrative work at all of these places very assiduously.
-
-Hadley is well known for building computational and cognitive tools that make data science easier, faster, and more fun. He's a stalwart figure in the R community and we're super happy to have him today. Welcome, Hadley.
-
 Thanks for having me. I have to say the art of being an adjunct at multiple places is having like absolutely no care whether you continue to be an adjunct or not, and whenever they ask you to do anything you just say, “I'm not interested. You can stop me. I'm happy to resign my adjunct position.” And then no one's called my bluff yet, so.
 
 Well done, sir. That's a relatively ideal academic appointment then, from my experience.

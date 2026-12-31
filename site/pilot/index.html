@@ -123,6 +123,7 @@ function sourceLink(seconds){
  const t=Math.floor(seconds)
  return talk.source.includes('youtube.com')?talk.source+'&t='+t+'s':talk.source+'#t='+t+'s'
 }
+function reviewKey(){return talk.slug+(talk.edition?':'+talk.edition:'')}
 function persist(){
  const edits={}
  shots.forEach((shot,i)=>{
@@ -132,7 +133,7 @@ function persist(){
   }
   if(Object.keys(changes).length)edits[shot.image]=changes
  })
- localStorage.setItem('selection-edits:'+talk.slug,JSON.stringify(edits))
+ localStorage.setItem('selection-edits:'+reviewKey(),JSON.stringify(edits))
  if(!reading)$('#total').textContent=shots.filter(s=>s.keep).length+' of '+shots.length+' included'
 }
 function countNotes(){
@@ -149,7 +150,7 @@ function noteField(parent,key,title){
  field.value=notes[key]||''
  field.oninput=()=>{
   notes[key]=field.value
-  localStorage.setItem('notes:'+talk.slug,JSON.stringify(notes))
+  localStorage.setItem('notes:'+reviewKey(),JSON.stringify(notes))
   countNotes()
  }
  return field
@@ -327,10 +328,10 @@ function load(){
  history.replaceState(null,'',url)
  current=-1
 
- const changes=JSON.parse(localStorage.getItem('selection-edits:'+talk.slug)||'null')
- const editorial=localStorage.getItem('selection-v3:'+talk.slug)
- const currentEdits=localStorage.getItem('selection-v2:'+talk.slug)
- const saved=JSON.parse(editorial||currentEdits||localStorage.getItem(talk.slug)||'[]')
+ const changes=JSON.parse(localStorage.getItem('selection-edits:'+reviewKey())||'null')
+ const editorial=localStorage.getItem('selection-v3:'+reviewKey())
+ const currentEdits=localStorage.getItem('selection-v2:'+reviewKey())
+ const saved=JSON.parse(editorial||currentEdits||localStorage.getItem(reviewKey())||'[]')
  shots=talk.shots.map(s=>{
   if(changes)return {...s,...changes[s.image]}
   const old=saved.find(x=>x.image===s.image)
@@ -357,7 +358,7 @@ function load(){
   if(old.paragraph!==s.previousParagraph)result.paragraph=old.paragraph
   return result
  })
- notes=JSON.parse(localStorage.getItem('notes:'+talk.slug)||'{}')
+ notes=JSON.parse(localStorage.getItem('notes:'+reviewKey())||'{}')
  countNotes()
  text.replaceChildren()
  element('h1',text,talk.title)
@@ -373,13 +374,15 @@ function load(){
   element('small',row).id='total'
  }
  for(const p of talk.paras){
+  if(p.heading)element('h2',text,p.heading)
   renderParagraph(p)
   renderImages(p.number)
  }
  orderFrames()
  text.scrollTop=0
  $('aside').scrollTop=0
- $('#paragraph').max=talk.paras.length
+ $('#paragraph').min=talk.paras[0].number
+ $('#paragraph').max=talk.paras.at(-1).number
  persist()
  if(!reading&&ordered.length)inspect(0)
 }
@@ -394,9 +397,10 @@ $('#save').onclick=()=>{
  const parts=['# '+talk.title]
  if(talk.draft)parts.push('*Draft transcript from Parakeet*')
  for(const p of talk.paras){
+  if(p.heading)parts.push('## '+p.heading)
   parts.push(p.text)
   for(const s of shots.filter(s=>s.keep&&s.paragraph===p.number)){
-   parts.push('!['+(s.alt||'Frame at '+stamp(s.time)).replaceAll(']','\\]')+']('+s.image+')')
+   parts.push('!['+(s.alt||'Frame at '+stamp(s.time)).replaceAll('[','\\[').replaceAll(']','\\]')+']('+s.image+')')
    if(s.caption)parts.push(s.caption)
   }
  }

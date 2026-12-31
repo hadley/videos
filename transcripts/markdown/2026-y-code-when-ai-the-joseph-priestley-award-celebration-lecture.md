@@ -1,55 +1,5 @@
 # y code when ai?
 
-Good evening. My name is Eli Scott Joseph, and I am a student project manager at the Clark Forum for Contemporary Issues here at Dickinson College. On behalf of the Clark Forum, Dickinson College, the Priestley Fund, and the departments of biology, chemistry, data analytics, environmental studies, geosciences, mathematics and computer science, physics and astronomy, and psychology, I would like to welcome you to the 74th annual Joseph Priestley Award celebration lecture, “Why Code When AI?”
-
-At this time, I ask that you please silence all cell phones and electronic devices. In the event of an emergency, accessible exits are located on the west side of the building behind me. There will be a question-and-answer session immediately following the lecture. As a show of respect for our speakers and everyone in attendance, please stay until the end of the program, including the question-and-answer session.
-
-Now, please join me in welcoming the president of the college, John E. Jones III.
-
-Thank you so much, and good evening to this really terrific crowd this evening. I think you're going to find the evening to be extremely enlightening and entertaining. It is my great honor to welcome you to the 2026–27 Priestley celebration.
-
-The annual celebration of the Priestley Award is the highlight of this college's academic year. This year marks the 74th year that the award has been presented here at Dickinson College. For each of these 74 years, the college community has gathered to present this award to a distinguished scientist in memory of Joseph Priestley, who was, as we know, the discoverer of oxygen and a close friend of our founder, Dr. Benjamin Rush.
-
-The presentation of this award demonstrates the college's strong commitment to the advancement of sciences as an integral and central focus of the liberal arts curriculum, a commitment demonstrated through our vibrant and innovative faculty and our state-of-the-art science facilities. And it's great to see so many of our terrific faculty members along with students here tonight.
-
-Dr. Rush actively sought out other revolutionary thinkers of his time. He was indeed a progressive revolutionary man of his time when we think back on Dr. Rush. One of the people that he sought out was, in fact, Joseph Priestley.
-
-Priestley was born near Leeds, England, in 1733. He actually prepared for a career in the ministry, but on the way to doing that, he developed a deep and active fascination with science. In pursuing this interest, Priestley turned to investigations of what he termed different types of air, explorations that led to the discovery of nine gases, including sulfur dioxide, ammonia, carbon monoxide, carbon dioxide, and a gas later named oxygen.
-
-Priestley's increasingly unorthodox views on theology, coupled with his outspoken opposition to the English slave trade and his support of the American and French Revolutions, ultimately forced him to flee England for America in 1794. Once here, Priestley soon formed a close friendship with the new nation's foremost physician, as I said previously, Dr. Benjamin Rush.
-
-Sadly, Dr. Priestley died only 10 years after arriving in America, but his connection to this college continued when we acquired much of his equipment, thereby ensuring that Dickinson students at the time would have state-of-the-art scientific instruments with which to work. You can see this equipment, including a large burning glass, an air gun, and a reflecting telescope, in the college's archives. These items represent some of the earliest examples of student-faculty research at Dickinson College.
-
-Each year, the responsibility of choosing the Priestley recipient rotates among Dickinson's science departments. The list of all previous Priestley awardees, which is in your program, is tremendously impressive and includes scientists from a wide variety of research interests and achievements. I should note that among this list are 17 Nobel laureates who have come to our campus to accept this award.
-
-Now, to introduce our newest recipient of the Joseph Priestley Award, I am pleased to ask Dick Forrester, our chair and professor of data analytics and professor of mathematics, to come forward. Dick, come on up.
-
-Thank you, President Jones. Good evening, everyone. As many of you know, I'm Dick Forrester, chair and professor of data analytics and professor of mathematics here at Dickinson. It is my great pleasure to introduce the recipient of the 74th annual Joseph Priestley Award, Dr. Hadley Wickham.
-
-Hadley is a statistician, researcher, software developer, author, and chief scientist at Posit. He grew up in New Zealand, where he earned undergraduate degrees in human biology and statistics and computer science from the University of Auckland. He went on to earn his PhD in statistics from Iowa State University and subsequently served on the faculty at Rice University. But those credentials only begin to tell the story of his remarkable contributions.
-
-Hadley has fundamentally transformed the way people work with data. Through his groundbreaking research and the development of innovative software tools, he's helped shape the very foundations of modern data science. He created ggplot2, a groundbreaking tool for data visualization, and has been the driving force behind the tidyverse, which is a collection of software tools that has revolutionized how people organize, explore, analyze, and visualize data.
-
-If you've ever struggled with a messy data set and thought, “There's got to be an easier way to do this,” there's a good chance Hadley has already created one. In fact, his interest in bringing order to messy information began at an early age. When he was just 15, frustrated by his mother's disorganized collection of handwritten recipes, he built a website to organize them. Apparently, he's been solving these kinds of problems for quite some time.
-
-It's difficult to overstate his influence. His software has become part of the everyday toolkit of data scientists around the world, shaping how data is analyzed, visualized, and taught across countless disciplines. For those of us who teach data analytics, it's hard to imagine the field without the tools that he has helped create.
-
-Hadley is also a gifted educator and the author of several influential books, including *R for Data Science*, *ggplot2: Elegant Graphics for Data Analysis*, and *Advanced R*, all freely available online. Today, Hadley serves as the chief scientist at Posit, formerly known as RStudio, a company that develops tools to help people analyze data, write code, and communicate their findings. He leads the tidyverse team and continues to explore new approaches to data science.
-
-But Hadley's contributions extend well beyond software development. His scholarly research has helped establish some of the fundamental principles of modern data science. His landmark 2014 paper, “Tidy Data,” establishes a systematic framework for research and has become the cornerstone of data analysis. His research on *The Grammar of Graphics* helped to establish the foundation of visualization, while his other works have explored how we analyze, interpret, and make sense of data.
-
-His extraordinary contributions have earned him numerous honors, including being named a fellow of the American Statistical Association, and he received the prestigious COPSS Presidents' Award in 2019, which many refer to as the Nobel of statistics. Most recently, he was the 2025 Statistical Computing and Graphics Award winner from the American Statistical Association.
-
-But perhaps what makes Hadley's contributions most remarkable is his commitment to empowering others. Through his research, his software, and his educational work, he's made powerful analytical tools accessible to a much broader audience, enabling people around the world to use data to ask questions, make discoveries, and better understand the world.
-
-And that brings us to tonight's lecture, “Why Code When AI?” After spending much of his career making it easier for people to write code and work with data, Hadley is now exploring what it means when artificial intelligence can write some or all of the code for us.
-
-We're thrilled that Hadley is here at Dickinson to accept the Joseph Priestley Award, share his thoughts on the future of programming in tonight's lecture, and spend time with our students, faculty, and staff. Please join me in congratulating Dr. Hadley Wickham.
-
-The Priestley Award, which includes a bronze medallion with the likeness of Dr. Priestley, was first presented in 1952 and has been presented each year since then to a distinguished scientist honored for discoveries that contribute to the welfare of humankind. Dr. Wickham, I am pleased to present to you the Dickinson College Priestley Award in recognition of your extraordinary achievements. The citation for this award is as follows.
-
-Hadley Wickham receives the Joseph Priestley Award for transformative contributions to statistical computing, data visualization, and the practice of modern data science. I now hand you the award that is consistent with this honor that Dickinson College bestows upon you.
-
 I am just going to set up my AI-coded talk timer app so I don't talk too long. Thank you so much for that lovely citation. Thank you so much for having me, and hopefully this talk won't be more than two or three hours and won't be too much of a letdown.
 
 But I gave you this title, like “Why Code When AI?” And when I was putting this together, I kind of realized this reference is like a millennial meme, and that's maybe a bit behind the times now. So I have an alternative title, which is “Low-Key Genuinely Skills-Maxing for Real So You Don't Get Code-Mogged by AI.” So please raise your hand if you understand what that means. Okay.

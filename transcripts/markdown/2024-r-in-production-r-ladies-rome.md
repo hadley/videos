@@ -1,35 +1,5 @@
 # R in Production
 
-My name is Dorota Rzepka, and I'm a lead organizer of the New York City chapter of R-Ladies. So I'm going to give you a little overview of our chapter and also R-Ladies Global in general, and then I will hand it over to Federica to introduce the Rome chapter and also introduce our presenter who'll be joining us shortly. So it's a collaborative event between two R-Ladies chapters, which is always fun and exciting.
-
-All right, so let's start with just what is R-Ladies in general. So R-Ladies, also known as R-Ladies Global, is a worldwide organization that promotes gender diversity in the R community via meetups and mentorship events, and we always try to keep it as friendly and safe an environment as possible. It's also been sort of shifting recently from not just R specifically, but just programming in general. I think that's in general where the world is headed, so it's good to think about other programming languages as well.
-
-So the mission is to promote and include more women and non-binary programmers, coders, developers, speakers, and leaders. And the goal, the message, and the motivation behind this is that more diversity and equity and inclusion of people who are developing R packages and R code will lead to a better community and just more progress in general.
-
-And the R-Ladies Global community is very large. When I looked earlier this month, there were 219 chapters across 63 countries and almost 4,000 events that have been created, which is just amazing to think about how wide of a reach there is across the globe. If you are interested in starting a local chapter of R-Ladies Global, it's fairly easy to get started. You can either email R-Ladies Global directly at info@rladies.org or you can ping them on social media. They're usually very responsive.
-
-So now a little bit more about my specific chapter, which is the New York City chapter. So our chapter has a co-organizing board that's made up of, I think, nine people at this point. It's quite a large board, but that's because we do have over 3,100 members, so our events can get larger. And so we do our best to host monthly meetings both in person and online, though it's been mostly online in recent years. And you can contact us very easily, either visit our website, rladiesnyc.org, or you can reach out to us via email, nyc@rladies.org.
-
-And yes, our co-organizers are these wonderful ladies and persons that just do very interesting works. Some do bioinformatics and biostatistics, others studied and got their PhDs in very niche, specific areas, so it's just wonderful to be a part of a chapter and to help drive this wonderful community.
-
-A little bit of the timeline overall. So R-Ladies Global was born in San Francisco back in October of 2012, and then a few other chapters popped up over the years across the world, and the NYC chapter was born in November of 2016. And then it's been eight years since then, and there are so many more chapters all over the world that we've grown so much even as an individual chapter as well.
-
-And here is a visualization of that growth. So we now have, again, when I made this earlier this month, we had 3,155 members, and we've hosted a total of 110 events. And so our growth has been pretty steady over the years, which is always really nice to see. And we pulled this data directly from Meetup using a package called `meetup.r`, which was fun to play with.
-
-And yeah, you can feel free to join us. Like I said, we do a lot of online events, so if you are in other parts of the world, that's totally okay. We typically host meetup talks or panels. We also try to attend conferences and workshops, and we do book clubs and also networking and socializing events, and those tend to be in person, but everything else is mostly online.
-
-And ways to get involved with the New York City chapter is obviously attend our meetups, and you can also follow us on our social media channels. You can join our Slack channel and ask for resources or share resources, share job postings, things like that. You can write a blog post for us, which we would love if you are interested in just getting some practice with writing about R or programming or data science or data work. You can also organize. You can submit a talk idea for us, and we'd be happy to help you develop that and give you a platform.
-
-So share and attend and join and participate. That's the best way to be a part of this community. And as promised, here are our social media handles. We are on Mastodon, LinkedIn, Twitter, formerly Twitter, now X. You can also email us directly, and then if you are interested in joining our Slack, you can send us an email, and then we'll share instructions for that.
-
-And I believe that's everything for my slides. Any questions, anything else I see in the chat? Someone mentioned that you've learned a lot from R-Ladies chapters. Yes, it's a really wonderful community to be a part of. So I think with that, I will stop sharing and I'll hand it over to Federica. Thank you.
-
-Thank you very much, Dorota. Thank you everyone for joining us today. It's now time to hand the floor over to our esteemed speaker tonight. We have the honor of hosting Dr. Hadley Wickham, Chief Scientist at Posit PBC, formerly RStudio, and a renowned figure in the world of data science.
-
-Dr. Wickham is not only an adjunct professor of statistics at the University of Auckland, Stanford University, and Rice University, but he's also the mastermind behind some of the most widely used tools and packages in the R programming language. His contributions to the field have revolutionized the way we approach data analysis, visualization, and software development in R.
-
-So tonight, Dr. Wickham will be talking about R in production, sharing insights and best practices on how to deploy R solutions effectively in real-world environments. So without further ado, please join me in welcoming Dr. Hadley Wickham.
-
 Thanks for having me, everyone. Let me set up my sharing. Okay. Hopefully you can see my presentation now and the chat.
 
 Okay, so I wanted to talk about R in production today, and so I'm going to start off with kind of a broad overview of what I think that means. And then I thought it would be fun to work on some code that I have in production because I think it's a great example of code that, even if you're not inside a company, even if you're just learning R or in school, still this is a great way to kind of practice some of the same skills you'll need to put code in production and maybe, if you have the same problems as me, solve one of your problems as well.

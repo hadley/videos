@@ -1,15 +1,5 @@
 # Advanced R: Q&A (advr06 16)
 
-Welcome to the R-Ladies online learning community's Advanced R Book Club. For those of you watching on YouTube, the R-Ladies online learning community is a free and open community of R learners helping each other learn more about using R. We offer free R help on our Slack at rfordatascience.io/join, and we also host a number of book clubs like this one.
-
-We're delighted to host Hadley Wickham today for a Q&A. Hadley's chief scientist at RStudio, soon to be Posit. He created the packages known as the tidyverse and wrote or co-wrote four R-related books so far.
-
-*R for Data Science* with Garrett Grolemund, and for the upcoming second edition, Mine Çetinkaya-Rundel. That book inspired the creation of this community. He wrote *ggplot2: Elegant Graphics for Data Analysis*, which is being updated to a third edition right now with Danielle Navarro and Thomas Lin Pedersen. He has *R Packages* with a second edition that's currently in progress with Jenny Bryan. And this club, *Advanced R*, which had a second edition a few years ago now.
-
-Today we're going to focus primarily on *Advanced R*, but feel free to also ask questions about Hadley's other books or other R-related topics, and we'll get to those if there's time. The link to ask questions is in the chat, and I'll repost that occasionally for anyone who joins later. So without further ado, welcome.
-
-All right. So this is taking place right after this cohort finished the object-oriented programming section of the book, and so the goal is to start there. I put in the chat your talk from RStudio::conf this summer about R7 because that's not in the book. That's the new object-oriented system, and I just want that to be available so that everyone can be aware of that because I think we have some questions in here that relate to that. So I guess we can go ahead and get started.
-
 Sounds good.
 
 All right. So about R7: R7 being the new successor to S3 and S4 that is currently in progress, there's a question for all of the S3 that's in the tidyverse. Will the goal be to update all of that to R7 or just like as it comes up?

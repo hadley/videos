@@ -1,21 +1,5 @@
 # In conversation: Analysis Workflows
 
-Our next session is one that I'm very excited for. I think it was the highlight of my WOMBAT last year. We're welcoming back again Cynthia Huang, who is going to be leading a panel discussion on some topical issues. This is going to be about analysis workflows with AI. So please get excited.
-
-I'll give Cynthia the opportunity to introduce Hadley and Damion, but I'll introduce Cynthia. Cynthia and I work a lot together. So that `mixtime` work that I was talking about before is essentially our joint baby and idea. And more recently, that `ggtime` stuff that we skipped that you should definitely check out, we just finished writing a paper about it last week. And a lot of the design ideas were sketched out together frantically in an office.
-
-So I have a lot of admiration for Cynthia. She has a lot of big ideas, and I'm sure that she'll be able to lead a very insightful discussion. So please join me in thanking and welcoming the panel group.
-
-Thank you very much. Just checking, is this microphone working?
-
-Yeah.
-
-Thank you for the very kind introduction, Mitch. And I would like to take this opportunity to introduce our two panelists, Damion, Hadley. You're known by a lot of people in the room, I think, but in case some of you don't already know, Damion is a statistical data scientist who's worked across academia and industry across a lot of different statistical applications. He looks after the business analytics capstone project and industry engagement at EBS.
-
-And Hadley is known by many of you for various roles, including chief scientist at Posit. He's done a lot of work on tools for making data science just easier, better, more wonderful, more fun. And as a little plug, a year or two ago, I had Hadley on the Random Sample Podcast to talk about data science tool design as well.
-
-So it's clear that both of you have a lot of experience with data analysis, analysis workflows, but we don't know so much. Well, Hadley, you've talked a lot about this in recent times, so maybe I will start with Damion, but can you tell the audience a bit about how you describe your appetite for, experience with using AI in data work and in analysis workflows? Damion.
-
 Thanks, Cynthia. It's a good question. Gemini, I'm on a panel discussion. How do I use AI?
 
 You can use AI to instantly synthesize complex topics.

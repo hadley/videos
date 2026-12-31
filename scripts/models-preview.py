@@ -1,25 +1,50 @@
 """Build a separate reader for the Decisions-only selection."""
 import csv
+from editorial import cut, dividers
+import os
 import html
 from pathlib import Path
 
-folder = next(Path("site/pilot").glob("2016-*"))
+folder = Path(os.environ.get("TALK_DIR","site/pilot/2016-managing-many-models-with-r"))
+output = Path("site/pilot") / folder.name
+preview = folder/"preview.csv" if "TALK_DIR" in os.environ else Path("cache/models-review/preview.csv")
 with (folder/"paragraphs.csv").open() as source:
     paragraphs = list(csv.DictReader(source))
-with open("cache/models-review/preview.csv") as source:
-    selected = [r for r in csv.DictReader(source) if r["keep"]=="TRUE"]
+with preview.open() as source:
+    frames = list(csv.DictReader(source))
+cut(folder.name, paragraphs, frames)
 with open("transcripts/index.csv") as source:
-    url = next(r["url"] for r in csv.DictReader(source) if Path(r["media"]).stem == folder.name)
+    row = next(r for r in csv.DictReader(source) if Path(r["media"]).stem == folder.name)
+url, title = row["url"], row["title"]
 # Reviewed headings take precedence over automatic suggestions.
 sections = folder/"sections.csv"
 if not sections.exists():
     sections = folder/"sections.auto.csv"
 with sections.open() as source:
-    headings = {r["paragraph"]:r for r in csv.DictReader(source)}
-markdown = ["# Managing many models with R"]
+    entries = list(csv.DictReader(source))
+overrides = Path("data/reviews/headings") / (folder.name + ".csv")
+if overrides.exists():
+    with overrides.open() as source:
+        moves = {}
+        for r in csv.DictReader(source):
+            if r.get("start"):
+                target = min(paragraphs,key=lambda p:abs(float(p["start"])-float(r["start"])))
+                moves[r["time"]] = target["number"]
+            else:
+                moves[r["time"]] = r["paragraph"]
+    for entry in entries:
+        entry["paragraph"] = moves.get(entry["time"],entry["paragraph"])
+excluded = dividers(folder.name, entries)
+for frame in frames:
+    if int(frame["time"]) in excluded: frame["keep"]="FALSE"
+selected = [r for r in frames if r["keep"]=="TRUE"]
+headings = {r["paragraph"]:r for r in entries}
+assert len(headings)==len(entries) and headings.keys() <= {p["number"] for p in paragraphs}
+assert all(s[k].strip() not in ("","NA") for s in selected for k in ("alt","caption"))
+markdown = ["# "+title]
 page = ['''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Managing many models with R · Decisions</title>
+<title>__TITLE__ · Decisions</title>
 <style>
 body{background:#fcfbf7;color:#192f29;font:20px/1.55 Georgia,serif;margin:0}
 main{max-width:660px;margin:auto;padding:26px 22px 90px}
@@ -32,11 +57,13 @@ img{width:100%;display:block;border-radius:4px}
 figcaption{margin-top:7px}figcaption a{margin-right:10px}
 code{font-size:.83em}
 @media(min-width:900px){small{position:absolute;right:104%;top:4px;white-space:nowrap}}
-</style><main><nav><a href="../index.html?talk=2016-managing-many-models-with-r#read">Reviewed version ↗</a></nav>
-<h1>Managing many models with R</h1>''']
+</style><main><nav><a href="../index.html?talk=__SLUG__#read">Review editor ↗</a></nav>
+<h1>__TITLE__</h1>''']
+page[0] = page[0].replace("__TITLE__",html.escape(title)).replace("__SLUG__",folder.name)
 def stamp(t):
-    return f'<a target="_blank" href="{html.escape(url)}&amp;t={t}s">{t//60}:{t%60:02} ↗</a>'
-page.append(f'<nav>Hadley Wickham · 2016 · Decisions selected {len(selected)} screenshots</nav>')
+    link = url + (f"#t={t}s" if "vimeo.com" in url else f"&t={t}s")
+    return f'<a target="_blank" href="{html.escape(link)}">{t//60}:{t%60:02} ↗</a>'
+page.append(f'<nav>Hadley Wickham · {row["date"][:4]} · Decisions selected {len(selected)} screenshots</nav>')
 page.append('<nav>'+' · '.join(f'<a href="#section-{n}">{html.escape(h["title"])}</a>' for n,h in headings.items())+'</nav>')
 for p in paragraphs:
     n=p["number"]
@@ -57,6 +84,25 @@ for p in paragraphs:
         assert (folder/s["image"]).is_file() and s['alt'] and s['caption']
         page.append(f'''<figure id="frame-{t}"><a target="_blank" href="{s['image']}"><img loading="lazy" src="{s['image']}" alt="{html.escape(s['alt'])}"></a><figcaption>{stamp(t)}{html.escape(s['caption'])}</figcaption></figure>''')
 assert len(selected)==sum(x.startswith('<figure') for x in page)
-(folder/'decisions.html').write_text('\n'.join(page)+ '</main></html>')
-(folder/'decisions.md').write_text('\n\n'.join(markdown)+'\n')
+(output/'decisions.html').write_text('\n'.join(page)+ '</main></html>')
+(output/'decisions.md').write_text('\n\n'.join(markdown)+'\n')
 print(len(selected))
+
+# Publish the same text, headings and selection to the offline editor.
+if "TALK_DIR" in os.environ:
+    import json
+    data = output.parent / "data.js"
+    talks = json.loads(data.read_text().removeprefix("const talks = ").strip().removesuffix(";"))
+    talk = next(t for t in talks if t["slug"] == folder.name)
+    for frame in frames:
+        frame["keep"] = frame["keep"] == "TRUE"
+        for field in ("time","paragraph","anchor"):
+            frame[field] = int(frame[field])
+    for p in paragraphs:
+        if p["number"] in headings:
+            p["heading"] = headings[p["number"]]["title"]
+        p["number"] = int(p["number"])
+        for key in ("start","end","match"):
+            p[key] = float(p[key])
+    talk.update(paras=paragraphs,shots=frames,draft=False,edition="proofread")
+    data.write_text("const talks = "+json.dumps(talks)+";")

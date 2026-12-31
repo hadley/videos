@@ -1,9 +1,5 @@
 # You can't do data science in a GUI
 
-Hello. Thank you for coming to our meeting today. In regards to You Can't Do Data Science in a GUI with Hadley Wickham, Chief Data Scientist at RStudio, as well as a member of the R Foundation and an adjunct professor at Stanford and at the University of Auckland. He builds both computational and cognitive tools to make data science easier, faster, and more fun. His work includes various packages as well as principled software development. Also, he enjoys writing, educating, and speaking to promote the use of R for data science, and you can learn more from his website.
-
-So, please help me to give a very warm welcome to Hadley.
-
 Good evening. So, tonight I've given you a deliberately provocatively titled talk to hopefully entice you in here, but hopefully there won't be too much that you disagree with in my talk. So, I'm going to talk about my beliefs about data science, some of the tools that I've worked on.
 
 But before we can do that, I think it's really useful to talk about what is data science? There's now approximately a billion different Venn diagrams showing you what data science is, but to me I think the definition is pretty simple. Whenever you're struggling with data, whenever you're trying to understand what's going on with data, when you're trying to turn that raw data into insight and understanding or discoveries, I think that's data science.

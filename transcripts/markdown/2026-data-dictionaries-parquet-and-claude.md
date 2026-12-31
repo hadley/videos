@@ -1,7 +1,5 @@
 # Data dictionaries, parquet, & Claude
 
-I am joined today by our lab manager, Hadley Wickham. Hadley, would you introduce yourself?
-
 Hi everyone, I'm Hadley. I make R packages and do R stuff.
 
 Hadley makes R packages and does R stuff, and today Hadley is going to be talking about the combination of data dictionaries, Claude, parquet files, in order to help us make our data sensible to not only human beings but also to machines. Hadley, will you give us a little rundown and then feel free to share your screen and jump right in?

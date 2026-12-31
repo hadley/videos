@@ -1,15 +1,5 @@
 # Q&A with Hadley Wickham
 
-Welcome, everyone. Today we're having a conversation with Hadley Wickham, Chief Scientist at Posit, the company behind RStudio. Hadley is the author or co-author of several books, and hopefully I will remember to list all of them this time.
-
-So we have *R for Data Science*, which of course the community is named after, with Garrett Grolemund, and now being joined by Mine Çetinkaya-Rundel for the second edition. Oh, and there it is. Excellent. I hadn't checked the dates on that one.
-
-*ggplot2: Elegant Graphics for Data Analysis*, being joined by Daniel Navarro and Thomas Lin Pedersen for the third edition. *R Packages* with Jenny Bryan, which I have pre-ordered. I know that one's coming very soon for the second edition.
-
-And then the two books that, at least theoretically, we are focusing more on today: *Advanced R*, which had the second edition a few years ago, and *Mastering Shiny*. And he also has a book of cocktail recipes, but I think that one's harder to buy these days. So I think that was everything. Oh, yeah, there you go.
-
-And of course, he also leads the tidyverse and r-lib open source dev teams and contributes to a wide array of packages. So thank you for joining us, Hadley.
-
 You're welcome.
 
 All right. So I want to start by getting the elephant in the room out of the way. What can you tell us about the recent activities at Posit, and specifically, how do you think it might impact our package development and our RStudio IDE?

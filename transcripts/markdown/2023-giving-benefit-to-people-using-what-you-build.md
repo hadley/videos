@@ -1,21 +1,5 @@
 # Giving benefit to people using what you build
 
-Happy Thursday, everybody, and welcome back to the Data Science Hangout. Let's see if we remember how to do this today. We were on a little bit of a break for July, but so excited to see everybody back here. Hope everyone's having a great week.
-
-If this is your first time joining us today, I know this is a pretty big group here today, so it's so nice to meet you. Thank you for spending your Thursday with all of us.
-
-If we haven't met yet, I'm Rachel Dempsey. I lead our pro community here at Posit, and the Data Science Hangout is our open space to chat about data science leadership, questions you're facing, and getting to hear about what's going on in the world of data across different industries. And so every Thursday, we feature a different data leader from the community, and together we're all dedicated to making this a welcoming environment for everybody.
-
-So we love hearing from everyone in this environment, no matter your level of experience or area of work. This is a casual conversation with us all here, so it's totally okay to just listen in, too. But there's always three ways that you could jump in and ask questions or provide your own perspective, too.
-
-You can jump in by raising your hand on Zoom. You can put questions in the Zoom chat, and feel free to always put a little star next to it if you want me to read it instead. Maybe you're in a coffee shop or something. Or I could call on you to ask your question and introduce yourself.
-
-And then lastly, we also have a Slido link where you can ask questions anonymously, and Hannah or someone from the team will share that in the chat. Oh, you already did. Thank you.
-
-Well, I am so excited to be joined by my co-host today for the Data Science Hangout, Hadley Wickham. Hadley is Chief Scientist at Posit and builds tools to make data science easier, faster, and more fun. You might know Hadley's work for packages like the tidyverse, including ggplot2 and dplyr, and much more.
-
-But Hadley, I'd love to have you introduce yourself, maybe tell us something you like to do outside of work, too, and a little bit about what it means to be Chief Scientist here at Posit.
-
 Sure thing. Thanks for having me, Rachel, for finally inviting me. It's starting to get a little hurtful, but glad I could finally make it.
 
 So, outside of work, I'd say I have a dog. It's Lola. She's a 13-year-old Shar-Pei, and that's pretty much what she does these days, is sleep. I write books. This is one of my books that I wrote recently, the cocktail book, because I'm also really into cocktails.

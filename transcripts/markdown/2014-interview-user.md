@@ -1,7 +1,5 @@
 # Interview
 
-That's how I got to actually know about R, is through the Hadleyverse, as people call it. You're probably most famous for ggplot2, if not dplyr. Of those packages, is there anything in particular that you're really particularly proud of?
-
 That's a good question. I mean, I think, to me, the thing that gets me most excited is this sort of vision of how data analysis should be and how I can help people do data analysis where they don't have to fight the tools, it just naturally helps them solve the problems that they're interested in. That gets me really excited, and then it's just seeing what people do with it.
 
 I love the ggplot2 mailing list. It's such a fantastic resource, and on Stack Overflow there's just so many people helping other people use the tools I've created. It's tremendously satisfying.

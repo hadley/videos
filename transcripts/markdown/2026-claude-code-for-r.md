@@ -1,7 +1,5 @@
 # Claude Code for R
 
-Hadley, over to you.
-
 Thanks, Ella. Let's go. Okay, you can hopefully see my screen. And you can still see my screen?
 
 Yes.

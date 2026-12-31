@@ -1,7 +1,5 @@
 # Analyzing a TidyTuesday dataset with Posit Assistant
 
-Alright, let's go ahead and get started. I am so excited to announce our lead leader today is Hadley Wickham. Hadley, would you like to introduce yourself really quick?
-
 I am Hadley, and I'm chief scientist at Posit, and I make R packages.
 
 Hadley makes R packages, no big deal. Okay, so Hadley, what are you going to be doing with us today? And would you like to go ahead and share your screen?

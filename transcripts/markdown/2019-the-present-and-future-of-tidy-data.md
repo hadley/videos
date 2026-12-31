@@ -1,9 +1,5 @@
 # The present and future of tidy data
 
-Good evening, everyone. Welcome to the April meeting of the New South Wales branch society, a branch of the Statistical Society of Australia. We're a bit late for our April meeting because we had such a great speaker to bring to you all the way from Houston, Texas, y'all.
-
-Hadley Wickham is—well, I asked him if he wanted me to read out his bio, and he said read as little as possible. So, Hadley Wickham, everyone.
-
 So, can you all hear me okay? Today I'm going to talk about tidy data, and not just tidy data, but kind of like tidier data. I'm going to talk a little bit about some recent work I've been doing with tidyr, and then I'm going to show you a bunch of tidy datasets that will likely make you feel uncomfortable in various ways. So, use that to kind of inspire thoughts about maybe what are some things that we need more than just—
 
 But before we get into that, I have a challenge for you all, and that is: What is tidy data? There are three important principles behind tidy data. I want you to try and brainstorm them with your neighbor. You have one minute, starting now.

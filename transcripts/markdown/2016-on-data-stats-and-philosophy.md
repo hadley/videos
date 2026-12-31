@@ -1,15 +1,5 @@
 # on data, stats, & philosophy
 
-This Week in Startups is brought to you by Braintree. Looking to set up payments for your business? Braintree gives your app or website a payment solution that accepts just about every payment method with one simple integration. Plus, we'll give you your first $50,000 in transactions fee-free. To learn more, visit braintreepayments.com/twist.
-
-And Squarespace. Start building your website today at squarespace.com. Enter offer code TWIST at checkout to get 10% off. Squarespace, build it beautiful.
-
-Hey everybody. Data is eating the world, you all know that. And data science, data scientists, and just trying to understand what's going on in the world is one of the huge opportunities of our lifetime and our future lifetimes here on the planet because, let's face it, we've figured out a lot of what happens in the mechanical world, the industrial age, and even in semiconductors and figuring out hardware.
-
-A lot of these problems have been solved and we're on a pretty predictable trajectory. Where we're not on a predictable route is data. Reams and reams of data are being collected all over the world, things like our location, things like our DNA, and we don't know how to make sense of it. Well, we're going to need tools and we're going to need people to think about data. And this is where, of course, data science comes in, and data scientists.
-
-And today on the program Hadley Wickham is with us, and he is—I guess people have told me you're the preeminent data science person in the world. I don't know what exactly if that is—you're laughing—but I think it's kind of true because you wrote RStudio, which is the open source software that everybody uses to do big data statistics. Is that fair?
-
 Yeah, I didn't write RStudio itself, but I've written a lot of R packages that help people do data science.
 
 So, when you define data science, I gave my little preamble of why I think it's important. I saw you nodding in my peripheral vision. Data science has become super important in the last 10 or 20 years in a way that it wasn't as big of a focus before that. Is that because we're just storing more data?

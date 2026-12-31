@@ -1,13 +1,5 @@
 # y code when ai?
 
-All right. Hello, everyone. Good morning and good afternoon. Welcome to the ASA Section on Statistical Learning and Data Science monthly webinar. My name is Bocheng Wang from the University of Iowa, and I will be your moderator.
-
-Before we begin, I would like to briefly promote two upcoming events. The first one is a conference called StanCon, which will be in July at Harvard, and this is our first peer-reviewed conference. The second is our SLDS session conference in November in New York City. We warmly welcome you to attend those meetings.
-
-Now it's my great pleasure to introduce today's speaker, Dr. Hadley Wickham. Hadley Wickham is chief scientist at Posit, PBC, winner of the 2019 COPSS award, and a member of the R Foundation. He builds tools, both computational and cognitive, to make data science easier, faster, and more fun.
-
-His work includes packages for data science like the tidyverse, which includes ggplot2, dplyr, and tidyr, and principled software development like roxygen2, testthat, and pkgdown. He is also a writer, educator, and speaker promoting the use of R for data science. Today's talk is on “Why Code != AI,” so let's figure out why. Dr. Wickham, over to you.
-
 Thank you. Thanks for having me. So today I wanted to share my thinking about AI. I'm someone who writes a lot of code. It's really, I think, changed the way that I produce R packages, but I still fundamentally believe that code is super important. So that's something we'll talk through today.
 
 Given the success of packages like dplyr, I also have an alternative talk title for you, which is “Low-Key Genuinely Skills-Maxing for Real Before You Get Code-Mogged by AI.” So if you understand what that means, you are well set up to succeed in the coming months.
