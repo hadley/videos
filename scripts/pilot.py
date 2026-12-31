@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-with open('transcripts/index.csv') as source:
+with open('recordings/index.csv') as source:
     rows = list(csv.DictReader(source))
 if __name__ == '__main__':
     action, slug = sys.argv[1:]
@@ -45,7 +45,7 @@ def frames(row):
     import cv2
     import numpy as np
     slug = Path(row['media']).stem
-    directory = root / slug / 'images'
+    directory = Path('cache/previews') / slug / 'images'
     directory.mkdir(exist_ok=True, parents=True)
     import os
     demo = os.getenv('FORMAT') == 'demo'

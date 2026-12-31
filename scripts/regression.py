@@ -1,47 +1,45 @@
-"""Rebuild cached pilots without modifying their published data or browser keys."""
+"""Rebuild each illustrated recording and compare it with the committed reader."""
 import json
-from copy import deepcopy
-from reviewed import apply_review, timings
 import os
 from pathlib import Path
 import subprocess
 import sys
+
+from editorial import read
+from reviewed import timings
 
 
 def payload(path):
     return json.loads(path.read_text().split(" = ", 1)[1].strip().removesuffix(";"))
 
 
-def check(slug, baseline):
+def check(slug):
+    source = timings[slug].parent
     folder = Path("cache/previews") / slug
     subprocess.run([sys.executable, "scripts/models-preview.py"],
                    env=dict(os.environ, TALK_DIR=str(folder)), check=True)
     build = folder / "build"
     talk = payload(build / "talk.js")
-    baseline = deepcopy(baseline)
-    apply_review(baseline)
-    for field in ["paras", "shots"]:
-        if talk[field] != baseline[field]:
-            old, new = baseline[field], talk[field]
-            for a, b in zip(old, new):
-                if a != b:
-                    raise ValueError((slug, field, a.get("number"), [k for k in a.keys() | b.keys() if a.get(k) != b.get(k)]))
-            raise ValueError((slug, field, len(old), len(new)))
-    original = Path("site/pilot")/slug
-    if slug not in timings or payload(original/"talk.js")["paras"] == baseline["paras"]:
-        assert (build/"decisions.md").read_bytes() == (original/"decisions.md").read_bytes()
+    assert (build/"decisions.md").read_bytes() == (source/"README.md").read_bytes()
+    selected = [s for s in talk["shots"] if s["keep"]]
+    assert [s["image"] for s in selected] == [s["image"] for s in read(source/"screenshots.csv")]
+    assert {source/s["image"] for s in selected} == set((source/"images").glob("*.jpg"))
+    html = (build/"decisions.html").read_text()
     for p in talk["paras"]:
         if "heading" in p:
-            assert f'id="section-{p["number"]}"' in (build/"decisions.html").read_text()
+            assert f'id="section-{p["number"]}"' in html
+    if slug.startswith("2016-managing-"):
+        assert any(p.get("heading") == "Q&A" and p["number"] == 118 for p in talk["paras"])
+    if slug.startswith("2026-analyzing-"):
+        assert not any(426.16 <= p["start"] < 506.56 for p in talk["paras"])
     print("PASS", slug)
 
 
 if __name__ == "__main__":
-    baseline = {t["slug"]:t for t in payload(Path("site/pilot/data.js"))}
     failed = []
-    for slug in Path("scripts/regression.txt").read_text().splitlines():
+    for slug in sorted(set(timings) | set(Path("scripts/regression.txt").read_text().splitlines())):
         try:
-            check(slug, baseline[slug])
+            check(slug)
         except Exception as error:
             print(slug, repr(error))
             failed.append(slug)

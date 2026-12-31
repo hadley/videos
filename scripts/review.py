@@ -10,17 +10,19 @@ import tempfile
 
 root = Path(__file__).resolve().parents[1]
 site = root / "site/pilot"
+if not (site/"catalog.js").exists():
+    subprocess.run([sys.executable, "scripts/batch.py", "--published"], cwd=root, check=True)
 catalog = json.loads((site/"catalog.js").read_text().split(" = ",1)[1].strip().rstrip(";"))
 slugs = {t["slug"] for t in catalog}
 token = secrets.token_urlsafe(32)
-destination = root / "data/reviews/live"
+destination = root / "recordings"
 
 
 def save(data):
     slug = data["slug"]
     if slug not in slugs or not all(isinstance(data[k],str) for k in ("markdown","csv","notes")):
         raise ValueError("Unknown recording or invalid files")
-    folder = destination / slug
+    folder = destination / slug / "review"
     folder.mkdir(parents=True, exist_ok=True)
     for name, key in [("transcript.md","markdown"), ("decisions.csv","csv"), ("notes.md","notes")]:
         with tempfile.NamedTemporaryFile(mode="w",dir=folder,delete=False,encoding="utf-8") as f:

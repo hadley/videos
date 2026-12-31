@@ -40,7 +40,7 @@ def download(row):
 
 
 if __name__ == "__main__":
-    for folder in ["cache/audio", "media", "transcripts"]:
+    for folder in ["cache/audio", "media", "recordings"]:
         Path(folder).mkdir(exist_ok=True, parents=True)
     with open("data/talks.csv") as source, concurrent.futures.ThreadPoolExecutor(5) as pool:
         list(pool.map(download, csv.DictReader(source)))

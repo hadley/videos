@@ -1,5 +1,5 @@
 folder <- Sys.getenv("TALK_DIR")
-index <- read.csv("transcripts/index.csv")
+index <- read.csv("recordings/index.csv")
 talks <- read.csv("data/talks.csv")
 url <- index$url[
   tools::file_path_sans_ext(basename(index$media)) == basename(folder)

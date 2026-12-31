@@ -1,0 +1,12 @@
+image,time,paragraph,anchor,alt,caption
+images/00029.jpg,29,2,2,"For f(x, ""y"", 1), an orange call node points to four children: the function name f, followed by x, ""y"", and 1.",A tree for a simple function call.
+images/00042.jpg,42,3,3,"In f(g(x), ""y"", 1), the first argument is another call node, which branches to g and x.",A nested call adds a level to the tree.
+images/00048.jpg,48,3,3,"The tree for y <- x * 10 has children <-, y, and a multiplication call. The multiplication node branches to *, x, and 10.",A tree for an assignment expression.
+images/00071.jpg,71,4,4,"The expression `<-`(y, `*`(x, 10)) is shown as a tree: the assignment call branches to `<-`, y, and a multiplication call, which branches to `*`, x, and 10.",An R expression in prefix form and as a tree.
+images/00101.jpg,101,5,5,A function using expr(z) returns z when called with a + b. A function using enexpr(z) returns the user-supplied expression x + y.,Comparing expr() and enexpr().
+images/00124.jpg,124,6,6,"Blue marks expressions evaluated using usual R rules, such as x + y in mean(). Green marks quoted names evaluated with special rules, including disp and mpg in aes(), ggplot2 in library(), and y on the left of an assignment.",Evaluated and quoted arguments in R code.
+images/00155.jpg,155,7,7,"The code saves `expr(x + y)` as `xy`, then uses `expr(!!xy + z)`. A callout identifies `!!` as unquote, pronounced “bang-bang.”",Building an expression with unquoting.
+images/00183.jpg,183,8,8,"The tree for `expr(f(!!x, y))` has a dashed placeholder between `f` and `y`. Below it, the tree for `x <- expr(a + b)` branches to `+`, `a`, and `b`.",Two expression trees before unquoting.
+images/00213.jpg,213,10,10,"Both functions capture arguments with enexpr() and unquote them with !!: one inserts x and y into aes(), while the other inserts a variable into mean() and sd().",Two tidyverse wrapper functions.
+images/00259.jpg,259,13,13,"A slide reads “This quite doesn’t work!”, with “quite” inserted in red.",A caveat about the wrapper pattern.
+images/00265.jpg,265,13,13,"my_mutate() sets n to 10 and captures its argument with enexpr(); outside the function, n is 100. The call uses x + n, but the displayed output shows x as 1.00 and y as 10.",An expression evaluated in the wrong environment.

@@ -12,11 +12,12 @@ folder = pilot.Path(os.environ["TALK_DIR"])
 row = next(r for r in pilot.rows if pilot.Path(r["media"]).stem == folder.name)
 folder.mkdir(parents=True,exist_ok=True)
 original = pilot.root / folder.name
-(original/"images").mkdir(parents=True,exist_ok=True)
-if not (folder/"images").exists():
-    (folder/"images").symlink_to((original/"images").resolve(),target_is_directory=True)
-row["transcript"] = f"transcripts/{folder.name}.txt"
-row["markdown"] = f"transcripts/markdown/{folder.name}.md"
+(folder/"images").mkdir(parents=True,exist_ok=True)
+original.mkdir(parents=True,exist_ok=True)
+if not (original/"images").exists():
+    (original/"images").symlink_to((folder/"images").resolve(),target_is_directory=True)
+row["transcript"] = f"recordings/{folder.name}/raw.txt"
+row["markdown"] = f"recordings/{folder.name}/transcript.md"
 paras = pilot.align(row)
 # Retain paragraph keys and the existing review timeline across proofreading.
 data = original / "talk.js"

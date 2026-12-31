@@ -6,7 +6,7 @@ paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
 shots <- read.csv(file.path(folder, "screenshots.csv"))
 shots <- shots[order(shots$time), ]
 shots$anchor <- paragraphs$number[pmax(1, findInterval(shots$time, paragraphs$start))]
-index <- read.csv("transcripts/index.csv")
+index <- read.csv("recordings/index.csv")
 talks <- read.csv("data/talks.csv")
 url <- index$url[
   tools::file_path_sans_ext(basename(index$media)) == basename(folder)
@@ -21,7 +21,7 @@ if (any(talks$url %in% url & talks$type %in% c("interview", "podcast"))) {
     }))
   )
   # Prefer reviewed Markdown headings, then the automatically proposed topics.
-  md <- file.path("transcripts/markdown", paste0(basename(folder), ".md"))
+  md <- file.path("recordings", basename(folder), "transcript.md")
   blocks <- strsplit(paste(readLines(md), collapse = "\n"), "\n\n")[[1]][-1]
   is_heading <- startsWith(blocks, "## ")
   starts <- cumsum(!is_heading)[is_heading] + 1L

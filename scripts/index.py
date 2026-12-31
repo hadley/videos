@@ -35,10 +35,10 @@ def inspect_recording(row):
         flags.append("Check streams")
     if row["duration"] and abs(int(row["duration"]) - seconds) > 5:
         flags.append("Check duration")
-    transcript = Path("transcripts", key + ".txt")
+    transcript = Path("recordings", key, "raw.txt")
     if transcript.exists():
         result["transcript"] = str(transcript)
-        markdown = Path("transcripts/markdown", key + ".md")
+        markdown = Path("recordings", key, "transcript.md")
         if markdown.exists():
             result["markdown"] = str(markdown)
         result["words"] = len(transcript.read_text().split())
@@ -60,10 +60,11 @@ if __name__ == "__main__":
         if Path("media", slugs[key] + ".mp4").exists():
             rows.append(inspect_recording(dict(local_id=key, title=title, date=slugs[key][:4], url="", duration="")))
     rows.sort(key=lambda row: row["date"])
+    Path("cache").mkdir(exist_ok=True)
     with open("cache/index.csv", "w", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(output, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    Path("cache/index.csv").replace("transcripts/index.csv")
+    Path("cache/index.csv").replace("recordings/index.csv")
     from collections import Counter
     print(Counter(row["status"] for row in rows))

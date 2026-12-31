@@ -12,16 +12,13 @@ prompt <- paste(
 )
 edit <- function(i) {
   row <- rows[i, ]
-  output <- file.path(
-    "transcripts/markdown",
-    sub("txt$", "md", basename(row$transcript))
-  )
+  output <- file.path(dirname(row$transcript), "transcript.md")
   if (file.exists(output)) {
     return(invisible(NULL))
   }
   raw <- paste(readLines(row$transcript), collapse = " ")
   joins <- read.csv("data/reviews/chunk-joins.csv", colClasses = "character")
-  slug <- tools::file_path_sans_ext(basename(row$transcript))
+  slug <- basename(dirname(row$transcript))
   for (j in which(joins$slug == slug)) {
     stopifnot(lengths(regmatches(raw, gregexpr(joins$before[j], raw, fixed = TRUE))) == 1)
     raw <- sub(joins$before[j], joins$after[j], raw, fixed = TRUE)
@@ -70,15 +67,15 @@ edit <- function(i) {
   )
   message(output)
 }
-rows <- read.csv("transcripts/index.csv", colClasses = "character")
+rows <- read.csv("recordings/index.csv", colClasses = "character")
 rows <- subset(rows, nzchar(transcript))
 rows <- rows[order(file.size(rows$transcript)), ]
 args <- commandArgs(TRUE)
 if (length(args) == 1) {
-  rows <- read.csv("transcripts/index.csv", colClasses = "character")
+  rows <- read.csv("recordings/index.csv", colClasses = "character")
   rows <- rows[tools::file_path_sans_ext(basename(rows$media)) == args[1], ]
   stopifnot(nrow(rows) == 1)
-  rows$transcript <- paste0("transcripts/", args[1], ".txt")
+  rows$transcript <- file.path("recordings", args[1], "raw.txt")
   edit(1)
 } else if (length(args)) {
   for (i in seq(as.integer(args[1]), nrow(rows), by = as.integer(args[2]))) {

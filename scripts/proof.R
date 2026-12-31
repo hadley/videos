@@ -2,7 +2,7 @@ source("scripts/edit.R")
 folder <- Sys.getenv("TALK_DIR")
 slug <- basename(folder)
 p <- read.csv(file.path(folder, "paragraphs.csv"))
-row <- read.csv("transcripts/index.csv")
+row <- read.csv("recordings/index.csv")
 row <- row[tools::file_path_sans_ext(basename(row$media)) == slug, ]
 conversation <- Sys.getenv("FORMAT") %in% c("interview","podcast","discussion","demo")
 prompt <- paste(prompt, paste(readLines("scripts/TRANSCRIPTS.md"),collapse="\n"),

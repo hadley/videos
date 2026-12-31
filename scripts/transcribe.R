@@ -47,11 +47,12 @@ transcribe <- function(file, terms = character()) {
   resp_body_json(response)
 }
 
-index <- read.csv("transcripts/index.csv")
+index <- read.csv("recordings/index.csv")
 names_map <- read.csv("data/filenames.csv", colClasses = "character")
 process <- function(file) {
   id <- tools::file_path_sans_ext(basename(file))
-  target <- paste0("transcripts/", id, ".txt")
+  target <- file.path("recordings", id, "raw.txt")
+  dir.create(dirname(target), recursive = TRUE, showWarnings = FALSE)
   if (file.exists(target)) {
     return()
   }
@@ -106,13 +107,13 @@ process <- function(file) {
       readRDS(paste0(tail(parts, 1), ".rds"))$usage$total_input_tokens < 50
     )
   }
-  temporary <- tempfile(tmpdir = "transcripts")
+  temporary <- tempfile(tmpdir = dirname(target))
   writeLines(paste(text, collapse = "\n\n"), temporary)
   stopifnot(file.rename(temporary, target))
   message(id, " ", sum(nchar(text)))
 }
 if (sys.nframe() == 0) {
-  dir.create("transcripts", showWarnings = FALSE)
+  dir.create("recordings", showWarnings = FALSE)
   args <- commandArgs(TRUE)
   stopifnot(length(args) > 0)
   for (slug in args) {

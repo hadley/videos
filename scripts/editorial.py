@@ -58,7 +58,7 @@ def transcript_blocks(path):
 
 
 def speaker_text(slug, paragraphs):
-    path = Path("transcripts/markdown") / (slug + ".md")
+    path = Path("recordings") / slug / "transcript.md"
     if not path.exists():
         return
     blocks = transcript_blocks(path)

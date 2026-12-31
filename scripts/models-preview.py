@@ -9,13 +9,16 @@ from pathlib import Path
 
 folder = Path(os.environ["TALK_DIR"])
 output = folder / "build"
-output.mkdir(exist_ok=True)
+output.mkdir(parents=True,exist_ok=True)
 original = Path("site/pilot") / folder.name
 preview = folder / "preview.csv"
 paragraphs = []
-with preview.open() as source:
-    frames = list(csv.DictReader(source))
-with open("transcripts/index.csv") as source:
+if folder.name not in timings and not preview.exists():
+    raise FileNotFoundError(preview)
+frames = read(preview)
+if folder.name in timings:
+    frames = [s for s in frames if (folder/s["image"]).is_file()]
+with open("recordings/index.csv") as source:
     row = next(r for r in csv.DictReader(source) if Path(r["media"]).stem == folder.name)
 url, title = row["url"], row["title"]
 # Reviewed Markdown supplies headings. Slide timings still identify divider images.
@@ -141,7 +144,8 @@ for p in paragraphs:
         t=int(s["time"])
         alt=s["alt"].replace("[",r"\[").replace("]",r"\]")
         markdown.extend([f"![{alt}]({s['image']})",s["caption"]])
-        assert (folder/s["image"]).is_file() and s['alt'] and s['caption']
+        image_root = timings[folder.name].parent if folder.name in timings else folder
+        assert (image_root/s["image"]).is_file() and s["alt"] and s["caption"]
         page.append(f'''<figure id="frame-{t}"><a target="_blank" href="{s['image']}"><img loading="lazy" src="{s['image']}" alt="{html.escape(s['alt'])}"></a><figcaption>{stamp(t)}{html.escape(s['caption'])}</figcaption></figure>''')
 assert len(selected)==sum(x.startswith('<figure') for x in page)
 (output/'decisions.html').write_text('\n'.join(page)+ '</main><script src="../sections.js"></script><script>addContents(document.querySelector("main"),document.querySelector("main>nav:last-of-type"))</script></html>')

@@ -1,0 +1,46 @@
+image,time,paragraph,anchor,alt,caption
+images/00065.jpg,65,4,4,"The slide shows an R function named bizarro with an empty body, before its type-specific behavior is added.",Introducing the bizarro function.
+images/00073.jpg,73,4,4,The function checks is.numeric(x) and returns -x. The example bizarro(1) returns -1.,Handling numeric inputs.
+images/00079.jpg,79,4,4,An else-if branch checks is.logical(x) and returns !x. The example bizarro(TRUE) returns FALSE.,Handling logical inputs.
+images/00085.jpg,85,4,4,"A character branch applies str_reverse(x). The example bizarro(""abc"") returns ""cba"".",Handling character inputs.
+images/00091.jpg,91,4,4,"An if-else chain negates numeric values, inverts logical values, reverses character strings, and reverses factor levels.",The bizarro function handles four R data types.
+images/00097.jpg,97,5,5,"A final else branch calls stop(""Not supported""). The example bizarro(bizarro) produces that error.",The function rejects unsupported inputs.
+images/00103.jpg,103,5,5,A new slide poses the question without listing any problems yet.,What is wrong with this function?
+images/00110.jpg,110,6,6,The slide states that handling more data types makes the function bigger and bigger.,A growing function is the first problem.
+images/00138.jpg,138,7,7,The presenter stands beside code that checks for several classes beginning with A. Each branch contains an ellipsis instead of an implementation.,An if-else version of print.
+images/00160.jpg,160,8,8,The slide states that only the function’s author can add new types.,A second problem with the function.
+images/00200.jpg,200,9,9,A fairy-tale illustration shows three different-sized bears gathered around a table.,The three bears introduce an analogy for R’s object-oriented systems.
+images/00208.jpg,208,9,9,"An S3 label appears above the medium-sized bear, illustrating the speaker’s comparison.",S3 is represented by mama bear.
+images/00242.jpg,242,10,10,"An S4 label appears above the largest bear, alongside the S3 label above the medium-sized bear.",S4 joins the analogy as papa bear.
+images/00277.jpg,277,11,11,"R7 labels the smallest bear, and the slide adds “R7 = S3 + S4,” illustrating the goal of combining the best parts of both systems.",R7 completes the three-bears analogy.
+images/00284.jpg,284,12,12,"The slide shows `library(R7)` with a callout saying “For now!”, indicating that loading the package is expected to be temporary.",Loading R7 for the example.
+images/00291.jpg,291,12,12,The slide still shows `library(R7)` and the “For now!” callout as the speaker discusses plans to incorporate R7 into R.,R7 as a package dependency.
+images/00321.jpg,321,13,13,"Below `library(R7)`, the slide adds `bizarro <- new_generic(""bizarro"", ""x"")`.",Creating the bizarro generic.
+images/00373.jpg,373,15,15,"Callouts label `""bizarro""` as the generic’s name and `""x""` as the argument used for dispatch. The result is assigned to `bizarro`.",Arguments to `new_generic`.
+images/00379.jpg,379,15,15,The slide contrasts a hand-written numeric check with an R7 method: both implementations return -x.,Defining a numeric method for bizarro.
+images/00402.jpg,402,16,16,"Callouts identify bizarro as the generic and class_numeric as the object type in method(bizarro, class_numeric).",The arguments to method().
+images/00425.jpg,425,17,17,A new callout highlights that both the original if block and the R7 method use -x; only the way the implementation is selected changes.,The numeric implementation stays the same.
+images/00441.jpg,441,18,18,"The slide replaces the is.logical(x) check with method(bizarro, class_logical). Both versions return !x.",Defining the logical method.
+images/00447.jpg,447,19,19,bizarro(1) returns -1 and bizarro(TRUE) returns FALSE. Calling bizarro(mean) produces an error because no method exists for a function object.,Testing the bizarro generic.
+images/00467.jpg,467,19,19,"The output identifies bizarro as an R7 generic and lists four methods: integer, double, character, and logical. The numeric method appears as separate integer and double methods.",Printing the R7 generic.
+images/00505.jpg,505,21,21,"Printing the hypothetical S3 version of bizarro shows a function containing UseMethod(""bizarro""), rather than a list of methods.",An S3 generic for comparison.
+images/00551.jpg,551,23,23,"A slide contrasts generics, which define behaviour, with classes, which define data.",The two parts of an object-oriented system.
+images/00563.jpg,563,24,24,"Code assigns new_class(""range"", properties = list(start = class_numeric, end = class_numeric)) to range.",Creating a range class in R7.
+images/00573.jpg,573,24,24,"Callouts identify range on the left of the assignment as the constructor function and ""range"" inside new_class() as the class name.",The range constructor and class name.
+images/00592.jpg,592,25,25,Additional callouts label end as a property name and class_numeric as its type; start has the same type.,Properties of the range class.
+images/00611.jpg,611,26,26,The constructor creates x with start 1 and end 10. Printing x shows both numeric properties; the slide also demonstrates @ access and a type error when assigning a character to end.,Creating and inspecting a range object.
+images/00617.jpg,617,26,26,"The slide shows x@start and assigns 20 to x@end. Assigning ""x"" to end instead produces an error because the property must be a double.",Accessing range properties with @.
+images/00664.jpg,664,28,28,"The constructor accepts start 10 and end 1 and prints both values, illustrating that numeric types alone do not enforce their ordering.",A range with reversed endpoints.
+images/00676.jpg,676,29,29,"The validator checks that start and end each have length one and that end is greater than or equal to start, returning a message if a check fails.",Adding a range validator.
+images/00709.jpg,709,30,30,"The validator checks that start and end each have length one and that end is greater than or equal to start, returning a message for the first failed check.",Validating an R7 range object.
+images/00725.jpg,725,31,31,The range class defines length with a getter that computes end minus start on demand.,A dynamic property in an R7 class.
+images/00779.jpg,779,33,33,"A payoff-versus-complexity diagram places S3 at low complexity and low payoff, and S4 at high complexity and high payoff.",Comparing S3 and S4.
+images/00785.jpg,785,33,33,"R7 appears near S3 on the complexity axis but higher on the payoff axis, approaching S4's payoff.",Adding R7 to the comparison.
+images/00804.jpg,804,34,34,Fourteen competing standards prompt a proposal for one universal standard; the result is fifteen competing standards. The comic illustrates the problem R7 aims to avoid.,An xkcd comic about competing standards.
+images/00832.jpg,832,35,35,"The slide lists R Core, Bioconductor, rOpenSci, RStudio/tidyverse, and other community members as participants.",R7 is a team effort.
+images/00865.jpg,865,36,36,"The slide lists formal class definitions, the @ field-extraction helper, multiple dispatch where needed, and a validator.",Features R7 draws from S4.
+images/00910.jpg,910,37,37,An R code example defines an rle class with class_list as its parent and a constructor that creates an object containing lengths and values.,Backward compatibility with S3.
+images/00927.jpg,927,37,37,A person class defines first_name and a dynamic firstName property. Its getter and setter warn that firstName is deprecated and redirect access to first_name.,R7 embraces data access.
+images/00953.jpg,953,38,38,The same person class example shows how direct access to the old firstName property can continue to work while warning users to switch to first_name.,A dynamic property preserves access to renamed data.
+images/01015.jpg,1015,40,40,"A pizza generic calls lowercase r7_dispatch(); the resulting error says the function must contain a call to R7_dispatch(), with a capital R.",A helpful error in an R7 generic.
+images/01041.jpg,1041,41,41,"The slide gives the project site, https://rconsortium.github.io/OOP-WG/, and the installation command remotes::install_github(""rconsortium/OOP-WG""). It asks what does not work or make sense and links to the slides at https://speakerdeck.com/hadley/r7-a-first-look.",Try R7 and share feedback.

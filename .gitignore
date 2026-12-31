@@ -8,3 +8,5 @@ __pycache__/
 site/pilot/
 
 /data/reviews/live/
+
+/recordings/*/review/

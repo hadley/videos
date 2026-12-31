@@ -1,17 +1,15 @@
 """Pair reviewed Markdown with the recording clock and stable paragraph IDs."""
-import json
 from pathlib import Path
 from editorial import read
 
-timings = {p.stem: p for p in Path("data/reviews/timings").glob("*.csv")}
-inclusions = json.loads(Path("data/reviews/editorial.json").read_text())
+timings = {p.parent.name:p for p in Path("recordings").glob("*/timings.csv")}
 
 
 def apply_review(talk):
     slug = talk["slug"]
     if slug not in timings:
         return
-    md = Path("transcripts/markdown") / (slug + ".md")
+    md = Path("recordings") / slug / "transcript.md"
     title, *blocks = md.read_text().strip().split("\n\n")
     if not title.startswith("# "):
         raise ValueError(f"Missing title in {md}")
@@ -40,8 +38,20 @@ def apply_review(talk):
     if len(retained) != len(paragraphs):
         raise ValueError(f"Duplicate paragraph IDs for {slug}")
     talk["paras"][:] = paragraphs
-    shots = talk["shots"]
-    shots[:] = [s for s in shots if s["paragraph"] in retained]
-    by_time = {s["time"]:s for s in shots}
-    for time, description in inclusions.get(slug, {}).items():
-        by_time[int(time)].update(keep=True, **description)
+    # Only selected frames are versioned. Retain local alternatives in the editor.
+    by_time = {s["time"]:dict(s, keep=False) for s in talk["shots"]
+               if s["paragraph"] in retained}
+    selected = set()
+    selection = md.parent/"screenshots.csv"
+    if not selection.is_file():
+        raise FileNotFoundError(selection)
+    for shot in read(selection):
+        for field in ("time", "paragraph", "anchor"):
+            shot[field] = int(shot[field])
+        t = shot["time"]
+        if (t in selected or shot["paragraph"] not in retained or
+                shot["image"] != f"images/{t:05}.jpg" or not (md.parent/shot["image"]).is_file()):
+            raise ValueError(f"Invalid selected screenshot for {slug} at {t}")
+        selected.add(t)
+        by_time[t] = dict(shot, keep=True)
+    talk["shots"][:] = [by_time[t] for t in sorted(by_time)]
