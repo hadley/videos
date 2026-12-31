@@ -10,6 +10,7 @@ folder = pilot.Path(os.environ["TALK_DIR"])
 row = next(r for r in pilot.rows if pilot.Path(r["media"]).stem == folder.name)
 folder.mkdir(parents=True,exist_ok=True)
 original = pilot.root / folder.name
+(original/"images").mkdir(parents=True,exist_ok=True)
 if not (folder/"images").exists():
     (folder/"images").symlink_to((original/"images").resolve(),target_is_directory=True)
 row["markdown"] = f"transcripts/markdown/{folder.name}.md"
@@ -18,8 +19,10 @@ starts = [p["start"] for p in paras]
 for i,p in enumerate(paras):
     p.update(number=i+1,end=starts[i+1] if i+1<len(starts) else int(row["seconds"]))
 pilot.save_csv(folder/"paragraphs.csv",paras)
-with (original/"screenshots.csv").open() as f:
-    times = {int(s["time"]) for s in pilot.csv.DictReader(f)}
+times = set()
+if (original/"screenshots.csv").exists():
+    with (original/"screenshots.csv").open() as f:
+        times = {int(s["time"]) for s in pilot.csv.DictReader(f)}
 video = cv2.VideoCapture(row["media"])
 for p in paras:
     a,b=p["start"],p["end"]

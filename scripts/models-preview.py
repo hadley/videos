@@ -1,6 +1,7 @@
 """Build a separate reader for the Decisions-only selection."""
 import csv
-from editorial import cut, dividers
+import re
+from editorial import cut, dividers, speaker_text
 import os
 import html
 from pathlib import Path
@@ -13,6 +14,7 @@ with (folder/"paragraphs.csv").open() as source:
 with preview.open() as source:
     frames = list(csv.DictReader(source))
 cut(folder.name, paragraphs, frames)
+speaker_text(folder.name, paragraphs)
 with open("transcripts/index.csv") as source:
     row = next(r for r in csv.DictReader(source) if Path(r["media"]).stem == folder.name)
 url, title = row["url"], row["title"]
@@ -22,6 +24,20 @@ if not sections.exists():
     sections = folder/"sections.auto.csv"
 with sections.open() as source:
     entries = list(csv.DictReader(source))
+if any("heading" in p for p in paragraphs):
+    entries = [dict(paragraph=p["number"],title=p["heading"],source="conversation",time=p["start"])
+               for p in paragraphs if "heading" in p]
+if entries and entries[0].get("source") == "conversation":
+    # Repeat the speaker name if a section opens in the middle of a turn.
+    starts = {r["paragraph"] for r in entries}
+    speaker = None
+    for paragraph in paragraphs:
+        text = paragraph["text"]
+        if paragraph["number"] in starts and speaker and not text.startswith("**"):
+            paragraph["text"] = speaker + " " + text
+        labels = re.findall(r"(?m)^\*\*[^*\n]+:\*\*",text)
+        if labels:
+            speaker = labels[-1]
 overrides = Path("data/reviews/headings") / (folder.name + ".csv")
 if overrides.exists():
     with overrides.open() as source:
@@ -55,16 +71,16 @@ h1{font:normal clamp(32px,5vw,46px)/1.1 Georgia;letter-spacing:-1.4px;margin:30p
 p{position:relative}small{display:block}figure{margin:24px 0 34px}
 img{width:100%;display:block;border-radius:4px}
 figcaption{margin-top:7px}figcaption a{margin-right:10px}
+.speaker{display:block;color:#175a48;font:600 15px/1.6 system-ui;margin-top:16px}
 code{font-size:.83em}
 @media(min-width:900px){small{position:absolute;right:104%;top:4px;white-space:nowrap}}
-</style><link rel="stylesheet" href="../zoom.css"><script defer src="../zoom.js"></script><body class="reader"><main><nav><a href="../index.html?talk=__SLUG__#read">Review editor ↗</a></nav>
+</style><link rel="stylesheet" href="../zoom.css"><link rel="stylesheet" href="../sections.css"><script defer src="../zoom.js"></script><body class="reader"><main><nav><a href="../index.html?talk=__SLUG__#read">Review editor ↗</a></nav>
 <h1>__TITLE__</h1>''']
 page[0] = page[0].replace("__TITLE__",html.escape(title)).replace("__SLUG__",folder.name)
 def stamp(t):
     link = url + (f"#t={t}s" if "vimeo.com" in url else f"&t={t}s")
     return f'<a target="_blank" href="{html.escape(link)}">{t//60}:{t%60:02} ↗</a>'
 page.append(f'<nav>Hadley Wickham · {row["date"][:4]} · Decisions selected {len(selected)} screenshots</nav>')
-page.append('<nav>'+' · '.join(f'<a href="#section-{n}">{html.escape(h["title"])}</a>' for n,h in headings.items())+'</nav>')
 for p in paragraphs:
     n=p["number"]
     if n in headings:
@@ -74,6 +90,7 @@ for p in paragraphs:
     markdown.append(p['text'])
     prose = ''.join('<code>'+html.escape(v)+'</code>' if i%2 else html.escape(v)
                     for i,v in enumerate(p['text'].split('`')))
+    prose = re.sub(r"(?m)^\*\*([^*\n]+):\*\* ", r'<strong class="speaker">\1</strong>', prose.replace("\\\n", "\n"))
     page.append(f'<p id="p{p["number"]}"><small>{stamp(int(float(p["start"])))}</small>{prose}</p>')
     for s in selected:
         if s["paragraph"]!=p["number"]:
@@ -84,7 +101,7 @@ for p in paragraphs:
         assert (folder/s["image"]).is_file() and s['alt'] and s['caption']
         page.append(f'''<figure id="frame-{t}"><a target="_blank" href="{s['image']}"><img loading="lazy" src="{s['image']}" alt="{html.escape(s['alt'])}"></a><figcaption>{stamp(t)}{html.escape(s['caption'])}</figcaption></figure>''')
 assert len(selected)==sum(x.startswith('<figure') for x in page)
-(output/'decisions.html').write_text('\n'.join(page)+ '</main></html>')
+(output/'decisions.html').write_text('\n'.join(page)+ '</main><script src="../sections.js"></script><script>addContents(document.querySelector("main"),document.querySelector("main>nav:last-of-type"))</script></html>')
 (output/'decisions.md').write_text('\n\n'.join(markdown)+'\n')
 print(len(selected))
 
@@ -93,7 +110,10 @@ if "TALK_DIR" in os.environ:
     import json
     data = output.parent / "data.js"
     talks = json.loads(data.read_text().removeprefix("const talks = ").strip().removesuffix(";"))
-    talk = next(t for t in talks if t["slug"] == folder.name)
+    talk = next((t for t in talks if t["slug"] == folder.name), None)
+    if talk is None:
+        talk = dict(slug=folder.name,title=row["title"],source=url,video=row["media"],previous={},sheets=[])
+        talks.append(talk)
     for frame in frames:
         frame["keep"] = frame["keep"] == "TRUE"
         for field in ("time","paragraph","anchor"):

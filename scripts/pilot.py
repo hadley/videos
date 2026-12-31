@@ -3,14 +3,14 @@
 # dependencies = ["parakeet-mlx", "rapidfuzz", "opencv-python-headless", "pillow"]
 # ///
 import csv
-from editorial import clean
+from editorial import clean, spoken as spoken_text, transcript_blocks
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-prefixes = ('2007-', '2011-tidy-', '2014-interview-strata', '2016-managing-', '2026-analyzing-')
+prefixes = ('2007-', '2011-tidy-', '2014-interview-strata', '2016-managing-', '2026-analyzing-', '2025-spreadsheets-')
 with open('transcripts/index.csv') as source:
     rows = [r for r in csv.DictReader(source) if Path(r['media']).stem.startswith(prefixes)]
 cache = Path('cache/pilot')
@@ -111,7 +111,7 @@ def align(row):
             spoken.extend(words(piece))
             times.extend([start]*len(words(piece)))
     if row['markdown']:
-        paragraphs = Path(row['markdown']).read_text().strip().split('\n\n')[1:]
+        paragraphs = transcript_blocks(Path(row['markdown']))
         raw = words(Path(row['transcript']).read_text())
     else:
         paragraphs = [' '.join(draft[i:i+4]) for i in range(0,len(draft),4)]
@@ -119,7 +119,7 @@ def align(row):
     def matches(a,b):
         return {j+k:i+k for i,j,n in Levenshtein.opcodes(a,b).as_matching_blocks() for k in range(n)}
     anchors = matches(spoken,raw)
-    edited = [words(p) for p in paragraphs]
+    edited = [words(spoken_text(p)) for p in paragraphs]
     offsets = matches(raw,[w for group in edited for w in group])
     pairs = sorted((i,times[anchors[j]]) for i,j in offsets.items() if j in anchors)
     axis,dates = zip(*pairs)
@@ -296,7 +296,7 @@ def players():
     player = cache / 'player'
     player.mkdir(exist_ok=True)
     for row, name, codec in [(rows[3], 'models', ['-c:v','copy']),
-                             (rows[4], 'demo', ['-c:v','h264_videotoolbox','-b:v','1800k'])]:
+                             (next(r for r in rows if Path(r['media']).stem.startswith('2026-analyzing-')), 'demo', ['-c:v','h264_videotoolbox','-b:v','1800k'])]:
         target = player / (name+'.mp4')
         if not target.exists():
             temp = target.with_suffix('.part.mp4')

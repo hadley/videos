@@ -71,6 +71,44 @@ ask <- function(indices, targets, mode, image_only = FALSE) {
           )
         ))
       )
+    } else if (mode == "interview") {
+      qs <- c(
+        qs,
+        list(
+          question(
+            paste0("together", i),
+            paste(
+              label,
+              "Would this make a clear introduction to the interview participants? Require both interviewer and guest visibly in the same frame, including split screen. Prefer a natural exchange with faces clearly visible. Reject close-ups of one person, blinks, motion blur and transitions."
+            )
+          ),
+          question(
+            paste0("solo", i),
+            paste(
+              label,
+              "Is this a clear natural portrait of a single interview participant with an unobstructed face and a good expression? Exclude blinks, motion blur and transitions."
+            )
+          ),
+          question(
+            paste0("visual", i),
+            paste(
+              label,
+              "Does this show new substantive visual material such as a chart, slide or software demonstration? Exclude views of the speakers, name banners, logos and camera cuts."
+            )
+          )
+        )
+      )
+    } else if (mode == "other_participant") {
+      qs <- c(
+        qs,
+        list(question(
+          paste0("other", i),
+          paste(
+            label,
+            "Does this show the other participant in this interview, compared to the first image? A new camera angle on the same speaker does not count."
+          )
+        ))
+      )
     } else if (mode == "joint") {
       qs <- c(
         qs,
