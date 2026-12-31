@@ -16,7 +16,7 @@ if (any(talks$url %in% url & talks$type %in% c("interview", "podcast"))) {
   # A heading may have been rejected as an illustration. Score before filtering.
   shots <- read.csv(file.path(folder, "screenshots.csv"))
   shots <- shots[order(shots$time), ]
-  shots$anchor <- pmax(1, findInterval(shots$time, paragraphs$start))
+  shots$anchor <- paragraphs$number[pmax(1, findInterval(shots$time, paragraphs$start))]
   shots$probability <- NA_real_
   if (nzchar(Sys.getenv("HEADING_SEED"))) {
     seed <- read.csv(Sys.getenv("HEADING_SEED"))

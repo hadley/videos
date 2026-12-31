@@ -9,7 +9,7 @@ dir.create("cache/models-review", showWarnings = FALSE)
 paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
 shots <- read.csv(file.path(folder, "screenshots.csv"))
 shots <- shots[order(shots$time), ]
-shots$anchor <- pmax(1, findInterval(shots$time, paragraphs$start))
+shots$anchor <- paragraphs$number[pmax(1, findInterval(shots$time, paragraphs$start))]
 index <- read.csv("transcripts/index.csv")
 talks <- read.csv("data/talks.csv")
 url <- index$url[
@@ -66,4 +66,23 @@ if (any(talks$url %in% url & talks$type %in% c("interview", "podcast"))) {
   shots$keep <- run("joint")$selected
 }
 shots$paragraph <- shots$anchor
+# Preserve explicit review choices and reuse descriptions for the same frame.
+if(file.exists(preview)){
+ old <- read.csv(preview, colClasses="character", na.strings=c("NA",""))
+ same <- match(shots$image,old$image)
+ for (field in c("alt","caption")){
+   prior <- old[[field]][same]
+   reuse <- !is.na(prior) & old$paragraph[same]==shots$paragraph
+   shots[[field]][which(reuse)] <- prior[which(reuse)]
+ }
+}
+review <- file.path("data/reviews",paste0(basename(folder),".csv"))
+if(file.exists(review)){
+ edits <- read.csv(review,colClasses="character")
+ matched <- match(edits$image,shots$image)
+ stopifnot(!anyNA(matched))
+ shots$keep[matched] <- as.logical(edits$keep)
+ shots$paragraph[matched] <- as.integer(edits$paragraph)
+ for(field in c("alt","caption"))shots[[field]][matched] <- edits[[field]]
+}
 write.csv(shots, preview, row.names = FALSE)

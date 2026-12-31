@@ -23,7 +23,7 @@ schema <- type_object(
   ))
 )
 model <- "gpt-6.1-terra"
-anchor <- pmax(1, findInterval(times, p$start))
+anchor <- p$number[pmax(1, findInterval(times, p$start))]
 extract <- function(ids) {
   input <- list()
   for (i in ids) {
