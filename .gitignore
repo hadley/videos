@@ -5,3 +5,4 @@ cache/
 media/
 __pycache__/
 .playwright-cli/
+site/pilot/

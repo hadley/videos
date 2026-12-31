@@ -1,0 +1,1 @@
+heading_prompt <- "Is this a section heading? Look for a standalone title that introduces the next part of the talk. A subtitle or illustration is fine. Exclude the opening title, agenda, and ordinary slides with a title above substantive content."
