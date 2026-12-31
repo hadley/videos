@@ -26,7 +26,7 @@ def cut(slug, paragraphs, frames):
             s["paragraph"] = paragraphs[0]["number"]
 
 def dividers(slug, entries):
-    times = {int(r["time"]) for r in entries if r.get("source") != "conversation"}
+    times = {int(r["time"]) for r in entries if r.get("source", "slide") == "slide"}
     for row in read(Path("data/reviews/heading-repeats.csv")):
         if row["slug"]==slug and int(row["heading"]) in times:
             times.add(int(row["repeat"]))

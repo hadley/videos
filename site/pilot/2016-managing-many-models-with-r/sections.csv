@@ -1,6 +1,7 @@
-time,paragraph,title
-253,12,Nested data
-813,33,Functional programming
-1579,66,Back to Gapminder
-1708,71,Models → tidy data
-2513,103,One more thing
+time,paragraph,title,source
+253,12,Nested data,slide
+813,33,Functional programming,slide
+1579,66,Back to Gapminder,slide
+1708,71,Models → tidy data,slide
+2513,103,One more thing,slide
+2881.92,118,Q&A,transcript

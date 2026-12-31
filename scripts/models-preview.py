@@ -24,7 +24,7 @@ if not sections.exists():
     sections = folder/"sections.auto.csv"
 with sections.open() as source:
     entries = list(csv.DictReader(source))
-if any("heading" in p for p in paragraphs):
+if not (folder/"sections.csv").exists() and any("heading" in p for p in paragraphs):
     entries = [dict(paragraph=p["number"],title=p["heading"],source="conversation",time=p["start"])
                for p in paragraphs if "heading" in p]
 if entries and entries[0].get("source") == "conversation":

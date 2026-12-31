@@ -234,17 +234,19 @@ Myself, two of these handsome gentlemen over here, and another two there, we are
 
 Got a question.
 
-Thank you. In a data frame, usually each column has an enforced class. When you're using it like this, each one is on this, and the lists can contain anything, so it's not consistent and enforced. Are you just ignoring that or do you have something to enforce it, like a stricter structure?
+## Q&A
 
-Let's just make this concrete. When you have these list columns, you'll notice here that each of these things is a linear model. And there's nothing stopping you from putting something else in there. You could put a table in there in this one, you could put a data frame in this one, you could put a function in this one. And there's absolutely nothing to stop you from doing that except your own common sense.
+**Audience:** Thank you. In a data frame, usually each column has an enforced class. When you're using it like this, each one is on this, and the lists can contain anything, so it's not consistent and enforced. Are you just ignoring that or do you have something to enforce it, like a stricter structure?
+
+**Hadley:** Let's just make this concrete. When you have these list columns, you'll notice here that each of these things is a linear model. And there's nothing stopping you from putting something else in there. You could put a table in there in this one, you could put a data frame in this one, you could put a function in this one. And there's absolutely nothing to stop you from doing that except your own common sense.
 
 Basically I'm going to be relying on the fact that by and large you're going to work with these things using, like, a map function. And I think it's going to be fairly difficult to accidentally end up with different things in here. That's kind of my belief currently. I don't believe I need to worry about it, so for now I'm not going to worry about it. And if it turns out that people really do like to do bad things, then I'll think about it.
 
 But this is in line with the philosophy of R: R lets you take that loaded gun and point it at your foot and pull the trigger if you want, and it's up to you to avoid doing that to yourself.
 
-Any more questions? Does someone else want to ask a question? We'll get the microphone to you in preparation. Up the back on the left, yeah.
+**Moderator:** Any more questions? Does someone else want to ask a question? We'll get the microphone to you in preparation. Up the back on the left, yeah.
 
-Hi, thanks for the great talk.
+**Audience:** Hi, thanks for the great talk.
 
 A comment briefly strikes me that the workflow you're describing here is a really different approach to what a lot of my peer friends and colleagues in the social sciences do, where they have a data set and the first thing they want to do is fit the one big model to rule them all. It's really challenging to break them of that notion that that's the way it should be done.
 
@@ -252,7 +254,7 @@ I guess two questions. First, with broom, what kinds of models does it work with
 
 In terms of my own experience doing some of this functional stuff, creating data frame columns that are lists, I've occasionally had issues where there's some subset of the data that breaks the function I want to run, and it crashes the whole thing rather than storing some kind of null or error. And that might be something that would be worth thinking about for the future.
 
-I'm going to answer both of your questions with Google searches. The first one, if you go to the broom homepage, you can't unfortunately just Google for broom, you have to Google for broom and R. But you see this is the list of packages that it currently supports, which is quite comprehensive. And David, the maintainer, is fairly active at adding new packages. And if you do want to do it yourself, it's a fairly simple process to do so.
+**Hadley:** I'm going to answer both of your questions with Google searches. The first one, if you go to the broom homepage, you can't unfortunately just Google for broom, you have to Google for broom and R. But you see this is the list of packages that it currently supports, which is quite comprehensive. And David, the maintainer, is fairly active at adding new packages. And if you do want to do it yourself, it's a fairly simple process to do so.
 
 The other challenge when you're doing these map functions, the whole thing either succeeds or the whole thing fails, which can be frustrating. Purrr provides another function called `safely`. And `safely` works a little bit like `try` in base R, but `safely` is a little bit different.
 
@@ -260,57 +262,57 @@ First of all, it's an adverb. `safely` takes a function as an input and returns 
 
 You can kind of easily, relatively easily work with this, and you can see there's some examples on this page. This is again the R for Data Science examples further on. Typically you want to do two things when you have an error. You want to extract the results that succeeded and work with those, and then you want to find the inputs that failed—and it's the other way. These are the inputs that failed, these are the results that succeeded, and then work with those. And purrr sort of also provides you with functions to make that as easy as possible.
 
-Another question, did you get the mic here?
+**Moderator:** Another question, did you get the mic here?
 
-The data frames you're talking about, are those bog-standard basic data frames or are those the data tables that people have talked about recently?
+**Audience:** The data frames you're talking about, are those bog-standard basic data frames or are those the data tables that people have talked about recently?
 
-The answer to that is slightly neither. These are what I call tibbles. Tibbles are basically, they're like 90% regular data frames, but data frames were invented, like, 20 years ago. And since they were invented, we've, I think, determined that some parts of what data frames do are good and some parts of what they do are annoying and stupid. Basically what tibble does is it takes the good parts and, in my opinion, makes the bad parts go away.
+**Hadley:** The answer to that is slightly neither. These are what I call tibbles. Tibbles are basically, they're like 90% regular data frames, but data frames were invented, like, 20 years ago. And since they were invented, we've, I think, determined that some parts of what data frames do are good and some parts of what they do are annoying and stupid. Basically what tibble does is it takes the good parts and, in my opinion, makes the bad parts go away.
 
 For example, there's a function called `data_frame` which is a replacement for `data.frame`, and the main difference is it does less. It tries to be less helpful. For example, it does not convert your character vectors into factors for you.
 
 And then tibbles have some other behaviors around subsetting that just make them a little bit more consistent. If you try and access a variable that does not exist, you get an error rather than a null. Or if you subset a regular data frame with a single column, you'll get a vector back. No matter how you subset a tibble, you'll always get another tibble back. They're basically sort of a thin wrapper around data frames that make life generally easier and errors more obvious.
 
-Next question.
+**Moderator:** Next question.
 
-Hey, I was just wondering, is there any ability to do parallelization within the map functions?
+**Audience:** Hey, I was just wondering, is there any ability to do parallelization within the map functions?
 
-There is not currently within the map functions, but there is a package called multidplyr—this is still mostly a proof of concept—which allows you to basically take a data frame and spread it across multiple cores in your computer. And then all of the dplyr functions work in exactly the same way that you're used to, but transparently the request is spread across multiple cores. You could use multidplyr and, because the workflow I showed you used `mutate`, you kind of get parallelization for free.
+**Hadley:** There is not currently within the map functions, but there is a package called multidplyr—this is still mostly a proof of concept—which allows you to basically take a data frame and spread it across multiple cores in your computer. And then all of the dplyr functions work in exactly the same way that you're used to, but transparently the request is spread across multiple cores. You could use multidplyr and, because the workflow I showed you used `mutate`, you kind of get parallelization for free.
 
 At some point I think purrr will support some parallelization built in as well. I'm just waiting for basically the distributed R project to kind of get a little further and provide a common API across not just multiple cores but cluster APIs and Spark and all that kind of stuff as well. Definitely, it's in the works. You can kind of play around with it a little bit with multidplyr now, but there'll be more in the future.
 
-And another question.
+**Moderator:** And another question.
 
-I used R when it was called S, so that was a while ago. I've recently started using it again, and I'm finding with the code on the web, most of the code seems to work because I'm using a newer R version. I just wondered what your advice was for how to upgrade your things—used to work before for me, but I need to kind of move to the next section, I think, and then—
+**Audience:** I used R when it was called S, so that was a while ago. I've recently started using it again, and I'm finding with the code on the web, most of the code seems to work because I'm using a newer R version. I just wondered what your advice was for how to upgrade your things—used to work before for me, but I need to kind of move to the next section, I think, and then—
 
-Yeah, I think you're looking for this page. It's called HipsteR: Re-educating People Who Learned R Before It Was Cool. This is written by Karl Broman, who also learned R a long time ago, and this is kind of his notes on what you should learn to update yourself.
+**Hadley:** Yeah, I think you're looking for this page. It's called HipsteR: Re-educating People Who Learned R Before It Was Cool. This is written by Karl Broman, who also learned R a long time ago, and this is kind of his notes on what you should learn to update yourself.
 
 I don't know, I don't think if you Google for hipster you'll find this, but if you remember, I just Google Broman hipster and it seems to reliably get me to this page. Obviously I like this page because it tells people to use my stuff, but—
 
-Can I ask a quick question as well? That tibble thing that you talked about, where else would one find it?
+**Audience:** Can I ask a quick question as well? That tibble thing that you talked about, where else would one find it?
 
-Oh, tibbles were kind of originally inside of dplyr, and this tibble package is now like a separate thing. If you use dplyr, you kind of get it for free. If you want to use this outside, without dplyr, you can use the tibble package, which is available on CRAN.
+**Hadley:** Oh, tibbles were kind of originally inside of dplyr, and this tibble package is now like a separate thing. If you use dplyr, you kind of get it for free. If you want to use this outside, without dplyr, you can use the tibble package, which is available on CRAN.
 
-Another question then.
+**Moderator:** Another question then.
 
-Like I call it next door and then R, but it's S too, but I've learned it's done a bit more in between as well. Looking at your data that you presented, my first approach to that would be to fit a linear mixed model with country as a random effect.
+**Audience:** Like I call it next door and then R, but it's S too, but I've learned it's done a bit more in between as well. Looking at your data that you presented, my first approach to that would be to fit a linear mixed model with country as a random effect.
 
-Right.
+**Hadley:** Right.
 
-And would you ever think of doing that?
+**Audience:** And would you ever think of doing that?
 
-Absolutely. I would argue that doing that as the first thing would be a mistake because I think one thing that is challenging with this data set is, basically, a lot of the countries, a linear model fits very well. The other countries you need some kind of quadratic term. Yeah, I think working your way up to a single model is a really good idea, but my approach is always like, start with the simplest possible thing and then work your way up because it's kind of easier to diagnose problems along the way to a complicated model because, if you've—
+**Hadley:** Absolutely. I would argue that doing that as the first thing would be a mistake because I think one thing that is challenging with this data set is, basically, a lot of the countries, a linear model fits very well. The other countries you need some kind of quadratic term. Yeah, I think working your way up to a single model is a really good idea, but my approach is always like, start with the simplest possible thing and then work your way up because it's kind of easier to diagnose problems along the way to a complicated model because, if you've—
 
-Yeah.
+**Audience:** Yeah.
 
-Yeah, I agree. I just think you are better off starting like—sure, that might not work, and it might be absolutely necessary to have a single model to pool enough information to get reliable estimates. I just worry that people fit very complicated mixed effects models that they don't actually understand.
+**Hadley:** Yeah, I agree. I just think you are better off starting like—sure, that might not work, and it might be absolutely necessary to have a single model to pool enough information to get reliable estimates. I just worry that people fit very complicated mixed effects models that they don't actually understand.
 
 And I think the other problem is you pick the model you want to fit that's really complicated, includes all the scientific things and all the interactions you believe in, and then it doesn't converge. You're like, well, I'll just drop this variable off. And it still doesn't converge. You're like, well, I'll just drop that variable off. And now it converges and you're happy, right?
 
 I'm not saying you can't make mistakes with this, but I think thinking about going in both directions is really valuable.
 
-Thanks. Any more questions, folks? Got one behind you.
+**Moderator:** Thanks. Any more questions, folks? Got one behind you.
 
-Hello.
+**Audience:** Hello.
 
 Hi.
 
@@ -318,7 +320,7 @@ I am worried that R is becoming a little bit untidy. On the facilities offered b
 
 To step back from R as a whole and not just your packages, the ambition is untidiness. Is there any prospect of any of your packages becoming merged into base R and replacing the things that it does better?
 
-I mean, basically no, there's no possibility. I had a really interesting conversation once with John Chambers, who designed the S language which R is based on. And I said basically the same thing to him, like, I want to have one right way of solving it, like I want a best practice. Like, if you're going to do this, there should be one right way of doing it.
+**Hadley:** I mean, basically no, there's no possibility. I had a really interesting conversation once with John Chambers, who designed the S language which R is based on. And I said basically the same thing to him, like, I want to have one right way of solving it, like I want a best practice. Like, if you're going to do this, there should be one right way of doing it.
 
 And to John, that idea was really unappealing. Like, he wants you to be able to solve problems using multiple different approaches. And regardless of where you fall on the spectrum of having many different ways to tackle the same problem or always having one right way, the reality is that R is very much on the “there will always be many different ways to solve a problem” end. I think you just have to accept it. If you rail against that, you'll just become unhappy.
 
@@ -326,17 +328,17 @@ You just have to accept that R is like a language of freedom, like lots of peopl
 
 Yeah, personally I would like to have a very tidy language, but that's just not going to happen.
 
-Couple of good questions. It looks like every generation of programmers is being told to rediscover functional programming, which has been around for ages. Why do you think is it so hard, and will your packages make it easier?
+**Audience:** Couple of good questions. It looks like every generation of programmers is being told to rediscover functional programming, which has been around for ages. Why do you think is it so hard, and will your packages make it easier?
 
-I think, for many, many domains, functional programming is not a terribly good fit. And I think often I see people arguing online, like, is object-oriented programming better or is functional programming better? And the functional programming people say, “Yes, it's obviously better because every problem I've worked on it's been better.” And the object-oriented people say, “Well, for every problem I've worked on it's been better.” And that's completely true because you've been working on different problems.
+**Hadley:** I think, for many, many domains, functional programming is not a terribly good fit. And I think often I see people arguing online, like, is object-oriented programming better or is functional programming better? And the functional programming people say, “Yes, it's obviously better because every problem I've worked on it's been better.” And the object-oriented people say, “Well, for every problem I've worked on it's been better.” And that's completely true because you've been working on different problems.
 
 I think for data analysis in particular, functional programming is a good fit because you're often doing the same thing to many different examples. I think the other thing is that functional programming is not really the most accessible discipline in computer science. This cupcake analogy has taken me a long time to get to because it's so deeply internalized into me as to why functional programming is useful. It's hard to explain to other people.
 
 And when the benefit is so clear to you, it's hard to not come across as evangelical, like, “You learn functional programming and be saved,” which is not generally a terribly successful conversion technique. I don't know, I'm hopeful. I think functional programming is a big part of R. The goal of purrr is to take the parts that don't work so well and provide wrappers around them and give a consistent interface, and we'll see how it goes.
 
-And my second question is, I see a similarity between your frame of data frames, which is a great idea, with multidimensional modeling in general, cubes, etc., which in some ways solve some of the performance scalability issues. Do you feel that this is an analogy that makes sense, and is there some symbiosis there, or is it?
+**Audience:** And my second question is, I see a similarity between your frame of data frames, which is a great idea, with multidimensional modeling in general, cubes, etc., which in some ways solve some of the performance scalability issues. Do you feel that this is an analogy that makes sense, and is there some symbiosis there, or is it?
 
-Yeah, absolutely. I think there's lots of different ways of thinking about these types of structures. And one thing that I have found helpful is talking to people in different domains and different disciplines who think about these very differently. If you talk to physicists, these are like tensors or they're multidimensional arrays.
+**Hadley:** Yeah, absolutely. I think there's lots of different ways of thinking about these types of structures. And one thing that I have found helpful is talking to people in different domains and different disciplines who think about these very differently. If you talk to physicists, these are like tensors or they're multidimensional arrays.
 
 Some of the art of making this useful is putting it into a framework that is already familiar if you've used R. And that by and large means data frames. Like, certainly R does have matrices, it does have arrays or tensors, but by and large they are not terribly well supported in the language. And there's no reason that they couldn't be. I mean, someone could sit down and build out all of those tools to make them possible, but it just hasn't happened, whereas there are lots and lots of tools for data frames and they're very useful.
 
@@ -344,9 +346,9 @@ One thing along that line is Jan de Leeuw, who is a now-retired UCLA stats profe
 
 I don't know, thinking in arrays doesn't come naturally to me because I just use data frames all the time. But I think there's absolutely an equivalent set of tools you could build around arrays, but they're just a little too foreign, I think, to most people who use R. And if you do work with arrays in R, you're almost always better off converting them to data frames and things become much simpler.
 
-I'm on the team of sort of untidy R, and I got by with data.table and then started using dplyr, and now I have some kind of a mishmash of the two, and I'm getting a little bit of a headache trying to figure out what. Should I just ignore data.table, in your opinion, or should it?
+**Audience:** I'm on the team of sort of untidy R, and I got by with data.table and then started using dplyr, and now I have some kind of a mishmash of the two, and I'm getting a little bit of a headache trying to figure out what. Should I just ignore data.table, in your opinion, or should it?
 
-I think basically you should ignore data.table until you have more than 10 GB of data. data.table is incredibly, incredibly, incredibly fast. And I personally believe that it's sacrificed some stuff on the altar of that speed. Now, that's my personal opinion, and some people don't agree.
+**Hadley:** I think basically you should ignore data.table until you have more than 10 GB of data. data.table is incredibly, incredibly, incredibly fast. And I personally believe that it's sacrificed some stuff on the altar of that speed. Now, that's my personal opinion, and some people don't agree.
 
 One big difference between data.table and dplyr is that data.table does everything basically using subsetting. In data.table there's one function that does everything that 15 functions do in dplyr. And I think you can tell, are you going to prefer data.table or dplyr, by thinking about that.
 
@@ -356,4 +358,4 @@ I think there's some kind of breakdown, whether it's psychological or experienti
 
 Like, you can read it as a sequence of operations. You've got all of these hints there that, when you come back to code that you wrote three months ago, you've got much more to remind you of what's going on. With data.table, very, very concise. You can probably write code faster. If you're using it every day, you can read it very efficiently, but I personally believe that it's going to be harder to understand in the long run and harder to communicate with other people.
 
-Any more questions? Okay. Anything else? Okay, excellent. I think we'll wrap up Hadley's talk there. Thank you very much, Hadley.
+**Moderator:** Any more questions? Okay. Anything else? Okay, excellent. I think we'll wrap up Hadley's talk there. Thank you very much, Hadley.
