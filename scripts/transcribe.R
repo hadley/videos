@@ -38,7 +38,8 @@ transcribe <- function(file, terms = character()) {
       resp_body_string(response),
       "retry in ([0-9]+)s"
     )[, 2]
-    Sys.sleep(if (is.na(delay)) 60 else min(60, as.numeric(delay) + 1))
+    retry <- as.numeric(resp_header(response, "retry-after"))
+    Sys.sleep(max(2^attempt, retry, as.numeric(delay) + 1, if (is.na(delay)) 60 else 0, na.rm = TRUE))
   }
   if (resp_status(response) >= 400) {
     stop(substr(resp_body_string(response), 1, 400))
@@ -46,6 +47,7 @@ transcribe <- function(file, terms = character()) {
   resp_body_json(response)
 }
 
+index <- read.csv("transcripts/index.csv")
 names_map <- read.csv("data/filenames.csv", colClasses = "character")
 process <- function(file) {
   id <- tools::file_path_sans_ext(basename(file))
@@ -80,7 +82,9 @@ process <- function(file) {
     function(part) {
       path <- paste0(part, ".rds")
       if (!file.exists(path)) {
-        result <- transcribe(part)
+        title <- index$title[index$media == file]
+        terms <- strsplit(title, "[^[:alnum:].]+")[[1]]
+        result <- transcribe(part, terms[nchar(terms) > 2])
         stopifnot(result$status == "completed")
         saveRDS(result, path)
       }
@@ -109,17 +113,11 @@ process <- function(file) {
 }
 if (sys.nframe() == 0) {
   dir.create("transcripts", showWarnings = FALSE)
-  for (pass in 1:4) {
-    files <- list.files(
-      "media",
-      pattern = "^[^.]+[.](mp4|webm|mkv|mp3|m4a)$",
-      full.names = TRUE
-    )
-    files <- files[order(file.size(files))]
-    for (file in files) {
-      tryCatch(process(file), error = function(e) {
-        message(file, ": ", conditionMessage(e))
-      })
-    }
+  args <- commandArgs(TRUE)
+  stopifnot(length(args) > 0)
+  for (slug in args) {
+    file <- index$media[tools::file_path_sans_ext(basename(index$media)) == slug]
+    stopifnot(length(file) == 1)
+    process(file)
   }
 }

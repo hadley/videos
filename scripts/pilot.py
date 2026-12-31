@@ -3,16 +3,20 @@
 # dependencies = ["parakeet-mlx", "rapidfuzz", "opencv-python-headless", "pillow"]
 # ///
 import csv
-from editorial import clean, spoken as spoken_text, transcript_blocks
+from editorial import spoken as spoken_text, transcript_blocks
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-prefixes = ('2007-', '2011-tidy-', '2014-interview-strata', '2016-managing-', '2026-analyzing-', '2025-spreadsheets-')
 with open('transcripts/index.csv') as source:
-    rows = [r for r in csv.DictReader(source) if Path(r['media']).stem.startswith(prefixes)]
+    rows = list(csv.DictReader(source))
+if __name__ == '__main__':
+    action, slug = sys.argv[1:]
+    rows = [r for r in rows if Path(r['media']).stem == slug]
+    if len(rows) != 1 or action not in ('time', 'frames', 'align'):
+        sys.exit("Expected time, frames or align and one exact slug")
 cache = Path('cache/pilot')
 cache.mkdir(parents=True, exist_ok=True)
 root = Path('site/pilot')
@@ -21,11 +25,12 @@ root.mkdir(parents=True, exist_ok=True)
 
 def timings():
     import parakeet_mlx
-    model = parakeet_mlx.from_pretrained('mlx-community/parakeet-tdt-0.6b-v3')
+
     for row in rows:
         target = cache / (Path(row['media']).stem + '.json')
         if target.exists():
             continue
+        model = parakeet_mlx.from_pretrained('mlx-community/parakeet-tdt-0.6b-v3')
         print(target, flush=True)
         result = model.transcribe(row['media'], chunk_duration=90, overlap_duration=10)
         sentences = [[[t.text, float(t.start), float(t.end)] for t in s.tokens] for s in result.sentences]
@@ -42,8 +47,9 @@ def frames(row):
     slug = Path(row['media']).stem
     directory = root / slug / 'images'
     directory.mkdir(exist_ok=True, parents=True)
-    demo = slug.startswith('2026')
-    interview = slug.startswith('2014')
+    import os
+    demo = os.getenv('FORMAT') == 'demo'
+    interview = os.getenv('FORMAT') in ('interview','podcast','discussion')
     process = subprocess.Popen(['ffmpeg','-loglevel','fatal','-i',row['media'],'-an',
                                 '-vf','fps=2,scale=240:136,format=gray','-f','rawvideo','-'],
                                stdout=subprocess.PIPE)
@@ -148,163 +154,3 @@ def save_csv(path,records):
         writer = csv.DictWriter(file,fieldnames=records[0].keys(),lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
-
-
-def publish(row):
-    import cv2
-    import numpy as np
-    from PIL import Image, ImageDraw, ImageFont
-    from bisect import bisect_right
-    slug = Path(row['media']).stem
-    folder = root / slug
-    times = json.loads((cache/(slug+'.frames')).read_text())
-    extra = folder/'extra-frames.csv'
-    anchors = {}
-    if extra.exists():
-        with extra.open() as source:
-            anchors = {int(r['time']): r.get('paragraph') for r in csv.DictReader(source)}
-            times = sorted(set(times).union(anchors))
-    paragraphs = json.loads((cache/(slug+'.aligned')).read_text())
-    starts = [p['start'] for p in paragraphs]
-    for i,p in enumerate(paragraphs):
-        p['end'] = starts[i+1] if i+1<len(starts) else int(row['seconds'])
-        p['number'] = i+1
-    save_csv(folder/'paragraphs.csv',paragraphs)
-    shots = []
-    recent = []
-    for t in times:
-        name = f'images/{int(t):05}.jpg'
-        image = cv2.imread(str(folder/name),0)
-        if slug.startswith('2011') and not anchors.get(t):
-            small = cv2.resize(image,(200,112),interpolation=cv2.INTER_AREA)
-            roi = small[10:84,38:115]
-            # Compare slide detail within the projected area, away from presenter motion.
-            detail = roi.astype(float) - cv2.GaussianBlur(roi,(11,11),0)
-            if detail.std()<3:
-                continue
-            signature = cv2.resize(abs(detail),(16,10),interpolation=cv2.INTER_AREA)
-            if any(np.corrcoef(signature.flatten(),prev)[0,1]>.68 for prev in recent[-6:]):
-                continue
-            recent.append(signature.flatten())
-        paragraph = int(anchors.get(t) or max(1,bisect_right(starts,t)))
-        shots.append(dict(image=name,time=int(t),paragraph=paragraph,keep=not slug.startswith('2014'),caption=''))
-    print(slug,len(shots))
-    # Start with a sparse selection. Keep all candidates available for review.
-    previous = -100
-    used = set()
-    for shot in shots:
-        paragraph = shot['paragraph']
-        shot['keep'] = (shot['keep'] and paragraph not in used and
-                        shot['time'] >= 8 and shot['time']-previous >= (20 if slug.startswith('2007') else 65))
-        if shot['keep']:
-            used.add(paragraph)
-            previous = shot['time']
-    decisions = folder/'decisions.csv'
-    if decisions.exists():
-        with decisions.open() as source:
-            picks = {int(r['time']): r for r in csv.DictReader(source)}
-        with (root/'selection-edits.csv').open() as source:
-            edits = {int(r['time']): r for r in csv.DictReader(source) if r['slug']==slug}
-        for shot in shots:
-            t = shot['time']
-            pick = picks.get(t)
-            shot['previousKeep'] = shot['keep']
-            shot['previousParagraph'] = shot['paragraph']
-            shot['keep'] = bool(pick)
-            shot['confidence'] = float(pick['confidence']) if pick else ''
-            if pick:
-                shot['paragraph'] = int(pick['paragraph'])
-            if t in edits:
-                shot['keep'] = bool(edits[t]['paragraph'])
-                if shot['keep']:
-                    shot['paragraph'] = int(edits[t]['paragraph'])
-    editorial = root / 'editorial.csv'
-    annotations = {}
-    if editorial.exists():
-        with editorial.open() as source:
-            annotations = {int(r['time']): r for r in csv.DictReader(source) if r['slug']==slug}
-    for shot in shots:
-        shot['initialKeep'] = shot['keep']
-        shot['initialParagraph'] = shot['paragraph']
-        shot['alt'] = ''
-        entry = annotations.get(shot['time'])
-        if entry and shot['keep']:
-            shot.update(keep=entry['keep']=='TRUE', paragraph=int(entry['paragraph']),
-                        caption=entry['caption'], alt=entry['alt'])
-    final_edits = folder/'final-edits.csv'
-    if final_edits.exists():
-        with final_edits.open() as source:
-            overrides = {int(r['time']): r for r in csv.DictReader(source)}
-        for shot in shots:
-            override = overrides.get(shot['time'])
-            if override:
-                shot['keep'] = True
-                shot['paragraph'] = int(override['paragraph'])
-                for field in ('caption','alt'):
-                    if override[field]:
-                        shot[field] = override[field]
-    review_path = Path('data/reviews') / (slug + '.csv')
-    if review_path.exists():
-        with review_path.open() as source:
-            reviews = {r['image']: r for r in csv.DictReader(source)}
-        for shot in shots:
-            reviewed = reviews.get(shot['image'])
-            shot['reviewed'] = bool(reviewed)
-            if reviewed:
-                shot['keep'] = reviewed['keep'].lower() == 'true'
-                shot['paragraph'] = int(reviewed['paragraph'])
-                for field in ('caption', 'alt'):
-                    if reviewed[field].strip():
-                        shot[field] = reviewed[field]
-    illustrated = ['# '+row['title']]
-    if not row['markdown']:
-        illustrated.append('*Draft transcript from Parakeet*')
-    for p in paragraphs:
-        illustrated.append(p['text'])
-        for shot in shots:
-            if shot['keep'] and shot['paragraph']==p['number']:
-                t = shot['time']
-                alt = shot['alt'] or f"Frame at {t//60}:{t%60:02}"
-                alt = alt.replace('[',r'\[').replace(']',r'\]')
-                illustrated.append(f"![{alt}]({shot['image']})")
-                if shot['caption']:
-                    illustrated.append(shot['caption'])
-    (folder/'index.md').write_text('\n\n'.join(illustrated)+'\n')
-    save_csv(folder/'screenshots.csv',shots)
-    sheets = []
-    for offset in range(0,len(shots),24):
-        sheet = Image.new('RGB',(1280,6*210),'#152922')
-        pen = ImageDraw.Draw(sheet)
-        font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',17)
-        for i,shot in enumerate(shots[offset:offset+24]):
-            thumb = Image.open(folder/shot['image'])
-            thumb.thumbnail((312,176))
-            x,y=i%4*320,i//4*210
-            sheet.paste(thumb,(x+160-thumb.width//2,y))
-            t=shot['time']
-            pen.text((x+8,y+179),f"{t//60}:{t%60:02}     ¶ {shot['paragraph']}",font=font)
-        name = f'sheet-{offset//24+1:02}.jpg'
-        sheet.save(folder/name,quality=88)
-        sheets.append(name)
-    video = {'2016':'cache/pilot/player/models.mp4','2026':'cache/pilot/player/demo.mp4'}.get(slug[:4],row['media'])
-    previous_path = folder/'previous.json'
-    previous_defaults = json.loads(previous_path.read_text()) if previous_path.exists() else {}
-    return dict(slug=slug,previous=previous_defaults,title=row['title'],source=row['url'],video=video,paras=paragraphs,shots=shots,sheets=sheets,draft=not row['markdown'])
-
-
-def players():
-    player = cache / 'player'
-    player.mkdir(exist_ok=True)
-    for row, name, codec in [(rows[3], 'models', ['-c:v','copy']),
-                             (next(r for r in rows if Path(r['media']).stem.startswith('2026-analyzing-')), 'demo', ['-c:v','h264_videotoolbox','-b:v','1800k'])]:
-        target = player / (name+'.mp4')
-        if not target.exists():
-            temp = target.with_suffix('.part.mp4')
-            subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i',row['media'],
-                            *codec,'-c:a','aac',str(temp)],check=True)
-            temp.replace(target)
-
-
-if __name__ == '__main__' and 'publish' in sys.argv:
-    players()
-    (root/'data.js').write_text('const talks = '+json.dumps([clean(publish(r)) for r in rows])+';')

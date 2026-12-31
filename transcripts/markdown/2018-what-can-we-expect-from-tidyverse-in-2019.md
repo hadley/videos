@@ -1,61 +1,69 @@
 # What can we expect from tidyverse in 2019?
 
-The two most important things are, first of all, accept that you're going to get frustrated. And if you get frustrated and you have a hard time, don't blame yourself. It's not that you're stupid or it's not that you're not capable of programming. You're experiencing exactly the same thing that everyone experiences.
+## A typical day of writing and batched email
 
-Welcome to the Data Science Conference, and today with us we have Hadley Wickham. He is our keynote speaker here, and he is working on tidyverse packages for R. So you are very popular in this community, but how would you describe your one typical working day?
+**Interviewer:** Welcome to the Data Science Conference, and today with us we have Hadley Wickham. He is our keynote speaker here, and he is working on tidyverse packages for R. You are very popular in this community, but how would you describe your one typical working day?
 
-So I think the way that I try and start every day is by writing. I'm normally working on a book or some other kind of big piece of writing. So the first thing I do after I get up and make a coffee is write for an hour or two, just because then even if you don't achieve anything else for the rest of the day, you've still put something in.
+**Hadley:** I think the way that I try and start every day is by writing. I'm normally working on a book or some other kind of big piece of writing. The first thing I do after I get up and make a coffee is write for an hour or two, because then even if you don't achieve anything else for the rest of the day, you've still put something in.
 
-And I think that being able to spend some time writing is—it takes a long time to write a book, but if you spend an hour on it every day, you know, it's only a year or two years to write a book. So I think that that's really important to me.
+It takes a long time to write a book, but if you spend an hour on it every day, it's only a year or two years to write a book. I think that that's important to me.
 
-And then the other thing that makes my day a little bit different is I only check email twice a day. So I use this tool called Batched Inbox, which means I only get emails in at 9:00 a.m. and 5:00 p.m. And that's just really nice because rather than having emails drip in all day and interrupt you, you just sit down and deal with 20 or 30 emails at once. It doesn't take you very long, it doesn't interrupt other stuff.
+The other thing that makes my day a little bit different is I only check email twice a day. I use this tool called Batched Inbox, which means I only get emails in at 9:00 a.m. and 5:00 p.m. That's nice because rather than having emails drip in all day and interrupt you, you sit down and deal with 20 or 30 emails at once. It doesn't take you very long, it doesn't interrupt other stuff.
 
-Yeah, great habits for, I guess, a productive day. And so you've been working on tidyverse for some time now, and what can we expect from it in 2019?
+## Tidyverse plans and retrospective reproducibility
 
-So one of the things we've been working on this year is—one of our goals is to not do any big new things, but just to make lots of little smaller things work together better. And so a lot of it, we call it spit and polish, just making things fit together, getting rid of lots of little bugs.
+**Interviewer:** Yeah, great habits for, I guess, a productive day. You've been working on tidyverse for some time now, and what can we expect from it in 2019?
 
-So I think next year we're going to tackle some kind of bigger things. I think two of them—the first one is this vctrs package, which I talked about in my keynote today. I don't think that's going to directly impact how data scientists use R, but it's going to help us again kind of write code that throughout the tidyverse is more consistent and easier to use, and we'll fix kind of a bunch of smaller bugs in dplyr and tidyr and purrr.
+**Hadley:** One of our goals this year is to not do any big new things, but to make lots of smaller things work together better. A lot of it, we call it spit and polish, making things fit together, getting rid of lots of little bugs.
 
-And then the other thing I've been thinking about more is sort of reproducible research and how can we make it easier to, you know, make sure your code is reproducible, and code that you wrote six months ago, how can you easily rerun that today even if a bunch of the packages that you use have changed? And so I really like this idea of kind of retrospective reproducibility.
+I think next year we're going to tackle some bigger things. I think two of them—the first one is this vctrs package, which I talked about in my keynote today. I don't think that's going to directly impact how data scientists use R, but it's going to help us write code that throughout the tidyverse is more consistent and easier to use, and we'll fix a bunch of smaller bugs in dplyr and tidyr and purrr.
 
-So I think today you can do prospective reproducibility pretty easily. So if you decide from day one this is a really important project and you want to do it reproducibly, you can. But typically that's not how you discover you need to make your code reproducible. Typically it's you go back to code that you wrote six months ago and it doesn't work and you're like, “Oh, this is so frustrating. I know it's a package that's changed, but I don't know which one.”
+The other thing I've been thinking about more is reproducible research and how can we make it easier to make sure your code is reproducible, and code that you wrote six months ago, how can you easily rerun that today even if a bunch of the packages that you use have changed? I like this idea of retrospective reproducibility.
 
-So we're trying to think about how can we make it so that, how can we kind of automatically capture information so you can kind of roll back and say, “I want to roll back to where I was six months ago in terms of packages,” and have this code just—
+I think today you can do prospective reproducibility pretty easily. If you decide from day one this is a really important project and you want to do it reproducibly, you can. But typically that's not how you discover you need to make your code reproducible. Typically it's you go back to code that you wrote six months ago and it doesn't work and you're like, “Oh, this is so frustrating. I know it's a package that's changed, but I don't know which one.”
 
-Awesome. I also caught this part in your lecture where you were saying how some older packages or some other programming languages will have bugs that you don't really see if you don't know the theoretical side of things. So what would you say, should you first learn theory and then do practice, or should you first do practice and do theory, or are they both okay?
+We're trying to think about how can we automatically capture information so you can roll back and say, “I want to roll back to where I was six months ago in terms of packages,” and have this code just—
 
-I think most people are better off learning the practical side of things first because it keeps you motivated. Like when you're learning R, I think the way you should start is by learning visualization because it's fun, you see something, you get this immediate payoff. Whereas if you start by learning the theory, most people don't find that very interesting and it's hard to keep your motivation up.
+## Learning R through practice and community
 
-You know, there's certainly some weird people like me who really like to go into the theory, but I think that's the exception rather than the rule. So always better, whenever you're teaching, whenever you're learning, start off with practical things that keep you motivated, keep you digging into the details, and help you deal with all of the little frustrations you face along the way.
+**Interviewer:** Awesome. I also caught this part in your lecture where you were saying how some older packages or some other programming languages will have bugs that you don't see if you don't know the theoretical side of things. What would you say, should you first learn theory and then do practice, or should you first do practice and do theory, or are they both okay?
 
-Great. So we can add here the question: your top tips for learning R and doing R for maybe beginners or maybe even advanced people.
+**Hadley:** I think most people are better off learning the practical side of things first because it keeps you motivated. Like when you're learning R, I think the way you should start is by learning visualization because it's fun, you see something, you get this immediate payoff. Whereas if you start by learning the theory, most people don't find that very interesting and it's hard to keep your motivation up.
 
-So I think for learning R, or for learning anything really, the two most important things are, first of all, accept that you're going to get frustrated. And if you get frustrated and you have a hard time, don't blame yourself. It's not that you're stupid or it's not that you're not capable of programming. You're experiencing exactly the same thing that everyone experiences.
+There's certainly some weird people like me who really like to go into the theory, but I think that's the exception rather than the rule. Always better, whenever you're teaching, whenever you're learning, start off with practical things that keep you motivated, keep you digging into the details, and help you deal with all of the little frustrations you face along the way.
 
-And you just have to accept that you're going to get frustrated, you accept you're going to be bad at it for a while, but you have to keep going anyway. And to do that, I think one of the most useful ways of doing that is to not learn by yourself, but find other people, find a community that you can learn along with.
+**Interviewer:** Great. We can add here the question: your top tips for learning R and doing R for maybe beginners or maybe even advanced people.
 
-So I think that, you know, maybe that's finding a local R meetup or an R-Ladies meetup if you're an R-Lady, and there's other things. There's a really neat R for Data Science online community organized around my *R for Data Science* book, which is just a really fun community that will kind of keep you motivated when you get stuck. You know, maybe no one else will know the answer, but at least they'll be like, “Hey, this happens to all of us, don't worry about it, keep on going.”
+**Hadley:** I think for learning R, or for learning anything really, the two most important things are, first of all, accept that you're going to get frustrated. If you get frustrated and you have a hard time, don't blame yourself. It's not that you're stupid or it's not that you're not capable of programming. You're experiencing exactly the same thing that everyone experiences.
 
-Yeah, great tips, thank you. And this is the question we had: is R merging with Python in the near future, or should we not expect that?
+You have to accept that you're going to get frustrated, you accept you're going to be bad at it for a while, but you have to keep going anyway. To do that, I think one of the most useful ways is to not learn by yourself, but find other people, find a community that you can learn along with.
 
-It's not going to merge. I think over time we're going to see the R and Python communities kind of collaborate more. So one of the recent projects that I've been involved with is this project called Ursa Labs, which Wes McKinney, the author of pandas, the very popular Python data manipulation library, is working on.
+I think maybe that's finding a local R meetup or an R-Ladies meetup if you're an R-Lady, and there's other things. There's a really neat R for Data Science online community organized around my *R for Data Science* book, which is a really fun community that will keep you motivated when you get stuck. Maybe no one else will know the answer, but at least they'll be like, “Hey, this happens to all of us, don't worry about it, keep on going.”
 
-So Ursa Labs is hosted by RStudio. So we kind of provide the infrastructure, we're paying for Wes and some engineers. Hopefully there'll be other people contributing as well in the future. But you know, really what we care about as a company is, you know, we're called RStudio, we love R, we think it's awesome, but we also want to make it as easy as possible to interoperate with other communities like the Python community.
+## R and Python collaboration through Ursa Labs and Arrow
 
-You know, there's thinking about how do you transfer data as easily as possible between different languages. That's Wes's current project, it's called Arrow. It's all about how do you store modern data science data in memory as efficiently as possible, and then how do you share that across programming languages.
+**Interviewer:** Yeah, great tips, thank you. This is the question we had: is R merging with Python in the near future, or should we not expect that?
 
-And then we've got a bunch of other projects at RStudio, hopefully making it as easy as possible if you mostly use R but use a little bit of Python, to make that easier, and then our commercial products to make it easy to publish both R notebooks and Jupyter notebooks as well. So not merging, but definitely coming closer together.
+**Hadley:** It's not going to merge. I think over time we're going to see the R and Python communities collaborate more. One of the recent projects that I've been involved with is this project called Ursa Labs, which Wes McKinney, the author of pandas, the very popular Python data manipulation library, is working on.
 
-Yeah, great. So do you have something to add maybe?
+Ursa Labs is hosted by RStudio. We provide the infrastructure; we're paying for Wes and some engineers. Hopefully there'll be other people contributing as well in the future. But what we care about as a company is, we're called RStudio, we love R, we think it's awesome, but we also want to make it as easy as possible to interoperate with other communities like the Python community.
 
-I think one other thing I'd like to talk about, because I just released this package and there'll be a blog post about it very soon, is a new package called conflicted. And the idea of the conflicted package—normally in R when you load two packages and both of those packages have a function with the same name, the last loaded package wins.
+There's thinking about how do you transfer data as easily as possible between different languages. That's Wes's current project; it's called Arrow. It's all about how do you store modern data science data in memory as efficiently as possible, and then how do you share that across programming languages.
 
-And that can be really confusing because sometimes when you update a package it adds a new function that overrides a function you previously used, and you don't get a nice error message, you get something really cryptic because now you're just giving completely the wrong thing to your new function. So the goal of the conflicted package is to make any conflicts like that, any ambiguity like that, an explicit error message to force you to resolve it.
+Then we've got a bunch of other projects at RStudio, hopefully making it as easy as possible if you mostly use R but use a little bit of Python, to make that easier, and then our commercial products to make it easy to publish both R notebooks and Jupyter notebooks as well. Not merging, but definitely coming closer together.
 
-And so it feels a little bit weird to me that sometimes the right thing is to loudly throw an error, but I think conflicted just solves this whole class of problems by making them explicit. So try out the package and stay tuned for the blog post in the near future.
+## Making package conflicts explicit with conflicted
 
-Awesome. We can also link the blog post in the video, and thank you so much for the interview and thank you for coming to the conference.
+**Interviewer:** Yeah, great. Do you have something to add maybe?
 
-Very welcome, thanks for having me.
+**Hadley:** I think one other thing I'd like to talk about, because I just released this package and there'll be a blog post about it very soon, is a new package called conflicted. The idea of the conflicted package—normally in R when you load two packages and both of those packages have a function with the same name, the last loaded package wins.
 
-Thank you.
+That can be really confusing because sometimes when you update a package it adds a new function that overrides a function you previously used, and you don't get a nice error message, you get something really cryptic because now you're giving completely the wrong thing to your new function. The goal of the conflicted package is to make any conflicts like that, any ambiguity like that, an explicit error message to force you to resolve it.
+
+It feels a little bit weird to me that sometimes the right thing is to loudly throw an error, but I think conflicted solves this whole class of problems by making them explicit. Try out the package and stay tuned for the blog post in the near future.
+
+**Interviewer:** Awesome. We can also link the blog post in the video, and thank you so much for the interview and thank you for coming to the conference.
+
+**Hadley:** Very welcome, thanks for having me.
+
+**Interviewer:** Thank you.

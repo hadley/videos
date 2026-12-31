@@ -1,12 +1,14 @@
 # Tidy Data
 
-Thanks, Jake. What I want to talk about today is tidy data, which is a philosophy that underlies and unifies a lot of my work creating tools for data analysis. This philosophy of data is only useful as much as it helps you do data analysis more easily, so it's very tightly connected also with the idea of tidy tools. The click is not working.
+What I want to talk about today is tidy data, which is a philosophy that underlies and unifies a lot of my work creating tools for data analysis. This philosophy of data is only useful as much as it helps you do data analysis more easily, so it's very tightly connected also with the idea of tidy tools. The click is not working.
 
 I'll start with an introduction to what tidy data is and then work through a few examples. It turns out that I think there's about five cases of messy data or data that isn't tidy, so I'll work through the three most common of those with some R tools to show you, when you meet these types of data in practice, what you can do to make them easier to deal with.
 
 These are all problems that I've dealt with, things that made me tear my hair out at the time, and the whole idea of this talk and of this framework is to make it easier to deal with data, to make it easier to do data analyses that are better, higher quality, and faster and easier to do.
 
 As I said, tidy data only matters inasmuch as it makes it easy to do things, so I'm also going to need to talk about tidy tools, which are tools that take tidy data as input and return tidy data as output. Then we'll finish up with a case study which outlines how we can use these tools all together, exploring some interesting data on Mexican mortality.
+
+## What is tidy data?
 
 What is tidy data? As I said, it's the format of data that makes data analysis easy. When you're doing a data analysis, you don't want to be constantly thinking, “How do I get the output of this function into the format that this other function needs?” It's data that's easy to model, easy to visualize, and easy to transform.
 
@@ -44,6 +46,8 @@ These are the four functions that I consider to be absolutely the key four funct
 
 All of these functions work in exactly the same way. They take a data set as input and then they interpret all of their input arguments within the context of that data frame so you're not constantly referring back to the name of the data frame. Those four functions plus some sort of by operator, I claim, will deal with about 95% of your data aggregation needs.
 
+## Column headers values, not variable names
+
 That's a bit of an aside, so let's get back onto data tidying. The first problem is when the column headers are values, not variable names. Here's a sample data set collected by the Pew Foundation exploring the relationship between religion and income.
 
 That's all I'm going to tell you, and I'm going to give you a little bit of a challenge. I'm going to ask you to talk to your neighbor. I'm going to give you one minute, and I want you to figure out what are the variables in this data set. You've got one minute starting now.
@@ -59,6 +63,8 @@ The `melt` function, the first argument's the data set we're working with. The s
 I'm going to make one other little tweak to that data frame after I've done that tidy before I show it to you. I'm going to rename the variables. Obviously, the `melt` function isn't magical. It can't figure out that those are incomes. It can't tell that these are counts, so I'm going to tell it that, and then I get this result.
 
 The three variables are now in the columns: religion, income, and count, or here I've abbreviated that to `n`. Now this data is tidy.
+
+## Multiple variables in one column
 
 We're going to take it up another notch. We're going to get to a data set that's a little bit more messy, and that's going to turn out to have multiple variables in one column.
 
@@ -117,6 +123,8 @@ When I do this, I end up with this data set: country, year, sex, age, and cases.
 Interestingly, this data came in this format and it also had a map. When you're thinking about the number of the cases of TB, it's also important to know how many people there are. When you think about that, how would you store that information in this format? It's very difficult.
 
 They had two spreadsheets. One spreadsheet had the cases, the other spreadsheet had the number of people in that category. When we have tidy data, it's very natural where we can store that information. We can now have a column that is the count, the population of that category, and if we want to work out the proportion of people with TB, we can divide the cases by the population, a very simple transformation.
+
+## Variables in rows and columns
 
 The final example I'm going to show you, and the most complicated, is when we've got variables in both rows and columns. This data set is some data that's from weather stations. We've got some measurements of meteorological phenomena over time.
 
@@ -178,6 +186,8 @@ Those names, `dcast` and `melt`, come from the first iteration of my thinking ab
 
 Let me talk about that a little bit later. The question is, does this generalize to multidimensional arrays? I think it does. I'll talk about that closer to the end because I think that's an alternative way of thinking about things.
 
+## Tidy tools
+
 Tidy data. I've shown you how to tidy data, but I haven't shown you why you should bother. Really, why you should bother only matters if you have tidy tools, or tools that work with tidy data, that take tidy data as input and return tidy data as output. The basic idea is if your tools always do this, if they always input tidy data and output tidy data, then you never have to mess around restructuring data in the middle of an analysis.
 
 When you're doing a data analysis, what you want to be spending your brain on is understanding the data. You don't want to be spending your thinking time on how do I manage data out of function A into the format that function B accepts. That kicks you out of the zone of analysis, puts you in a different state where you're thinking about how do I mess with this data structure, how do I get this array into the data frame that this function needs. It's generally something that I find to be very frustrating.
@@ -215,6 +225,8 @@ There's also a specialized tool in base R, `matplot`, which is for plotting matr
 `matplot`'s really good if you've got data on multiple observations all measured at exactly the same time. It doesn't help you at all if you've got measurements at different time points. It always bemused me that in base R there's no way, if you've got longitudinal data, data where you've got measurements at different times, to plot them with a single command. You have to resort to loops.
 
 Again, these tools are specialized, they can be very useful, but in general they hamper composition. Because as soon as you get the output from one of them, you've got to think, “How do I get it into the right format for the input for another one?” That knocks you out of the flow of data analysis and is needlessly frustrating.
+
+## Case study
 
 What I want to do next is to conclude with a case study that shows how all of these pieces fit together, and the one thing I want you to look for in this case study is something you can't see, and that's all of the code where I'm rearranging data from one format to another format. By using the tidy tools, I don't have to think at any point, “How do I get the data into the right format for the next step?”
 

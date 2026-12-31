@@ -6,3 +6,5 @@ media/
 __pycache__/
 .playwright-cli/
 site/pilot/
+
+/data/reviews/live/

@@ -15,7 +15,7 @@ button,select{cursor:pointer}
 button:hover,select:hover{border-color:#175a48}
 :focus-visible{outline:3px solid #639b89;outline-offset:2px}
 #pick{flex:1;min-width:160px;margin-right:auto;text-overflow:ellipsis}
-#save,#toggle.add{background:#175a48;color:white;border-color:#175a48}
+#toggle.add{background:#175a48;color:white;border-color:#175a48}
 main{display:grid;grid-template-columns:58% 42%;min-height:0;flex:1}
 section,aside{overflow:auto;overscroll-behavior:contain}
 section{background:#fff;padding:24px max(4%,calc((100% - 690px)/2));border-right:1px solid #dce2dc;overflow-anchor:none}
@@ -82,10 +82,9 @@ aside>label{display:block;margin-top:16px}
 <header>
 <strong>Illustrated transcripts</strong>
 <select id="pick" aria-label="Recording"></select>
+<label><input type="checkbox" id="reviewed"> Show reviewed</label>
 <button id="mode">Read transcript</button>
-<button id="notesExport" class="review">Export notes</button>
-<button id="csv">Export decisions</button>
-<button id="save">Export Markdown</button>
+<small id="status" role="status"></small>
 </header>
 <main>
 <section id="text" aria-label="Transcript"></section>
@@ -107,7 +106,7 @@ aside>label{display:block;margin-top:16px}
 <small id="hint">J / K to browse · Space to add or remove</small>
 </aside>
 </main>
-<script src="sections.js"></script><script src="data.js"></script>
+<script src="sections.js"></script><script src="catalog.js"></script><script src="live.js"></script>
 <script>
 const $=s=>document.querySelector(s)
 const text=$('#text')
@@ -124,10 +123,11 @@ function stamp(seconds){
 }
 function sourceLink(seconds){
  const t=Math.floor(seconds)
+ if(!talk.source||talk.video.endsWith('.mp3'))return '../../'+talk.video+'#t='+t
  return talk.source.includes('youtube.com')?talk.source+'&t='+t+'s':talk.source+'#t='+t+'s'
 }
 function reviewKey(){return talk.slug+(talk.edition?':'+talk.edition:'')}
-function persist(){
+function persist(changed=true){
  const edits={}
  shots.forEach((shot,i)=>{
   const changes={}
@@ -137,12 +137,8 @@ function persist(){
   if(Object.keys(changes).length)edits[shot.image]=changes
  })
  localStorage.setItem('selection-edits:'+reviewKey(),JSON.stringify(edits))
+ if(changed)queueSave()
  if(!reading)$('#total').textContent=shots.filter(s=>s.keep).length+' of '+shots.length+' included'
-}
-function countNotes(){
- const count=Object.values(notes).filter(v=>v.trim()).length
- $('#notesExport').textContent=count?'Export notes ('+count+')':'Export notes'
- $('#notesExport').disabled=!count
 }
 function noteField(parent,key,title){
  const field=element('textarea',parent)
@@ -154,7 +150,7 @@ function noteField(parent,key,title){
  field.oninput=()=>{
   notes[key]=field.value
   localStorage.setItem('notes:'+reviewKey(),JSON.stringify(notes))
-  countNotes()
+  queueSave()
  }
  return field
 }
@@ -335,7 +331,21 @@ text.addEventListener('scroll',()=>{
 function load(){
  document.body.classList.toggle('reading',reading)
  $('#mode').textContent=reading?'Review frames':'Read transcript'
- talk=talks[$('#pick').selectedIndex]
+ const selected=visibleTalks[$('#pick').selectedIndex]
+ if(window.recording?.slug!==selected.slug){
+  const script=document.createElement('script')
+  script.src=selected.slug+'/talk.js'
+  script.onload=()=>{
+   if(selected===visibleTalks[$('#pick').selectedIndex]){load();jumpToSection()}
+   script.remove()
+  }
+  script.onerror=()=>{text.textContent='Unable to load '+selected.title}
+  document.head.append(script)
+  return
+ }
+ talk=window.recording
+
+ $('aside').hidden=!talk.shots.length
  const url=new URL(location.href)
  url.searchParams.set('talk',talk.slug)
  history.replaceState(null,'',url)
@@ -372,9 +382,10 @@ function load(){
   return result
  })
  notes=JSON.parse(localStorage.getItem('notes:'+reviewKey())||'{}')
- countNotes()
+
  text.replaceChildren()
  element('h1',text,talk.title)
+ if(talk.edition==='aligned')element('p',text,'Aligned draft · Speaker labels, headings and illustrations pending review.')
  if(talk.draft)element('p',text,'Draft transcript from Parakeet')
  if(!reading){
   const details=element('details',text)
@@ -383,7 +394,7 @@ function load(){
   details.open=!!field.value.trim()
   const row=element('div',text)
   row.className='row'
-  element('small',row,'Notes and edits save in this browser.')
+
   element('small',row).id='total'
  }
  for(const p of talk.paras){
@@ -397,17 +408,14 @@ function load(){
  $('aside').scrollTop=0
  $('#paragraph').min=talk.paras[0].number
  $('#paragraph').max=talk.paras.at(-1).number
- persist()
+ persist(false)
+ const key=reviewKey()
+ const hasEdits=localStorage.getItem('selection-edits:'+key)!=='{}'||Object.values(notes).some(v=>v.trim())
+ if(hasEdits&&!localStorage.getItem('synced:'+key)&&!pending.has(key))queueSave()
+ updateStatus()
  if(!reading&&ordered.length)inspect(0)
 }
-function download(suffix,text){
- const link=document.createElement('a')
- link.download=talk.slug+suffix
- link.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}))
- link.click()
- setTimeout(()=>URL.revokeObjectURL(link.href),2000)
-}
-$('#save').onclick=()=>{
+function markdown(){
  const parts=['# '+talk.title]
  if(talk.draft)parts.push('*Draft transcript from Parakeet*')
  for(const p of talk.paras){
@@ -418,21 +426,74 @@ $('#save').onclick=()=>{
    if(s.caption)parts.push(s.caption)
   }
  }
- download('.md',parts.join('\n\n')+'\n')
+ return parts.join('\n\n')+'\n'
 }
-$('#csv').onclick=()=>{
+function decisions(){
+ if(!shots.length)return 'image,time,paragraph,keep,caption,alt,anchor\n'
  const fields=Object.keys(shots[0])
- download('.csv',[fields.join(','),...shots.map(s=>fields.map(k=>'"'+String(s[k]).replaceAll('"','""')+'"').join(','))].join('\n'))
+ return [fields.join(','),...shots.map(s=>fields.map(k=>'"'+String(s[k]).replaceAll('"','""')+'"').join(','))].join('\n')+'\n'
 }
-$('#notesExport').onclick=()=>{
+function editorialNotes(){
  const parts=['# Editorial notes — '+talk.title]
  if(notes.talk?.trim())parts.push('## Whole talk',notes.talk)
  for(const p of talk.paras){
   if(!notes[p.number]?.trim())continue
   parts.push('## ¶ '+p.number+' · '+stamp(p.start),'> '+p.text.replaceAll('\n','\n> '),notes[p.number])
  }
- download('-notes.md',parts.join('\n\n')+'\n')
+ return parts.join('\n\n')+'\n'
 }
+const pending=new Map()
+let saving=false, retry, timer, failed=false
+function updateStatus(){
+ const status=$('#status')
+ status.textContent=failed||!window.reviewEndpoint?'Browser only · Open Review.command for disk saves':
+  pending.size?'Saving…':localStorage.getItem('synced:'+reviewKey())?'Saved to disk':'Autosave on'
+ status.style.color=failed||!window.reviewEndpoint?'#963813':''
+}
+function queueSave(){
+ const key=reviewKey()
+ const body=JSON.stringify({slug:talk.slug,markdown:markdown(),csv:decisions(),notes:editorialNotes()})
+ localStorage.setItem('pending:'+key,body)
+ pending.set(key,body)
+ updateStatus()
+ clearTimeout(timer)
+ timer=setTimeout(flush,300)
+}
+async function flush(){
+ if(saving||!pending.size)return
+ saving=true
+ try{
+  if(!window.reviewEndpoint)throw Error("Autosave helper unavailable")
+  while(pending.size){
+   const [key,body]=pending.entries().next().value
+   const response=await fetch(window.reviewEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(10000)})
+   if(!response.ok)throw Error(response.status)
+   failed=false
+   if(pending.get(key)===body){
+    pending.delete(key)
+    if(localStorage.getItem('pending:'+key)===body)localStorage.removeItem('pending:'+key)
+    localStorage.setItem('synced:'+key,'1')
+   }
+  }
+ }catch(error){
+  failed=true
+  clearTimeout(retry)
+  retry=setTimeout(()=>{
+   const config=document.createElement('script')
+   config.src='live.js?retry='+Date.now()
+   config.onload=config.onerror=()=>{config.remove();flush()}
+   document.head.append(config)
+  },3000)
+ }finally{
+  saving=false
+  if(talk)updateStatus()
+ }
+}
+for(const key of Object.keys(localStorage)){
+ if(key.startsWith('pending:'))pending.set(key.slice(8),localStorage.getItem(key))
+}
+flush()
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 document.onkeydown=e=>{
  if(reading||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select'))return
  if(e.key==='j'||e.key==='k')browse(e.key==='j'?1:-1)
@@ -441,7 +502,14 @@ document.onkeydown=e=>{
   $('#toggle').click()
  }
 }
-talks.forEach(t=>$('#pick').add(new Option(t.slug.slice(0,4)+' · '+t.title)))
+let visibleTalks
+function listTalks(slug){
+ const pick=$('#pick')
+ visibleTalks=talks.filter(t=>!t.reviewed||$('#reviewed').checked)
+ pick.replaceChildren()
+ visibleTalks.forEach(t=>pick.add(new Option(t.slug.slice(0,4)+' · '+t.title+(t.reviewed?' · Reviewed':''),t.slug)))
+ pick.selectedIndex=Math.max(0,visibleTalks.findIndex(t=>t.slug===slug))
+}
 $('#mode').onclick=()=>{
  const top=reading?0:text.getBoundingClientRect().top
  const anchor=Array.from(text.querySelectorAll('article')).find(el=>el.getBoundingClientRect().bottom>top)
@@ -451,7 +519,15 @@ $('#mode').onclick=()=>{
  if(anchor&&anchor.id!=='p1')$('#'+anchor.id).scrollIntoView({block:'start'})
 }
 const requested=new URLSearchParams(location.search).get('talk')
-$('#pick').selectedIndex=Math.max(0,talks.findIndex(t=>t.slug===requested))
+const reviewed=$('#reviewed')
+reviewed.disabled=talks.every(t=>t.reviewed)
+reviewed.checked=reviewed.disabled||talks.some(t=>t.slug===requested&&t.reviewed)
+listTalks(requested)
+reviewed.onchange=()=>{
+ const slug=$('#pick').value
+ listTalks(slug)
+ if($('#pick').value!==slug)$('#pick').onchange()
+}
 $('#pick').onchange=()=>{
  history.replaceState(null,'',reading?'#read':'#review')
  load()

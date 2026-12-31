@@ -1,0 +1,5 @@
+2018-tidy-evaluation-in-5-mins
+2018-what-can-we-expect-from-tidyverse-in-2019
+2020-episode-337-integration-and-future-of-r-and-python
+2020-state-of-the-tidyverse
+2022-an-introduction-to-r7

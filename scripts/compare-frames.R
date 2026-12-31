@@ -1,5 +1,5 @@
 library(httr2)
-folder <- Sys.glob("site/pilot/2007-*")
+folder <- Sys.getenv("TALK_DIR")
 paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
 shots <- read.csv(file.path(folder, "screenshots.csv"))
 shots <- shots[order(shots$time), ]
@@ -149,7 +149,12 @@ ask <- function(indices, targets, mode, image_only = FALSE) {
     }
     writeBin(resp_body_raw(r), path)
   }
-  a <- jsonlite::read_json(path)$answers
+  response <- jsonlite::read_json(path)
+  if (nzchar(Sys.getenv("TALK_DIR"))) {
+    write(paste(basename(path), response$usage$input_tokens, response$usage$output_tokens, sep=","),
+          file.path(folder, "decisions-usage.csv"), append=TRUE)
+  }
+  a <- response$answers
   stopifnot(length(a) == length(qs))
   vapply(a, function(x) x$probability, numeric(1)) |>
     setNames(vapply(a, function(x) x$name, character(1)))

@@ -1,10 +1,6 @@
 source("scripts/compare-frames.R", local = TRUE)
-folder <- Sys.glob(Sys.getenv("TALK_DIR", "site/pilot/2016-*"))
-preview <- if (nzchar(Sys.getenv("TALK_DIR"))) {
-  file.path(folder, "preview.csv")
-} else {
-  "cache/models-review/preview.csv"
-}
+folder <- Sys.getenv("TALK_DIR")
+preview <- file.path(folder, "selection.csv")
 dir.create("cache/models-review", showWarnings = FALSE)
 paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
 shots <- read.csv(file.path(folder, "screenshots.csv"))

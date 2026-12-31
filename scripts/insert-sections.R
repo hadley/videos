@@ -1,5 +1,5 @@
 library(ellmer)
-folder <- Sys.glob(Sys.getenv("TALK_DIR", "site/pilot/2016-*"))
+folder <- Sys.getenv("TALK_DIR")
 stopifnot(length(folder) == 1)
 scores <- read.csv(Sys.getenv(
   "SECTION_SCORES",

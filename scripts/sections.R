@@ -1,4 +1,4 @@
-folder <- Sys.glob(Sys.getenv("TALK_DIR", "site/pilot/2016-*"))
+folder <- Sys.getenv("TALK_DIR")
 index <- read.csv("transcripts/index.csv")
 talks <- read.csv("data/talks.csv")
 url <- index$url[
@@ -10,7 +10,7 @@ if (any(talks$url %in% url & talks$type %in% c("interview", "podcast"))) {
   source("scripts/compare-frames.R", local = TRUE)
   source("scripts/heading-prompt.R", local = TRUE)
   prompt <- heading_prompt
-  folder <- Sys.glob(Sys.getenv("TALK_DIR", "site/pilot/2016-*"))
+  folder <- Sys.getenv("TALK_DIR")
   stopifnot(length(folder) == 1)
   paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
   # A heading may have been rejected as an illustration. Score before filtering.

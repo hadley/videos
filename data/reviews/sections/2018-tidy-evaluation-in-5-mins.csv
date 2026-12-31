@@ -1,0 +1,6 @@
+time,paragraph,title,source
+16,1,R code is a tree,slide
+77,5,Capture the tree by quoting,slide
+140,7,Unquote to insert an expression,slide
+204,10,Wrap a function that quotes its arguments,slide
+289,13,Quosures capture expressions and environments,slide

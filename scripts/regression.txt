@@ -1,0 +1,6 @@
+2007-i-sold-my-family-secrets-and-all-i-got-was-15
+2011-tidy-data-nyc-open-statistical-computing-meetup
+2014-interview-strata
+2016-managing-many-models-with-r
+2025-spreadsheets-bikes-and-the-accidental-empire-of-r-packages
+2026-analyzing-a-tidytuesday-dataset-with-posit-assistant

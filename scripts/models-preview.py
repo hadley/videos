@@ -1,61 +1,102 @@
 """Build a separate reader for the Decisions-only selection."""
-import csv
+import csv, json
+from reviewed import apply_review, timings
 import re
-from editorial import cut, dividers, speaker_text
+from editorial import cut, dividers, speaker_text, read
 import os
 import html
 from pathlib import Path
 
-folder = Path(os.environ.get("TALK_DIR","site/pilot/2016-managing-many-models-with-r"))
-output = Path("site/pilot") / folder.name
-preview = folder/"preview.csv" if "TALK_DIR" in os.environ else Path("cache/models-review/preview.csv")
-with (folder/"paragraphs.csv").open() as source:
-    paragraphs = list(csv.DictReader(source))
+folder = Path(os.environ["TALK_DIR"])
+output = folder / "build"
+output.mkdir(exist_ok=True)
+original = Path("site/pilot") / folder.name
+preview = folder / "preview.csv"
+paragraphs = []
 with preview.open() as source:
     frames = list(csv.DictReader(source))
-cut(folder.name, paragraphs, frames)
-speaker_text(folder.name, paragraphs)
 with open("transcripts/index.csv") as source:
     row = next(r for r in csv.DictReader(source) if Path(r["media"]).stem == folder.name)
 url, title = row["url"], row["title"]
-# Reviewed headings take precedence over automatic suggestions.
-sections = output/"sections.csv"
-if not sections.exists():
-    sections = folder/"sections.auto.csv"
-with sections.open() as source:
-    entries = list(csv.DictReader(source))
-if not (output/"sections.csv").exists() and any("heading" in p for p in paragraphs):
-    entries = [dict(paragraph=p["number"],title=p["heading"],source="conversation",time=p["start"])
-               for p in paragraphs if "heading" in p]
-if entries and entries[0].get("source") == "conversation":
-    # Repeat the speaker name if a section opens in the middle of a turn.
-    starts = {r["paragraph"] for r in entries}
-    speaker = None
-    for paragraph in paragraphs:
-        text = paragraph["text"]
-        if paragraph["number"] in starts and speaker and not text.startswith("**"):
-            paragraph["text"] = speaker + " " + text
-        labels = re.findall(r"(?m)^\*\*[^*\n]+:\*\*",text)
-        if labels:
-            speaker = labels[-1]
-overrides = Path("data/reviews/headings") / (folder.name + ".csv")
-if overrides.exists():
-    with overrides.open() as source:
-        moves = {}
-        for r in csv.DictReader(source):
-            if r.get("start"):
-                target = min(paragraphs,key=lambda p:abs(float(p["start"])-float(r["start"])))
-                moves[r["time"]] = target["number"]
-            else:
-                moves[r["time"]] = r["paragraph"]
-    for entry in entries:
-        entry["paragraph"] = moves.get(entry["time"],entry["paragraph"])
+# Reviewed Markdown supplies headings. Slide timings still identify divider images.
+sections = next((path for path in (
+    Path("data/reviews/sections")/(folder.name+".csv"),
+    original/"sections.csv", folder/"sections.auto.csv"
+) if path.exists()), None)
+entries = read(sections) if sections else []
+if folder.name not in timings:
+    with (folder/"paragraphs.csv").open() as source:
+        paragraphs = list(csv.DictReader(source))
+    cut(folder.name, paragraphs, frames)
+    speaker_text(folder.name, paragraphs)
+    if not (original/"sections.csv").exists() and any("heading" in p for p in paragraphs):
+        entries = [dict(paragraph=p["number"],title=p["heading"],source="conversation",time=p["start"])
+                   for p in paragraphs if "heading" in p]
+    proof = folder/"proof.csv"
+    if proof.exists() and not any("**" in p["text"] for p in paragraphs):
+        with proof.open() as f:
+            changes = list(csv.DictReader(f))
+        if [p["number"] for p in paragraphs] != [p["number"] for p in changes]:
+            raise ValueError("Mismatched proofread paragraph IDs")
+        speaker = ""
+        for p, edit in zip(paragraphs,changes):
+            name = edit["speaker"].strip()
+            p["text"] = edit["text"].strip()
+            if not p["text"]:
+                raise ValueError("Missing proofread text")
+            if name and name != speaker and not p["text"].startswith("**"):
+                p["text"] = f"**{name}:** " + p["text"]
+            speaker = name
+            if edit["qa"] == "TRUE" and not any(e["title"] == "Q&A" for e in entries):
+                entries = [e for e in entries if e["paragraph"] != p["number"]]
+                entries.append(dict(paragraph=p["number"],time=p["start"],title="Q&A",source="question"))
+    if entries and entries[0].get("source") == "conversation":
+        # Repeat the speaker name if a section opens in the middle of a turn.
+        starts = {r["paragraph"] for r in entries}
+        speaker = None
+        for paragraph in paragraphs:
+            text = paragraph["text"]
+            if paragraph["number"] in starts and speaker and not text.startswith("**"):
+                paragraph["text"] = speaker + " " + text
+            labels = re.findall(r"(?m)^\*\*[^*\n]+:\*\*",text)
+            if labels:
+                speaker = labels[-1]
+    overrides = Path("data/reviews/headings") / (folder.name + ".csv")
+    if overrides.exists():
+        with overrides.open() as source:
+            moves = {}
+            for r in csv.DictReader(source):
+                if r.get("start"):
+                    target = min(paragraphs,key=lambda p:abs(float(p["start"])-float(r["start"])))
+                    moves[r["time"]] = target["number"]
+                else:
+                    moves[r["time"]] = r["paragraph"]
+        for entry in entries:
+            entry["paragraph"] = moves.get(entry["time"],entry["paragraph"])
 excluded = dividers(folder.name, entries)
+if folder.name in timings:
+    entries = []
+excluded.update(int(r["time"]) for r in read(Path("data/reviews/omissions.csv")) if r["slug"] == folder.name)
 for frame in frames:
     if int(frame["time"]) in excluded: frame["keep"]="FALSE"
-selected = [r for r in frames if r["keep"]=="TRUE"]
 headings = {r["paragraph"]:r for r in entries}
 assert len(headings)==len(entries) and headings.keys() <= {p["number"] for p in paragraphs}
+# Publish the same text, headings and selection to the offline editor.
+talk = dict(slug=folder.name,title=row["title"],source=url,video=row["media"],previous={},sheets=[])
+for frame in frames:
+    frame["keep"] = frame["keep"] == "TRUE"
+    for field in ("time","paragraph","anchor"):
+        frame[field] = int(frame[field])
+for p in paragraphs:
+    if p["number"] in headings:
+        p["heading"] = headings[p["number"]]["title"]
+    p["number"] = int(p["number"])
+    for key in ("start","end","match"):
+        p[key] = float(p[key])
+talk.update(paras=paragraphs,shots=frames,draft=False,edition="proofread")
+apply_review(talk)
+title = talk["title"]
+selected = [s for s in frames if s["keep"]]
 assert all(s[k].strip() not in ("","NA") for s in selected for k in ("alt","caption"))
 markdown = ["# "+title]
 page = ['''<!doctype html><html lang="en"><meta charset="utf-8">
@@ -78,13 +119,15 @@ code{font-size:.83em}
 <h1>__TITLE__</h1>''']
 page[0] = page[0].replace("__TITLE__",html.escape(title)).replace("__SLUG__",folder.name)
 def stamp(t):
+    if not url or row["media"].endswith(".mp3"):
+        return f'<a href="../../../{row["media"]}#t={t}">{t//60}:{t%60:02} ↗</a>'
     link = url + (f"#t={t}s" if "vimeo.com" in url else f"&t={t}s")
     return f'<a target="_blank" href="{html.escape(link)}">{t//60}:{t%60:02} ↗</a>'
 page.append(f'<nav>Hadley Wickham · {row["date"][:4]} · Decisions selected {len(selected)} screenshots</nav>')
 for p in paragraphs:
     n=p["number"]
-    if n in headings:
-        title=headings[n]["title"]
+    if "heading" in p:
+        title=p["heading"]
         markdown.append("## "+title)
         page.append(f'<h2 id="section-{n}">{html.escape(title)}</h2>')
     markdown.append(p['text'])
@@ -105,24 +148,4 @@ assert len(selected)==sum(x.startswith('<figure') for x in page)
 (output/'decisions.md').write_text('\n\n'.join(markdown)+'\n')
 print(len(selected))
 
-# Publish the same text, headings and selection to the offline editor.
-if "TALK_DIR" in os.environ:
-    import json
-    data = output.parent / "data.js"
-    talks = json.loads(data.read_text().removeprefix("const talks = ").strip().removesuffix(";"))
-    talk = next((t for t in talks if t["slug"] == folder.name), None)
-    if talk is None:
-        talk = dict(slug=folder.name,title=row["title"],source=url,video=row["media"],previous={},sheets=[])
-        talks.append(talk)
-    for frame in frames:
-        frame["keep"] = frame["keep"] == "TRUE"
-        for field in ("time","paragraph","anchor"):
-            frame[field] = int(frame[field])
-    for p in paragraphs:
-        if p["number"] in headings:
-            p["heading"] = headings[p["number"]]["title"]
-        p["number"] = int(p["number"])
-        for key in ("start","end","match"):
-            p[key] = float(p[key])
-    talk.update(paras=paragraphs,shots=frames,draft=False,edition="proofread")
-    data.write_text("const talks = "+json.dumps(talks)+";")
+(output/"talk.js").write_text("window.recording = "+json.dumps(talk)+";")

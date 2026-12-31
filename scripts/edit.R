@@ -20,10 +20,16 @@ edit <- function(i) {
     return(invisible(NULL))
   }
   raw <- paste(readLines(row$transcript), collapse = " ")
+  joins <- read.csv("data/reviews/chunk-joins.csv", colClasses = "character")
+  slug <- tools::file_path_sans_ext(basename(row$transcript))
+  for (j in which(joins$slug == slug)) {
+    stopifnot(lengths(regmatches(raw, gregexpr(joins$before[j], raw, fixed = TRUE))) == 1)
+    raw <- sub(joins$before[j], joins$after[j], raw, fixed = TRUE)
+  }
   sentences <- stringi::stri_split_boundaries(raw, type = "sentence")[[1]]
   chunks <- split(sentences, cumsum(nchar(sentences)) %/% 9000)
   opening <- paste(
-    "Only at the very beginning of this recording, omit introductions, host remarks and pre-roll before Hadley Wickham first speaks. Start with his own first words, including any greeting. If already speaking, retain the opening. Do not guess if unclear."
+    "Start with the first substantive exchange. Keep the interviewer’s introduction and opening question when they establish context. Drop pre-roll, repeated teasers, routine acknowledgements and unrelated welcome chatter. If unclear, preserve the opening."
   )
   parts <- vapply(
     chunks,
@@ -68,7 +74,13 @@ rows <- read.csv("transcripts/index.csv", colClasses = "character")
 rows <- subset(rows, nzchar(transcript))
 rows <- rows[order(file.size(rows$transcript)), ]
 args <- commandArgs(TRUE)
-if (length(args)) {
+if (length(args) == 1) {
+  rows <- read.csv("transcripts/index.csv", colClasses = "character")
+  rows <- rows[tools::file_path_sans_ext(basename(rows$media)) == args[1], ]
+  stopifnot(nrow(rows) == 1)
+  rows$transcript <- paste0("transcripts/", args[1], ".txt")
+  edit(1)
+} else if (length(args)) {
   for (i in seq(as.integer(args[1]), nrow(rows), by = as.integer(args[2]))) {
     tryCatch(edit(i), error = function(e) {
       message(rows$transcript[i], " ", conditionMessage(e))

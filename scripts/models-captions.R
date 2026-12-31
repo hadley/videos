@@ -1,12 +1,8 @@
 library(ellmer)
-folder <- Sys.glob(Sys.getenv("TALK_DIR", "site/pilot/2016-*"))
-preview <- if (nzchar(Sys.getenv("TALK_DIR"))) {
-  file.path(folder, "preview.csv")
-} else {
-  "cache/models-review/preview.csv"
-}
+folder <- Sys.getenv("TALK_DIR")
+preview <- file.path(folder, "preview.csv")
 dir.create("cache/models-review", showWarnings = FALSE)
-shots <- read.csv(preview, colClasses = "character", na.strings = c("NA", ""))
+shots <- read.csv(file.path(folder, "selection.csv"), colClasses = "character", na.strings = c("NA", ""))
 shots$caption[is.na(shots$caption)] <- ""
 shots$alt[is.na(shots$alt)] <- ""
 paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))

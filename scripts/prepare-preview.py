@@ -15,14 +15,17 @@ original = pilot.root / folder.name
 (original/"images").mkdir(parents=True,exist_ok=True)
 if not (folder/"images").exists():
     (folder/"images").symlink_to((original/"images").resolve(),target_is_directory=True)
+row["transcript"] = f"transcripts/{folder.name}.txt"
 row["markdown"] = f"transcripts/markdown/{folder.name}.md"
 paras = pilot.align(row)
 # Retain paragraph keys and the existing review timeline across proofreading.
-data = pilot.root / "data.js"
+data = original / "talk.js"
 previous = []
 if data.exists():
-    previous = next((t["paras"] for t in json.loads(data.read_text().removeprefix("const talks = ").strip().removesuffix(";")) if t["slug"]==folder.name), [])
-if len(previous)==len(paras):
+    previous = json.loads(data.read_text().split(" = ",1)[1].strip().removesuffix(";"))["paras"]
+if previous and [p["text"] for p in previous] != [p["text"] for p in paras]:
+    raise ValueError("Review paragraph IDs before realignment")
+if previous:
     for p,old in zip(paras,previous):
         p["number"]=old["number"]
         if abs(p["start"]-old["start"]) < 10:
@@ -40,11 +43,18 @@ for edit in cuts:
     for p in paras:
         if p["start"] < float(edit["start"]) < p["end"]:
             p["end"] = float(edit["start"])
+pilot.save_csv(folder/"paragraphs.csv",paras)
+if row["media"].endswith(".mp3"):
+    (folder/"preview.csv").write_text("image,time,paragraph,keep,caption,alt,anchor\n")
+    raise SystemExit
+if not times:
+    pilot.frames(row)
+    times.update(map(int,json.loads((pilot.cache/(folder.name+".frames")).read_text())))
 video = cv2.VideoCapture(row["media"])
 for p in paras:
     a,b=p["start"],p["end"]
     if any(a<=t<b for t in times): continue
-    t=round(a+.6*(b-a))
+    t=min(int(row["seconds"])-1,int(a+.6*(b-a)))
     path=folder/"images"/f"{t:05}.jpg"
     if not path.exists():
         video.set(cv2.CAP_PROP_POS_MSEC,t*1000)
