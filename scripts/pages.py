@@ -1,4 +1,6 @@
-"""Build standalone illustrated transcripts in a new directory."""
+"""Build the reviewed transcripts and their catalogs in a new directory."""
+from collections import defaultdict
+from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 import json
@@ -10,61 +12,93 @@ from publication import reviewed
 from reviewed import apply_review, timings
 
 
-def metadata(row, info, source, date_html=""):
-    minutes, seconds = divmod(int(row["seconds"]), 60)
-    hours, minutes = divmod(minutes, 60)
-    runtime = f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
-    kind = escape(info.get("type", "talk").capitalize())
-    facts = [kind,
-             f'<time datetime="PT{int(row["seconds"])}S">{runtime}</time>']
-    if date_html:
-        facts.insert(1, date_html)
-    details = []
-    if info.get("participants"):
-        details.append("With " + escape(info["participants"]))
-    if source:
-        details.append(f'<a href="{escape(source)}">Original recording ↗</a>')
-    line = " · ".join(details)
-    return (f'<div class="details"><div>{" · ".join(facts)}</div>'
-            + (f'<div>{line}</div>' if line else "") + "</div>")
+@dataclass
+class Entry:
+    slug: str
+    title: str
+    kind: str
+    event: str
+    participants: str
+    date: str
+    seconds: int
+    source: str
+    shot: dict | None
+
+    @property
+    def eyebrow(self):
+        return f'<div class="eyebrow">{escape(self.event)}</div>' if self.event else ""
+
+    def times(self):
+        minutes, seconds = divmod(self.seconds, 60)
+        hours, minutes = divmod(minutes, 60)
+        runtime = f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
+        return (f'<div class="times"><time datetime="{escape(self.date)}">{escape(self.date)}</time>'
+                f'<time class="duration" title="Duration" datetime="PT{self.seconds}S">{runtime}</time></div>')
+
+    def details(self, root, *, transcript=False):
+        badge = (f'<a class="badge" href="{root}{self.kind}s/#except-{self.slug}" '
+                 f'aria-label="Browse {self.kind}s">{self.kind.capitalize()}</a>')
+        people = f'<span>With {escape(self.participants)}</span>' if self.participants else ""
+        original = (f'<a class="original" href="{escape(self.source)}">Original recording ↗</a>'
+                    if self.source else "")
+        return (f'<div class="details">{self.times() if transcript else ""}'
+                f'<div class="format">{badge}{people}</div>{original}</div>')
+
+    def listing(self, root):
+        url = f"{root}{self.slug}/"
+        preview = ""
+        if self.shot:
+            image = escape(self.shot["image"])
+            alt = escape(self.shot["alt"])
+            preview = (f'<a class="preview" href="{url}" aria-label="Read {escape(self.title)}">'
+                       f'<img loading="lazy" src="{url}{image}" alt="{alt}"></a>')
+        return f"""<li id="except-{self.slug}">
+<div class="summary">{self.eyebrow}
+<div class="entry">{self.times()}<a class="title" href="{url}">{escape(self.title)}</a></div>
+{self.details(root)}</div>{preview}
+</li>"""
 
 
-def build(out):
-    out.mkdir(parents=True)
-    for asset in ("reader.css", "reader.js", "zoom.css", "zoom.js", "sections.css", "sections.js"):
-        shutil.copyfile(Path("site/pilot") / asset, out / asset)
-    shutil.copyfile(Path("site/pages.css"), out / "pages.css")
-    catalog = {r["url"]: r for r in read(Path("data/talks.csv")) if r["url"]}
-    rows = {Path(r["media"]).stem: r for r in read(Path("recordings/index.csv"))}
-    links = []
-    for slug in sorted(reviewed, key=lambda s: (rows[s]["date"], s), reverse=True):
-        row = rows[slug]
-        if slug not in timings:
-            raise ValueError(f"Missing reviewed timings for {slug}")
-        source = row["url"] if row["url"].startswith(("https://", "http://")) else ""
-        talk = dict(slug=slug, source=source, paras=[], shots=[])
-        apply_review(talk)
-        target = out / slug
-        target.mkdir()
-        for shot in talk["shots"]:
-            image = Path("recordings") / slug / shot["image"]
-            (target / "images").mkdir(exist_ok=True)
-            shutil.copyfile(image, target / shot["image"])
-        (target / "talk.js").write_text("const recording = " + json.dumps(talk) + ";\n")
-        info = catalog.get(source, {})
-        event = escape(info.get("event", "").strip())
-        eyebrow = f'<div class="eyebrow">{event}</div>' if event else ""
-        when = escape(row["date"])
-        date_html = f'<time datetime="{when}">{when}</time>'
-        details = metadata(row, info, source, date_html)
-        summary = metadata(row, info, source)
-        title = escape(talk["title"])
-        links.append(f'<li>{eyebrow}<div class="entry">{date_html}<a class="title" href="{slug}/">{title}</a></div>{summary}</li>')
-        (target / "index.html").write_text(f"""<!doctype html>
+def write_catalog(out, entries, kind=None):
+    root = "../" if kind else ""
+    title = f"{kind.capitalize()}s" if kind else "Illustrated transcripts"
+    byline = '<div class="byline">Hadley Wickham</div>'
+    show_all = ""
+    if kind:
+        out = out / f"{kind}s"
+        out.mkdir()
+        byline = '<a class="byline" href="../">← Illustrated transcripts</a>'
+        show_all = f'<a class="show-all" href="./">Show all {len(entries)} {kind}s</a>'
+    links = "\n".join(entry.listing(root) for entry in entries)
+    (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(talk["title"])} · Hadley Wickham</title>
+<title>{title} · Hadley Wickham</title>
+<link rel="stylesheet" href="{root}reader.css">
+<link rel="stylesheet" href="{root}pages.css">
+<body class="reading">
+<main><section class="catalog">
+{byline}
+<h1>{title}</h1>
+{show_all}
+<ul>{links}</ul>
+</section></main></body></html>
+""")
+
+
+def write_transcript(target, entry, talk):
+    target.mkdir()
+    for shot in talk["shots"]:
+        image = Path("recordings") / entry.slug / shot["image"]
+        (target / "images").mkdir(exist_ok=True)
+        shutil.copyfile(image, target / shot["image"])
+    (target / "talk.js").write_text("const recording = " + json.dumps(talk) + ";\n")
+    (target / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(entry.title)} · Hadley Wickham</title>
 <link rel="stylesheet" href="../reader.css">
 <link rel="stylesheet" href="../zoom.css">
 <link rel="stylesheet" href="../sections.css">
@@ -72,8 +106,8 @@ def build(out):
 <body class="reading">
 <header><a href="../">← Illustrated transcripts</a></header>
 <main><section id="text" aria-label="Transcript">
-{eyebrow}<h1>{title}</h1>
-{details}
+{entry.eyebrow}<h1>{escape(entry.title)}</h1>
+{entry.details("../", transcript=True)}
 </section></main>
 <script src="../reader.js"></script>
 <script src="../sections.js"></script>
@@ -86,20 +120,39 @@ document.getElementById(location.hash.slice(1))?.scrollIntoView()
 </script>
 </body></html>
 """)
-    (out / "index.html").write_text(f"""<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Illustrated transcripts · Hadley Wickham</title>
-<link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="pages.css">
-<body class="reading">
-<main><section class="catalog">
-<div class="byline">Hadley Wickham</div>
-<h1>Illustrated transcripts</h1>
-<ul>{"".join(links)}</ul>
-</section></main></body></html>
-""")
+
+
+def build(out):
+    out.mkdir(parents=True)
+    for asset in ("reader.css", "reader.js", "zoom.css", "zoom.js", "sections.css", "sections.js"):
+        shutil.copyfile(Path("site/pilot") / asset, out / asset)
+    shutil.copyfile(Path("site/pages.css"), out / "pages.css")
+    catalog = {r["url"]: r for r in read(Path("data/talks.csv")) if r["url"]}
+    rows = {Path(r["media"]).stem: r for r in read(Path("recordings/index.csv"))}
+    entries = []
+    formats = defaultdict(list)
+    for slug in sorted(reviewed, key=lambda s: (rows[s]["date"], s), reverse=True):
+        row = rows[slug]
+        if slug not in timings:
+            raise ValueError(f"Missing reviewed timings for {slug}")
+        source = row["url"] if row["url"].startswith(("https://", "http://")) else ""
+        talk = dict(slug=slug, source=source, paras=[], shots=[])
+        apply_review(talk)
+        info = catalog.get(source, {})
+        kind = (info.get("type") or "talk").lower()
+        if not kind.isalpha():
+            raise ValueError(f"Invalid recording format for {slug}: {kind}")
+        # A frame can be moved to a different paragraph during review.
+        order = {p["number"]: i for i, p in enumerate(talk["paras"])}
+        first = min(talk["shots"], key=lambda shot: order[shot["paragraph"]], default=None)
+        entry = Entry(slug, talk["title"], kind, info.get("event", "").strip(),
+                      info.get("participants", ""), row["date"], int(row["seconds"]), source, first)
+        entries.append(entry)
+        formats[kind].append(entry)
+        write_transcript(out / slug, entry, talk)
+    write_catalog(out, entries)
+    for kind, group in formats.items():
+        write_catalog(out, group, kind)
 
 
 if __name__ == "__main__":

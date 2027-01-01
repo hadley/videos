@@ -2,7 +2,7 @@
 
 Start with a small batch that tests the gaps in the pilot workflow. Once we know the cost, review time and error rate, process the rest in batches. Keep the six reviewed pilots as regression tests.
 
-## Progress — 2026-12-31
+## Progress — 2027-01-01
 
 | Status | Recordings | Evidence or next step |
 |---|---:|---|
@@ -12,7 +12,7 @@ Start with a small batch that tests the gaps in the pilot workflow. Once we know
 | [Batch 3](scripts/third.txt) | 5 | Reviewed. Retained 220 paragraphs and 113 images. |
 | Excluded | 1 | Advanced R is a 51-second book promo. Kept the source and archived the preview locally. |
 | [Batch 4](scripts/batches/04.txt) | 6 | Reviewed. Updated speaker names, trimmed acknowledgments, the cattle discussion and sponsor breaks. Approved 260 px caption-free interview images with desktop wrapping and mobile stacking. |
-| [Batch 5](scripts/batches/05.txt) | 6 | Running locally. See `cache/batch05.log`. |
+| [Batch 5](scripts/batches/05.txt) | 6 | All six previews built after retrying three API failures. Awaiting review. |
 | Queued | 37 | Six manifests totaling 28 h 37 min. |
 | Clip on hold | 1 | Graphical inference (2018) is an 18-second musical clip with a plot overlay. Check inclusion separately from the 2013 talk. |
 | Source on hold | 1 | Introducing Gadgets. The 00:12 title card identifies Hadley Wickham and January 2016. The catalog has no reference duration or slides to confirm the Vimeo match. |
@@ -24,6 +24,8 @@ Start with a small batch that tests the gaps in the pilot workflow. Once we know
 - [x] Move all recordings to [per-recording directories](recordings/README.md) and track 471 selected frames. All 11 readers passed clean-checkout checks (commit `1cdf546`).
 - [ ] Resolve remaining transcription uncertainties. State of the Tidyverse ¶58 matches the moderator on camera. Episode 337 ¶99 and ¶127 remain uncertain overlapping interjections. The other six timing flags match the surrounding dialogue.
 - [ ] Measure usage by stage and review time. The first run logged 650,649 Decisions input tokens and 54,581 input / 33,683 output tokens for Terra proofreading. Gemini totals across the five resumed transcripts include cached chunks. Caption and heading charges and human review minutes are incomplete.
+- [x] Add clickable format badges, listings for each format and screenshot previews. Verified navigation for all 26 reviewed recordings.
+- [ ] Once all talks have been reviewed, add more tags beyond recording format and make them browsable from the index and transcript pages.
 - [ ] Reconcile the [current index](recordings/index.csv) against reviewed outputs and unresolved issues.
 
 ### Batch 2 review

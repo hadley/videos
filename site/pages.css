@@ -1,36 +1,5 @@
 header a, .byline {font: 600 16px system-ui; color: #175a48}
 .reading h1 {margin-bottom: 12px; text-wrap: balance; overflow-wrap: anywhere}
-.details {color: #49635a; font: 15px/1.65 system-ui; overflow-wrap: anywhere}
-.details a {white-space: nowrap; text-decoration: underline; text-underline-offset: 3px}
-.details a:hover {color: #102e24}
-#text > .details {margin-bottom: 24px}
-.catalog ul {list-style: none; padding: 0; margin: 32px 0}
-.catalog li {padding: 22px 0; border-top: 1px solid #c6d7cf}
-.catalog .title {
- font: 21px/1.35 Georgia, serif;
- text-decoration: underline;
- text-decoration-thickness: 1px;
- text-underline-offset: 3px;
- text-wrap: pretty;
- overflow-wrap: anywhere;
-}
-.catalog .title:hover {text-decoration-thickness: 2px}
-.entry {position: relative}
-.entry time {
- display: block;
- font: 14px/1.5 system-ui;
- font-variant-numeric: tabular-nums;
- color: #49635a;
- margin-bottom: 4px;
-}
-@media(min-width: 920px){
- .entry time {position: absolute; right: calc(100% + 24px); top: 4px; white-space: nowrap}
-}
-.catalog .details {margin-top: 8px}
-@media(max-width: 600px){
- .catalog .title {font-size: 20px}
- .details {font-size: 14px}
-}
 .eyebrow {
  color: #286453;
  font: 650 14px/1.4 system-ui;
@@ -41,4 +10,87 @@ header a, .byline {font: 600 16px system-ui; color: #175a48}
 }
 #text > .eyebrow {margin-top: 22px}
 #text > .eyebrow + h1 {margin-top: 0}
+.details {color: #49635a; font: 15px/1.55 system-ui; overflow-wrap: anywhere}
+.format, .times {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px}
+.format span {flex: 1 1 12em}
+.badge {
+ display: inline-block;
+ border: 1px solid #bbd7cb;
+ background: #e4f0e9;
+ color: #175a48;
+ border-radius: 1em;
+ padding: 3px 11px;
+ font: 600 13px/1.35 system-ui;
+}
+.badge:hover, .badge:focus-visible {background: #175a48; color: white; border-color: #175a48; text-decoration: none}
+.original, .show-all {
+ display: block;
+ width: fit-content;
+ margin-top: 7px;
+ text-decoration: underline;
+ text-underline-offset: 3px;
+}
+.original:hover, .show-all:hover {color: #102e24}
+#text > .details {margin-bottom: 24px}
+.times {
+ color: #49635a;
+ font: 14px/1.5 system-ui;
+ font-variant-numeric: tabular-nums;
+ margin-bottom: 6px;
+}
+.duration {display: inline-flex; align-items: center; gap: 5px}
+.duration::before {
+ content: "";
+ width: 12px;
+ height: 12px;
+ box-sizing: border-box;
+ border: 1px solid currentColor;
+ border-radius: 50%;
+ background: linear-gradient(currentColor,currentColor) 50% 22% / 1px 4px no-repeat,
+             linear-gradient(currentColor,currentColor) 72% 50% / 3px 1px no-repeat;
+}
+.catalog ul {list-style: none; padding: 0; margin: 32px 0}
+.catalog li {
+ display: flex;
+ align-items: center;
+ gap: 24px;
+ padding: 22px 0;
+ border-top: 1px solid #c6d7cf;
+}
+.summary {flex: 1; min-width: 0}
 .catalog .eyebrow {font-size: 13px}
+.catalog .title {
+ font: 21px/1.35 Georgia, serif;
+ text-decoration: underline;
+ text-decoration-thickness: 1px;
+ text-underline-offset: 3px;
+ text-wrap: pretty;
+ overflow-wrap: anywhere;
+}
+.catalog .title:hover {text-decoration-thickness: 2px}
+.catalog .details {margin-top: 10px}
+.preview {flex: none; width: 28%}
+.preview img {aspect-ratio: 16 / 9; object-fit: contain; box-shadow: 0 0 0 1px #192f2b1a}
+.preview:hover img {box-shadow: 0 0 0 2px #286453}
+.entry {position: relative}
+@media(min-width: 920px){
+ .entry .times {
+  position: absolute;
+  right: calc(100% + 24px);
+  top: 4px;
+  flex-direction: column;
+  align-items: end;
+  gap: 3px;
+  white-space: nowrap;
+ }
+}
+@media(max-width: 600px){
+ .catalog li {flex-direction: column; gap: 16px}
+ .summary {width: 100%}
+ .preview {width: min(100%, 260px)}
+ .catalog .title {font-size: 20px}
+ .details {font-size: 14px}
+}
+/* A format link omits the originating recording unless it is the only entry. */
+.catalog li:target:not(:only-child), .show-all {display: none}
+.catalog:has(li:target:not(:only-child)) .show-all {display: block}
