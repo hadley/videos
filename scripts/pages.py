@@ -1,5 +1,4 @@
 """Build standalone illustrated transcripts in a new directory."""
-from datetime import date
 from html import escape
 from pathlib import Path
 import json
@@ -11,21 +10,15 @@ from publication import reviewed
 from reviewed import apply_review, timings
 
 
-def metadata(row, info, source):
-    when = row["date"]
-    label = when
-    if len(when) == 10:
-        day = date.fromisoformat(when)
-        label = f"{day:%B} {day.day}, {day.year}"
-    if "estimated date" in info.get("notes", "").lower():
-        label += " (approx.)"
-
+def metadata(row, info, source, date_html=""):
     minutes, seconds = divmod(int(row["seconds"]), 60)
     hours, minutes = divmod(minutes, 60)
     runtime = f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
     kind = escape(info.get("type", "talk").capitalize())
-    facts = [kind, f'<time datetime="{escape(when)}">{escape(label)}</time>',
+    facts = [kind,
              f'<time datetime="PT{int(row["seconds"])}S">{runtime}</time>']
+    if date_html:
+        facts.insert(1, date_html)
     details = []
     if info.get("participants"):
         details.append("With " + escape(info["participants"]))
@@ -61,9 +54,12 @@ def build(out):
         info = catalog.get(source, {})
         event = escape(info.get("event", "").strip())
         eyebrow = f'<div class="eyebrow">{event}</div>' if event else ""
-        details = metadata(row, info, source)
+        when = escape(row["date"])
+        date_html = f'<time datetime="{when}">{when}</time>'
+        details = metadata(row, info, source, date_html)
+        summary = metadata(row, info, source)
         title = escape(talk["title"])
-        links.append(f'<li>{eyebrow}<a class="title" href="{slug}/">{title}</a>{details}</li>')
+        links.append(f'<li>{eyebrow}<div class="entry">{date_html}<a class="title" href="{slug}/">{title}</a></div>{summary}</li>')
         (target / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">

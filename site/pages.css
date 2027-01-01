@@ -6,10 +6,29 @@ header a, .byline {font: 600 16px system-ui; color: #175a48}
 #text > .details {margin-bottom: 24px}
 .catalog ul {list-style: none; padding: 0; margin: 32px 0}
 .catalog li {padding: 22px 0; border-top: 1px solid #c6d7cf}
-.catalog .title {font: 25px/1.18 Georgia, serif; text-wrap: pretty; overflow-wrap: anywhere}
+.catalog .title {
+ font: 21px/1.35 Georgia, serif;
+ text-decoration: underline;
+ text-decoration-thickness: 1px;
+ text-underline-offset: 3px;
+ text-wrap: pretty;
+ overflow-wrap: anywhere;
+}
+.catalog .title:hover {text-decoration-thickness: 2px}
+.entry {position: relative}
+.entry time {
+ display: block;
+ font: 14px/1.5 system-ui;
+ font-variant-numeric: tabular-nums;
+ color: #49635a;
+ margin-bottom: 4px;
+}
+@media(min-width: 920px){
+ .entry time {position: absolute; right: calc(100% + 24px); top: 4px; white-space: nowrap}
+}
 .catalog .details {margin-top: 8px}
 @media(max-width: 600px){
- .catalog .title {font-size: 22px}
+ .catalog .title {font-size: 20px}
  .details {font-size: 14px}
 }
 .eyebrow {
