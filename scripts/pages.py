@@ -27,8 +27,6 @@ def metadata(row, info, source):
     facts = [kind, f'<time datetime="{escape(when)}">{escape(label)}</time>',
              f'<time datetime="PT{int(row["seconds"])}S">{runtime}</time>']
     details = []
-    if info.get("event"):
-        details.append(escape(info["event"]))
     if info.get("participants"):
         details.append("With " + escape(info["participants"]))
     if source:
@@ -60,9 +58,12 @@ def build(out):
             (target / "images").mkdir(exist_ok=True)
             shutil.copyfile(image, target / shot["image"])
         (target / "talk.js").write_text("const recording = " + json.dumps(talk) + ";\n")
-        details = metadata(row, catalog.get(source, {}), source)
+        info = catalog.get(source, {})
+        event = escape(info.get("event", "").strip())
+        eyebrow = f'<div class="eyebrow">{event}</div>' if event else ""
+        details = metadata(row, info, source)
         title = escape(talk["title"])
-        links.append(f'<li><a class="title" href="{slug}/">{title}</a>{details}</li>')
+        links.append(f'<li>{eyebrow}<a class="title" href="{slug}/">{title}</a>{details}</li>')
         (target / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -75,7 +76,7 @@ def build(out):
 <body class="reading">
 <header><a href="../">← Illustrated transcripts</a></header>
 <main><section id="text" aria-label="Transcript">
-<h1>{title}</h1>
+{eyebrow}<h1>{title}</h1>
 {details}
 </section></main>
 <script src="../reader.js"></script>
