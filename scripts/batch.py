@@ -12,6 +12,7 @@ from download import identifier, slugs
 from editorial import read
 from metrics import usage
 from regression import payload
+from publication import reviewed
 from reviewed import apply_review, timings
 
 site = Path("site/pilot")
@@ -19,8 +20,6 @@ cache = Path("cache/previews")
 rows = {Path(r["media"]).stem:r for r in read(Path("recordings/index.csv"))}
 sources = {slugs[identifier(r["url"])]:r for r in read(Path("data/talks.csv"))}
 ids = {slug:key for key,slug in slugs.items()}
-reviewed = {slug for name in ("regression", "first", "second", "third")
-            for slug in Path(f"scripts/{name}.txt").read_text().splitlines()}
 excluded = {"2019-advanced-r": "51-second book promo excluded after review"}
 stages = ["transcribe", "edit", "time", "prepare", "proof", "sections", "select", "captions", "render"]
 
