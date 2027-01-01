@@ -64,5 +64,5 @@ function renderTranscript(text,talk,shots,link,imageBase,editor){
    else if(s.caption)element('figcaption',figure,s.caption)
   }
  }
- addContents(text,text.querySelector('h1'))
+ addContents(text,text.querySelector('.details') || text.querySelector('h1'))
 }

@@ -29,6 +29,10 @@ for(const slug of fs.readFileSync(process.argv[2]||'scripts/regression.txt','utf
   const root=require('node:path').resolve(process.argv[3])
   await page.goto(require('node:url').pathToFileURL(root+'/'+slug+'/index.html').href+'#'+hash)
   assert.deepStrictEqual(await page.evaluate(snapshot),expected,slug)
+  assert.equal(await page.locator('header a').count(),1)
+  assert.equal(await page.locator('header time').count(),0)
+  assert.equal(await page.locator('h1 + .details time').count(),2)
+  assert.equal(await page.locator('.details a').count(),await page.evaluate(()=>Number(!!recording.source)))
   assert.equal(await page.locator('textarea,aside,input,#mode').count(),0)
   for(const width of [375,1280]){
    await page.setViewportSize({width,height:800})

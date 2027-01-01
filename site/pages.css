@@ -1,0 +1,14 @@
+header a, .byline {font: 600 16px system-ui; color: #175a48}
+.reading h1 {margin-bottom: 12px; text-wrap: balance; overflow-wrap: anywhere}
+.details {color: #49635a; font: 15px/1.65 system-ui; overflow-wrap: anywhere}
+.details a {white-space: nowrap; text-decoration: underline; text-underline-offset: 3px}
+.details a:hover {color: #102e24}
+#text > .details {margin-bottom: 24px}
+.catalog ul {list-style: none; padding: 0; margin: 32px 0}
+.catalog li {padding: 22px 0; border-top: 1px solid #c6d7cf}
+.catalog .title {font: 25px/1.18 Georgia, serif; text-wrap: pretty; overflow-wrap: anywhere}
+.catalog .details {margin-top: 8px}
+@media(max-width: 600px){
+ .catalog .title {font-size: 22px}
+ .details {font-size: 14px}
+}
