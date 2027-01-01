@@ -1,0 +1,7 @@
+2022-rstudio-2022-and-beyond
+2025-i-wrote-this-talk-with-an-llm-duke-center-for-computational-thinking
+2018-what-makes-a-good-function
+2019-data-visualization-and-data-science
+2024-updates-from-posit
+2023-embracing-multi-lingual-data-science
+2025-i-wrote-this-talk-with-an-llm-user

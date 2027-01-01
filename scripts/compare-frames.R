@@ -1,3 +1,4 @@
+source("scripts/record-usage.R", local=TRUE)
 library(httr2)
 folder <- Sys.getenv("TALK_DIR")
 paragraphs <- read.csv(file.path(folder, "paragraphs.csv"))
@@ -147,6 +148,9 @@ ask <- function(indices, targets, mode, image_only = FALSE) {
     if (resp_status(r) >= 400) {
       stop(substr(resp_body_string(r), 1, 200))
     }
+    usage <- resp_body_json(r)$usage
+    record_usage(path, if (mode == "section") "sections" else "select", body$model,
+                 usage$input_tokens, usage$output_tokens)
     writeBin(resp_body_raw(r), path)
   }
   response <- jsonlite::read_json(path)

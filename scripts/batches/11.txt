@@ -1,0 +1,7 @@
+2014-expressing-yourself-in-r
+2017-expressing-yourself-with-r
+2011-the-future-of-interactive-graphics-in-r
+2019-the-present-and-future-of-tidy-data
+2018-you-cant-do-data-science-in-a-gui
+2024-r-in-production-r-ladies-rome
+2026-y-code-when-ai-the-joseph-priestley-award-celebration-lecture

@@ -7,7 +7,7 @@ page.setDefaultTimeout(6000)
 page.on('pageerror',e=>{console.error(e);process.exitCode=1})
 const base='file://'+process.cwd()+'/site/pilot/'
 for(const slug of fs.readFileSync(process.argv[2]||'scripts/regression.txt','utf8').trim().split('\n')){
- const hash=slug.startsWith('2016-')?'section-118':'read'
+ const hash=slug==='2016-managing-many-models-with-r'?'section-118':'read'
  await page.goto(base+'index.html?talk='+slug+'#'+hash)
  await page.waitForSelector('article')
  if(hash==='section-118'){

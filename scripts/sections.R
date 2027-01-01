@@ -4,7 +4,13 @@ talks <- read.csv("data/talks.csv")
 url <- index$url[
   tools::file_path_sans_ext(basename(index$media)) == basename(folder)
 ]
-if (any(talks$url %in% url & talks$type %in% c("interview", "podcast"))) {
+reviewed <- file.path("data/reviews/sections", paste0(basename(folder), ".csv"))
+if (file.exists(reviewed)) {
+  stopifnot(file.copy(reviewed, file.path(folder, "sections.auto.csv"), overwrite = TRUE))
+} else if (Sys.getenv("FORMAT") == "clip") {
+  write.csv(data.frame(time=integer(), paragraph=integer(), title=character()),
+            file.path(folder, "sections.auto.csv"), row.names=FALSE)
+} else if (any(talks$url %in% url & talks$type %in% c("interview", "podcast", "discussion"))) {
   source("scripts/conversation-headings.R", local = TRUE)
 } else {
   source("scripts/compare-frames.R", local = TRUE)

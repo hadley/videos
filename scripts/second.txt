@@ -1,0 +1,4 @@
+2012-interview-strata-conference-hadoop-world
+2018-project-workflow
+2026-an-introduction-to-s7
+2020-episode-2-r4ds

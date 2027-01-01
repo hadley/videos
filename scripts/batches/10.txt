@@ -1,0 +1,6 @@
+2026-y-code-when-ai-asa-statistical-learning-and-data-science-webinar
+2016-data-science-with-r
+2021-testthat-3-0-0
+2026-data-dictionaries-parquet-and-claude
+2025-making-the-most-of-artificial-and-human-intelligence-for-data-science
+2019-the-joy-of-functional-programming-for-data-science

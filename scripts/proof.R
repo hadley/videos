@@ -11,12 +11,13 @@ prompt <- paste(prompt, paste(readLines("scripts/TRANSCRIPTS.md"),collapse="\n")
   if (conversation) "Return a speaker field for every paragraph. Use Hadley or Interviewer unless the host is known. If a paragraph contains multiple speakers, mark internal turns with a newline and **Name:**. Flag uncertain turns."
   else "Leave speaker empty throughout the presentation. For closing audience Q&A only, identify each speaker. Flag the first audience question with qa=true. Do not label rhetorical questions.",
   if (startsWith(slug,"2020-episode-337")) "Host is Kirill Eremenko. Use Kirill and Hadley." else "",
+  if (startsWith(slug,"2012-interview-strata")) "The interviewer is Mac Slocum. Use Mac and Hadley." else "",
   "Return text without leading speaker labels. Treat context as evidence only. Do not return context paragraphs.")
 schema <- type_object(paragraphs=type_array(type_object(number=type_integer(),text=type_string(),
   speaker=type_string(),qa=type_boolean(),uncertain=type_boolean())))
 groups <- split(seq_len(nrow(p)),ceiling(seq_len(nrow(p))/18))
 cluster <- parallel::makePSOCKcluster(min(4,length(groups)))
-invisible(parallel::clusterEvalQ(cluster, {library(ellmer); NULL}))
+invisible(parallel::clusterEvalQ(cluster, {library(ellmer); source("scripts/record-usage.R"); NULL}))
 parallel::clusterExport(cluster,c("p","prompt","model","schema","folder"))
 result <- parallel::parLapplyLB(cluster,groups,function(ids){
   x <- p[ids,c("number","text")]
@@ -27,6 +28,7 @@ result <- parallel::parLapplyLB(cluster,groups,function(ids){
     chat <- chat_openai(model=model,system_prompt=prompt)
     y <- chat$chat_structured(input,type=schema)$paragraphs
     stopifnot(identical(as.integer(y$number),x$number),all(nzchar(y$text)))
+    record_terra(chat, path, "proof", model)
     saveRDS(list(data=y,usage=chat$get_tokens()),path)
   }
   readRDS(path)$data

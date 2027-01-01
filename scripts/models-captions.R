@@ -1,3 +1,4 @@
+source("scripts/record-usage.R", local=TRUE)
 library(ellmer)
 folder <- Sys.getenv("TALK_DIR")
 preview <- file.path(folder, "preview.csv")
@@ -53,6 +54,7 @@ caption_group <- function(ids) {
     all(nzchar(x$caption)),
     all(nzchar(x$alt))
   )
+  record_terra(chat, path, "captions", model)
   saveRDS(x, path)
   x
 }

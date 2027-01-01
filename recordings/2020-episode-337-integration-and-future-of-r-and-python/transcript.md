@@ -2,7 +2,7 @@
 
 ## How ggplot2 grew out of a PhD
 
-**Kirill:** Gotcha. I was listening to a podcast with you recently, and it was interesting to find out that ggplot2 came out of—not the main reason for your PhD. It was like a side effect of your PhD, and then you switched your PhD to work on that. Is that the correct story?
+**Kirill:** I was listening to a podcast with you recently, and it was interesting to find out that ggplot2 came out of—not the main reason for your PhD. It was like a side effect of your PhD, and then you switched your PhD to work on that. Is that the correct story?
 
 **Hadley:** I wouldn't say switched so much as it was something I discovered in the course of my PhD. I did a consulting assistantship, which meant that I would help PhD students from other departments do their statistics.
 
@@ -16,7 +16,7 @@ It wasn't collected to make your life easy. It's collected for some other purpos
 
 ## From ggplot2 to tidy data and tidyr
 
-**Kirill:** Mm-hmm. You have at least two creations there in that space. You have ggplot2 and the whole tidyverse and also dplyr. In what sequence did you come up with these? Because they all kind of address the same issue.
+**Kirill:** You have at least two creations there in that space. You have ggplot2 and the whole tidyverse and also dplyr. In what sequence did you come up with these? Because they all kind of address the same issue.
 
 ggplot2 allows you to visually see the data and helps you explore and see any outliers or patterns in advance. dplyr allows you to work with the data better and link it up with structured data sources. And then finally the tidyverse is a whole collection of things. In which order did they come about?
 
@@ -30,11 +30,11 @@ I think that that's really natural to you if you're a statistician or a data sci
 
 **Hadley:** One dataset I still vividly remember from my time at Iowa State, the columns were days. Each column was like one day when the PhD student had gone out into the field and recorded something. Then the column headers are like January 1st, February 1st, March 1st. That's a fine way to record the data, but it's really difficult to analyze it that way because you want one column that's like date, and you want another column that's the thing you measure.
 
-**Kirill:** Yeah, gotcha. It's like an unpivoted view would be human-friendly but not machine-friendly.
+**Kirill:** It's like an unpivoted view would be human-friendly but not machine-friendly.
 
 **Hadley:** Yeah, exactly. Or like recording-friendly but not analysis-friendly.
 
-**Kirill:** Oh, yeah, gotcha. I can see how that would be useful, extremely useful in the case of research because, as you pointed out, it's easy to record that way. It's much harder to record the—
+**Kirill:** I can see how that would be useful, extremely useful in the case of research because, as you pointed out, it's easy to record that way. It's much harder to record the—
 
 **Hadley:** Yeah. I recently gave a talk about this in Australia, and I remembered this and went back and looked at the code, and I was like, I don't know, maybe I wrote 50 or 60 lines of R code, like a bunch of functions, a bunch of for loops. It was a real programming challenge to get the data in the right format. Then I rewrote it using some of the tools I've been working on lately out of the tidyr package, and it's like six lines of R code now. I think it's not just the number of lines of code, but it's that kind of mindset. It's not like a programming problem anymore. It's now like a data science problem when you're thinking about how do I pivot this data into the form that I want.
 
@@ -52,7 +52,7 @@ I think whenever these fundamentals change, I think you can rethink the language
 
 ## Defining data science as data analysis by programming
 
-**Kirill:** Gotcha. Speaking of data science, how would you define data science? Curious to get your thoughts on that.
+**Kirill:** Speaking of data science, how would you define data science? Curious to get your thoughts on that.
 
 **Hadley:** My definition is like data science is data analysis by programming, which of course begs the question of what data analysis is. I think of data analysis as any activity where the input is data and the output is understanding or knowledge or insights. I think of that pretty broadly, and then to do data science, you're not doing it by pointing and clicking. You're doing it by writing some code in a programming language.
 
@@ -62,7 +62,7 @@ I think whenever these fundamentals change, I think you can rethink the language
 
 ## Comparing R, Python and Julia
 
-**Kirill:** Gotcha. Very cool. Speaking of dplyr, I wanted to ask you, I'm guessing the alternative in Python would be pandas. Any comments on how the two compare?
+**Kirill:** Very cool. Speaking of dplyr, I wanted to ask you, I'm guessing the alternative in Python would be pandas. Any comments on how the two compare?
 
 **Hadley:** Yeah, it's interesting. I think one of the things that's interesting about Python versus R as a language is that because of the design of the language of Python, there are these subtle pressures to have larger, more monolithic packages. In some ways, pandas in Python is equivalent to dplyr and tidyr and readr and a handful of other packages in R. It's a much bigger tool.
 
@@ -100,7 +100,7 @@ If that's the case, why not team up? Sure, R programmers and Python programmers 
 
 That's one of the ideas behind the Arrow project, which Wes McKinney's working on. Let's team up. Let's put a bunch of thought into the underlying design of the memory, the data structures in memory, the C and C++ code, and then let's provide interfaces for R and Python so you use whatever makes you most effective as a data scientist.
 
-**Kirill:** Mm-hmm. That's the one somebody mentioned. I posted on LinkedIn that we're going to have this interview, and quite a few students, like over a dozen students, posted questions for you. One of them was about that, that you're working with Ursa Labs on this Apache Arrow project. How's that going so far?
+**Kirill:** That's the one somebody mentioned. I posted on LinkedIn that we're going to have this interview, and quite a few students, like over a dozen students, posted questions for you. One of them was about that, that you're working with Ursa Labs on this Apache Arrow project. How's that going so far?
 
 **Hadley:** So far I have not been doing much work on it, but that's one of the things I have planned for this January, is to start working with the Ursa Labs team on an Arrow backend for dplyr. Because one of the things that I think is particularly neat about dplyr is it separates out the interface of the way you describe the operations that you want to do to the dataset from the actual implementation.
 
@@ -108,7 +108,7 @@ dplyr has this native R backend that works on data frames. It's got a backend th
 
 But the next step is to do the same thing for Arrow so you can write dplyr code, the same dplyr code you're used to. It gets translated into calls to Arrow, and then that works on this shared memory data structure where you could be working simultaneously, potentially and eventually, on the same dataset in R and in Python at the same time.
 
-**Kirill:** Mm, but wouldn't the whole notion that in R you have vectorized, like the whole vectorized structure of R, wouldn't that get in the way of ultimately integrating the two languages?
+**Kirill:** But wouldn't the whole notion that in R you have vectorized, like the whole vectorized structure of R, wouldn't that get in the way of ultimately integrating the two languages?
 
 **Hadley:** I think for most data scientists, most of the tasks that data scientists do, that kind of vectorization helps you because you end up writing higher-level statements of intent. That's generally easier to optimize or translate into some other language.
 
@@ -116,7 +116,7 @@ When you're working with low-level for loops, for loops are a very general tool,
 
 I think this works really well for data science. It doesn't, I think, work well as a general programming tool, but for data science somehow I think this idea of vectorized functions matches the problem well enough that it works out pretty well.
 
-**Kirill:** Mm-hmm. I agree with you. I think that in many cases the vectorization of R can be beneficial, more beneficial to data science specifically. However, I'm curious: how do you reconcile that with Python that doesn't have that vectorization? Is it a major roadblock in this project that you're undertaking?
+**Kirill:** I agree with you. I think that in many cases the vectorization of R can be beneficial, more beneficial to data science specifically. However, I'm curious: how do you reconcile that with Python that doesn't have that vectorization? Is it a major roadblock in this project that you're undertaking?
 
 **Hadley:** I don't think so. It's because it's easier to translate vectorized to non-vectorized code because all we have to do is add a `for` loop. But going in the opposite direction is much, much harder.
 
@@ -124,7 +124,7 @@ If I wanted to translate Python code into the R equivalent, I think that would b
 
 ## The COPSS prize and putting R into production
 
-**Kirill:** Mm-hmm, gotcha. In one interview you said that you see a company in the following way: that the data science team uses R and the data engineering team uses Python. Oh, by the way, I mentioned this before the podcast, but I want to say it again for everyone who's not aware: congratulations on the COPSS prize. That's a huge, huge accomplishment. How did you feel about that?
+**Kirill:** In one interview you said that you see a company in the following way: that the data science team uses R and the data engineering team uses Python. Oh, by the way, I mentioned this before the podcast, but I want to say it again for everyone who's not aware: congratulations on the COPSS prize. That's a huge, huge accomplishment. How did you feel about that?
 
 **Hadley:** That was fantastic. Obviously it was a great recognition of my work, but I think the thing that was particularly exciting was I'm the first non-theoretical statistician to win it. If you look at the previous winners, they've all contributed to statistics by proving theorems.
 
@@ -158,9 +158,7 @@ They're never going to become the best software engineer in the world, but how c
 
 **Hadley:** I think so. I think you're always better off getting really good at one thing and then expanding your skill set to become better and better at other things, rather than being mediocre at a bunch of things. I don't think you need to feel bad if you don't have a bunch of software engineering skills, but I think that is something that over time, if you develop those skills, increases your impact as a data scientist.
 
-**Kirill:** Yeah, gotcha.
-
-**Hadley:** Improving your communication skills does as well.
+Improving your communication skills does as well.
 
 **Kirill:** Yeah, it's like we live in a world where analysis allows you to extract insane insights, but at the same time I would say software development is a skill that allows you to build leverage so that you can impact not just one company or one organization or a small group of people, but you can scale your impact to hundreds of thousands and millions of people. If you know how to write good software that is going to be used worldwide or is going to keep working in the background and can scale, that's how you scale your impact.
 
@@ -212,7 +210,7 @@ I think the other thing that can be valuable is find some people to walk down th
 
 I think if the first five discoveries of your data analysis project are not data quality problems, that means there's data quality problems you have not discovered. So, really figuring out what the heck is going on with the data first before you do any kind of formal modeling.
 
-**Kirill:** Gotcha. You wouldn't jump into dimensionality reduction before discovering your dataset?
+**Kirill:** You wouldn't jump into dimensionality reduction before discovering your dataset?
 
 **Hadley:** Yeah, absolutely not.
 
@@ -220,13 +218,13 @@ I think if the first five discoveries of your data analysis project are not data
 
 **Hadley:** Yeah, that's a problem that I do not have, so I do not have any good advice. I think in that case dimensionality reduction can be really useful. You have to be a little skeptical, take it iteratively, do some reductions, look for the weird points, trace them back to their original variables. Do those variables make sense? Are they looking really weird because NAs have been stored as `-999`? That's the sort of stuff you need to be thinking about very early on.
 
-**Kirill:** Mm-hmm, gotcha. Why did you say you don't usually have that problem?
+**Kirill:** Why did you say you don't usually have that problem?
 
 **Hadley:** Just because of the type of problems I normally work with. I'm not a data scientist anymore, really. I'm someone who develops tools for data science, so I'm mostly playing around with datasets that are interesting to me, which tend to have maybe 10 or 20 or 100 variables, but not thousands or tens of thousands.
 
 ## Finding fresh perspectives on familiar problems
 
-**Kirill:** Mm, interesting. I was going to ask you that. This is a question that came to my mind. I was listening to a podcast with you, then reading an interview with you, and I thought, you're constantly coming up with these new things.
+**Kirill:** Interesting. I was going to ask you that. This is a question that came to my mind. I was listening to a podcast with you, then reading an interview with you, and I thought, you're constantly coming up with these new things.
 
 Now you're working on dtplyr, so not just dplyr but dtplyr, which sounds like a super exciting project. You have to have a different kind of mindset. I don't know. I could maybe randomly come up with one of these ideas, but unless I look at R from a completely different perspective to what normally people see in it, I wouldn't be able to keep coming up and improving these ideas. No wonder you got this prize, no wonder you're so recognized. Is there a secret? How do you do this?
 
@@ -250,7 +248,7 @@ If you just optimize for being successful in the long term, like doing the thing
 
 Getting that balance right, but I think it's really important to carve out time where you're not just solving today's problem. You're thinking about trying to take a step back and saying, well, how could I be doing everything that I'm doing more efficiently?
 
-**Kirill:** Mm, interesting. You speak of balance. Would you say you struck that balance, or would you say you went in the extreme to the other side of the spectrum where you're just thinking about long-term problems all the time and that's what helps you stand out and contribute to the world?
+**Kirill:** Interesting. You speak of balance. Would you say you struck that balance, or would you say you went in the extreme to the other side of the spectrum where you're just thinking about long-term problems all the time and that's what helps you stand out and contribute to the world?
 
 **Hadley:** I think I've always been fairly long-term focused, but at the same time, I guess that was one of my worries, leaving academia, where I think one of the nice things about teaching a class is every year you're teaching the same thing to a new bunch of students. You get this reset button pushed every year and you've got to start from scratch again. You can't get lost in the clouds.
 
@@ -260,7 +258,7 @@ Getting that balance right, but I think it's really important to carve out time 
 
 But I think the thing that really pulls me back to earth now is interacting with people on Twitter. People tell me pretty frankly all the time—well, not all the time, but some of the time—when I create something that's too complicated for people to understand. Something that makes perfect sense to me because I'm embedded in it all. I'm thinking 60 hours a week about R and how to express my ideas in R, but I still get this feedback: “It doesn't make sense to me.” Maybe it makes me super powerful, but it just doesn't help the average data scientist because it's too—
 
-**Kirill:** Mm-hmm, too specific or too abstract.
+**Kirill:** Too specific or too abstract.
 
 **Hadley:** Yeah, too abstract. It's too out there. It's not concrete enough.
 
@@ -442,7 +440,7 @@ It's not this thing that can only be done by the intellectual titans. Anyone can
 
 I think to me that's the key to teaching programming to a wider audience, focusing on what are some useful tools that I can give people? That it's not about data structures and algorithms and programming for the sake of programming, but what are some neat tools that I can give people? I think data science is so great for that because everyone has some data that they're interested in, everyone has some website that they read all the time and they'd love to be able to scrape a bit of information off and aggregate it over time and see what's changing.
 
-**Kirill:** Mhm, got you. Very interesting comment on that.
+**Kirill:** Very interesting comment on that.
 
 ## Data wrangling and statistics in the future
 
@@ -450,19 +448,19 @@ I think to me that's the key to teaching programming to a wider audience, focusi
 
 **Hadley:** I do not, but I will try to give predictions that will not be famously wrong.
 
-**Kirill:** Got you. Morgan Mendes asks another question: What will be the most challenging aspect of learning data science in the future?
+**Kirill:** Morgan Mendes asks another question: What will be the most challenging aspect of learning data science in the future?
 
 **Hadley:** I think it's going to stay what it is today, which is wrangling crazy data formats into something that makes sense for you. I think that's always going to be hard.
 
-**Kirill:** Got you. Next question from Martin Chemka: Given the rise of fake news, deepfakes, and the reduction of trust in data science, will statistics be useless in the future and will we just rely on intuition or truthiness?
+**Kirill:** Next question from Martin Chemka: Given the rise of fake news, deepfakes, and the reduction of trust in data science, will statistics be useless in the future and will we just rely on intuition or truthiness?
 
 **Hadley:** I don't think so. I think that statistics and data science and thinking rationally, those are the key tools in the fight against fake news and meme things and listicles. It's hard, the brain has so many shortcuts. Your brain always wants to do the minimum amount of thinking to solve a problem, and I think statistics and data science, that's part of training your brain to look a little deeper and to consider things a little more fully.
 
-**Kirill:** Mhm, mhm. But on the other hand, they're also the tool of the perpetrators, right? Like the statistics and data science and AI.
+**Kirill:** But on the other hand, they're also the tool of the perpetrators, right? Like the statistics and data science and AI.
 
 **Hadley:** But there's lies, damn lies, and then there's statistics. People have been saying this for the last 200 years. I don't think that's anything new.
 
-**Kirill:** Got you. Another one from Jennifer Cooper: One thing we should all be doing to make sure we are ready for the future of data science and machine learning? What is that one thing in your perspective?
+**Kirill:** Another one from Jennifer Cooper: One thing we should all be doing to make sure we are ready for the future of data science and machine learning? What is that one thing in your perspective?
 
 **Hadley:** I don't know. I'll give you two things.
 

@@ -11,7 +11,7 @@ talks <- read.csv("data/talks.csv")
 url <- index$url[
   tools::file_path_sans_ext(basename(index$media)) == basename(folder)
 ]
-if (any(talks$url %in% url & talks$type %in% c("interview", "podcast"))) {
+if (any(talks$url %in% url & talks$type %in% c("interview", "podcast", "discussion"))) {
   ids <- which(shots$time >= paragraphs$start[1])
   groups <- split(ids, ceiling(seq_along(ids) / 6))
   scores <- do.call(

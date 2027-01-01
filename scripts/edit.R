@@ -1,3 +1,4 @@
+source("scripts/record-usage.R", local=TRUE)
 library(ellmer)
 model <- "gpt-6.1-terra"
 prompt <- paste(
@@ -56,6 +57,7 @@ edit <- function(i) {
       ) {
         stop("Check edit ratio ", ratio)
       }
+      record_terra(chat, cache, "edit", model)
       saveRDS(result, cache)
       result
     },

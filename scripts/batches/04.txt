@@ -1,0 +1,6 @@
+2014-interview-user
+2021-episode-19-climbing-the-ladder-of-shiny-mastery
+2022-tidy-data-the-data-wranglers-podcast
+2021-episode-450-r-and-tidyverse
+2016-on-data-stats-and-philosophy
+2024-779-the-tidyverse-of-essential-r-libraries-and-their-python-analogues

@@ -1,0 +1,6 @@
+2026-data-dict-and-data-diff-two-tools-supporting-ai-human-data-science-collaboration
+2019-vctrs-tools-for-making-size-and-type-consistent-functions
+2018-dive-into-the-tidyverse
+2025-llms-for-data-science
+2023-purrr-1-0-a-complete-and-consistent-set-of-tools-for-functions-and-vectors
+2026-grammars-of-data-lessons-from-20-years-of-the-tidyverse

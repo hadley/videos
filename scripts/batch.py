@@ -10,6 +10,7 @@ import time
 
 from download import identifier, slugs
 from editorial import read
+from metrics import usage
 from regression import payload
 from reviewed import apply_review, timings
 
@@ -18,7 +19,9 @@ cache = Path("cache/previews")
 rows = {Path(r["media"]).stem:r for r in read(Path("recordings/index.csv"))}
 sources = {slugs[identifier(r["url"])]:r for r in read(Path("data/talks.csv"))}
 ids = {slug:key for key,slug in slugs.items()}
-pilots = Path("scripts/regression.txt").read_text().splitlines()
+reviewed = {slug for name in ("regression", "first", "second", "third")
+            for slug in Path(f"scripts/{name}.txt").read_text().splitlines()}
+excluded = {"2019-advanced-r": "51-second book promo excluded after review"}
 stages = ["transcribe", "edit", "time", "prepare", "proof", "sections", "select", "captions", "render"]
 
 
@@ -62,7 +65,7 @@ def plans(slug):
     proof = folder/"proof.csv"
     yield "proof", r+["scripts/proof.R"], [paras,Path("scripts/edit.R"),Path("scripts/TRANSCRIPTS.md")], [proof]
     common = [paras,Path("scripts/compare-frames.R")] + ([] if audio else [shots])
-    yield "sections", r+["scripts/sections.R"], common+[
+    yield "sections", r+["scripts/sections.R"], common+[Path("data/reviews/sections")/(slug+".csv")]+[
         Path("scripts/"+name+".R") for name in ("conversation-headings","insert-sections","heading-prompt")
     ], [sections]
     if not audio:
@@ -127,6 +130,8 @@ def local_draft(slug):
 
 
 def run(slug, args):
+    if slug in excluded:
+        raise ValueError(excluded[slug])
     if ids[slug] == "167119170":
         raise ValueError("Unverified archive recording")
     folder = cache/slug
@@ -180,6 +185,7 @@ def run(slug, args):
             entry.update(status="failed",error=str(exc))
             raise
         finally:
+            entry["usage"] = {model:d for (stage,model),d in usage(folder).items() if stage == name}
             entry["elapsed"] = round(time.monotonic()-start,2)
             write(state,json.dumps(history,indent=2))
 
@@ -193,19 +199,25 @@ def catalog():
         status = "Awaiting processing" if row["status"] == "Complete" else row["status"]
         link = ""
         warnings = []
+        if ids[slug] == "rEHKm3Z1zUE":
+            status = "Check source"
+            warnings.append("18-second musical clip with plots. Confirm inclusion.")
         if ids[slug] == "167119170":
             warnings.append("Local title card at 00:12 reads Shiny gadgets, Hadley Wickham, January 2016. Catalog date is estimated. Vimeo duration and slides unavailable.")
         images = headings = ""
-        if path.exists():
+        if slug in excluded:
+            status = "Excluded"
+            warnings.append(excluded[slug])
+        elif path.exists():
             talk = payload(path)
-            listings.append(dict(slug=slug,title=talk["title"],reviewed=slug in pilots))
-            status = "Reviewed" if slug in pilots else "Needs review"
+            listings.append(dict(slug=slug,title=talk["title"],reviewed=slug in reviewed))
+            status = "Reviewed" if slug in reviewed else "Needs review"
             if talk.get("edition") == "aligned":
                 status = "Aligned draft"
             link = (site/"index.html").resolve().as_uri()+"?talk="+slug+"#read"
             images = sum(s["keep"] for s in talk["shots"])
             headings = sum("heading" in p for p in talk["paras"])
-        paras = talk["paras"] if path.exists() else read(cache/slug/"paragraphs.csv")
+        paras = [] if slug in excluded else talk["paras"] if path.exists() else read(cache/slug/"paragraphs.csv")
         retained = {str(p["number"]) for p in paras}
         for p in paras:
             if float(p["match"]) < .75 or not 0 < float(p["end"])-float(p["start"]) <= 90:
@@ -220,9 +232,11 @@ def catalog():
             for stage,entry in json.loads(state.read_text()).items():
                 if entry["status"] != "ok":
                     warnings.append(stage+" "+entry["status"])
+        costs = usage(cache/slug)
+        estimate = round(sum(d["usd"] for d in costs.values()),5) if costs else ""
         queue.append(dict(slug=slug,source_id=ids[slug],format=sources.get(slug,{}).get("type",""),
                           seconds=row["seconds"],status=status,link=link,sections=headings,
-                          images=images,warnings=" | ".join(warnings),cost="",review_minutes=""))
+                          images=images,warnings=" | ".join(warnings),cost=estimate,review_minutes=""))
     write(site/"catalog.js","const talks = "+json.dumps(listings)+";")
     with (cache/"review.csv").open("w") as file:
         writer = csv.DictWriter(file,fieldnames=queue[0])

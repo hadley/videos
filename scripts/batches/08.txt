@@ -1,0 +1,6 @@
+2016-new-open-viz-in-r
+2017-the-role-of-visualization-in-exploratory-data-analysis
+2021-maintaining-the-house-the-tidyverse-built
+2024-r-in-production-nyr-conference
+2019-an-evening-with-hadley-wickham
+2026-claude-code-for-r

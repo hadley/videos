@@ -12,15 +12,19 @@ root = Path(__file__).resolve().parents[1]
 site = root / "site/pilot"
 if not (site/"catalog.js").exists():
     subprocess.run([sys.executable, "scripts/batch.py", "--published"], cwd=root, check=True)
-catalog = json.loads((site/"catalog.js").read_text().split(" = ",1)[1].strip().rstrip(";"))
-slugs = {t["slug"] for t in catalog}
+def published_slugs():
+    source = (site/"catalog.js").read_text()
+    catalog = json.loads(source.split(" = ",1)[1].strip().rstrip(";"))
+    return {t["slug"] for t in catalog if Path(t["slug"]).name == t["slug"] and t["slug"][:4].isdigit()}
+
+
 token = secrets.token_urlsafe(32)
 destination = root / "recordings"
 
 
 def save(data):
     slug = data["slug"]
-    if slug not in slugs or not all(isinstance(data[k],str) for k in ("markdown","csv","notes")):
+    if slug not in published_slugs() or not all(isinstance(data[k],str) for k in ("markdown","csv","notes")):
         raise ValueError("Unknown recording or invalid files")
     folder = destination / slug / "review"
     folder.mkdir(parents=True, exist_ok=True)

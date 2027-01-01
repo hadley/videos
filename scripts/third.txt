@@ -1,0 +1,5 @@
+2009-my-research-interests
+2016-cupcakes-for-loops-vs-map-lapply
+2014-dplyr
+2013-graphical-inference-for-infovis
+2018-whole-game

@@ -53,6 +53,10 @@ if folder.name not in timings:
             if edit["qa"] == "TRUE" and not any(e["title"] == "Q&A" for e in entries):
                 entries = [e for e in entries if e["paragraph"] != p["number"]]
                 entries.append(dict(paragraph=p["number"],time=p["start"],title="Q&A",source="question"))
+    # Repeated closing slides should not create a second Q&A section.
+    if any(e.get("source") == "question" for e in entries):
+        entries = [e for e in entries if e.get("source") == "question" or
+                   e["title"].lower().rstrip(" ?") not in {"questions", "q&a", "questions and answers"}]
     if entries and entries[0].get("source") == "conversation":
         # Repeat the speaker name if a section opens in the middle of a turn.
         starts = {r["paragraph"] for r in entries}

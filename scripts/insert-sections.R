@@ -1,3 +1,4 @@
+source("scripts/record-usage.R", local=TRUE)
 library(ellmer)
 folder <- Sys.getenv("TALK_DIR")
 stopifnot(length(folder) == 1)
@@ -57,6 +58,7 @@ extract <- function(ids) {
     all(x$paragraph %in% p$number),
     all(abs(x$paragraph - anchor[ids]) <= 2)
   )
+  record_terra(chat, path, "sections", model)
   saveRDS(x, path)
   x
 }

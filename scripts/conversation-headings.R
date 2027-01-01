@@ -1,3 +1,4 @@
+source("scripts/record-usage.R", local=TRUE)
 library(ellmer)
 folder <- Sys.getenv("TALK_DIR")
 p <- read.csv(file.path(folder, "paragraphs.csv"))
@@ -27,6 +28,7 @@ if (!file.exists(path)) {
     all(diff(h$paragraph) > 0),
     all(nzchar(h$title))
   )
+  record_terra(chat, path, "sections", model)
   saveRDS(h, path)
 }
 h <- readRDS(path)
