@@ -117,7 +117,7 @@ ask <- function(indices, targets, mode, image_only = FALSE) {
           paste0("keep", i),
           paste(
             label,
-            "Should this frame be included in the illustrated transcript? Keep the first informative appearance of each visual including jokes, exact text and changes in results. Drop repeated views, camera cuts and transitions."
+            "Does this show a readable slide, example, diagram, code or result worth including in the transcript? Keep distinct examples and completed steps. Reject presenter-only shots, transitions and duplicates. Prefer a completed slide to its partial builds."
           )
         ))
       )
@@ -170,6 +170,8 @@ run <- function(mode) {
   last <- integer()
   groups <- if (mode == "slides") {
     split(seq_len(nrow(shots)), ceiling(seq_len(nrow(shots)) / 9))
+  } else if (mode == "joint") {
+    split(seq_len(nrow(shots)), ceiling(seq_len(nrow(shots)) / 6))
   } else if (mode == "pair") {
     as.list(seq_len(nrow(shots)))
   } else {
@@ -179,7 +181,12 @@ run <- function(mode) {
     context <- if (mode == "slides") {
       seq(max(1, min(ids) - 3), max(ids))
     } else {
-      unique(c(last, ids))
+      if (mode == "joint") {
+        nearby <- seq(max(1, min(ids) - 2), min(nrow(shots), max(ids) + 2))
+        sort(unique(c(last, nearby)))
+      } else {
+        unique(c(last, ids))
+      }
     }
     scores <- ask(context, ids, mode)
     if (mode %in% c("slides", "joint")) {
@@ -190,7 +197,7 @@ run <- function(mode) {
       result$selected[ids] <- result$useful[ids] >= .5 &
         result$redundant[ids] < .5
     }
-    last <- tail(c(last, ids[result$selected[ids]]), 1)
+    last <- tail(c(last, ids[result$selected[ids]]), if (mode == "joint") 2 else 1)
   }
   stopifnot(!anyNA(result$selected))
   write.csv(

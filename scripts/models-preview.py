@@ -30,6 +30,7 @@ entries = read(sections) if sections else []
 if folder.name not in timings:
     with (folder/"paragraphs.csv").open() as source:
         paragraphs = list(csv.DictReader(source))
+    original_ids = [p["number"] for p in paragraphs]
     cut(folder.name, paragraphs, frames)
     speaker_text(folder.name, paragraphs)
     if not (original/"sections.csv").exists() and any("heading" in p for p in paragraphs):
@@ -39,6 +40,10 @@ if folder.name not in timings:
     if proof.exists() and not any("**" in p["text"] for p in paragraphs):
         with proof.open() as f:
             changes = list(csv.DictReader(f))
+        # A cut added after proofreading can remove turns without changing their IDs.
+        if [p["number"] for p in changes] == original_ids:
+            retained = {p["number"] for p in paragraphs}
+            changes = [p for p in changes if p["number"] in retained]
         if [p["number"] for p in paragraphs] != [p["number"] for p in changes]:
             raise ValueError("Mismatched proofread paragraph IDs")
         speaker = ""

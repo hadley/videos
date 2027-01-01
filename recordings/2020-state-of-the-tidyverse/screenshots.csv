@@ -3,7 +3,6 @@ images/00025.jpg,25,1,1,"The agenda lists the current state of the tidyverse, a 
 images/00051.jpg,51,2,2,"By year-end 2018, ggplot2 leads dplyr, but in 2019 dplyr finishes ahead. Tidyverse has fewer downloads in both years.",Download trends for three packages
 images/00073.jpg,73,2,2,A circle highlights a near-vertical increase of roughly three-quarters of a million downloads in the 2018 tidyverse line.,An abrupt jump in tidyverse downloads
 images/00115.jpg,115,4,4,"The portrait collage is now unobstructed, with an additional portrait at the right.",RStudio team portraits.
-images/00127.jpg,127,5,5,"A dense list of contributor usernames fills the slide, illustrating the size of the community.",Tidyverse community contributors.
 images/00140.jpg,140,5,5,"Both lines rise throughout the year, ending at about 170 contributors in 2018 and 245 in 2019. The 2019 line has prominent jumps early in the year and around July.",Cumulative unique contributors in 2018 and 2019.
 images/00201.jpg,201,7,7,"The slide lists citation(""tidyverse""), double braces, vctrs, vroom, and tidymodels.",Tidyverse highlights of 2019.
 images/00437.jpg,437,18,18,"The slide lists dplyr 1.0.0, more problem-oriented documentation, less purrr, and googlesheets4.",Things to look forward to in 2020.
@@ -13,7 +12,6 @@ images/00633.jpg,633,26,26,The mean_price function uses group_by({{ var }}) and 
 images/00654.jpg,654,27,27,"Three full URLs are visible: http://dplyr.tidyverse.org/dev/articles/programming.html, http://ggplot2.tidyverse.org/dev/articles/ggplot2-in-packages.html, and http://mastering-shiny.org/action-tidy.html.","Documentation links for dplyr, ggplot2 and Shiny."
 images/00666.jpg,666,28,28,"The slide lists three mistakes: underestimating the problem and producing too many partial solutions, overemphasizing theory with little benefit for data scientists, and introducing too much new vocabulary.",The speaker introduces a slide on mistakes.
 images/00770.jpg,770,31,31,"The slide calls for better ways to get feedback without exposing ideas to everyone, and clearer indications of what is experimental.",Two takeaways for future development.
-images/00825.jpg,825,33,33,"A spotlight highlights stable in a flowchart. Experimental functions can become stable; arrows also connect stable to questioning, superseded, and deprecated.",The stable stage of a function’s lifecycle.
 images/00870.jpg,870,35,35,The spotlight moves to questioning. Arrows show that a questioning function can return to stable or become superseded.,The questioning stage of the lifecycle.
 images/00945.jpg,945,37,37,"The slide contrasts functions on their way out with those retained despite a better alternative. It lists dplyr::tbl_df() and dplyr::do() as deprecated examples, and spread() and gather() as superseded examples.",Deprecated and superseded functions compared.
 images/00966.jpg,966,38,38,The deprecated column says users are warned and that removal is expected in less than two years. A presenter inset covers part of the superseded column.,Deprecation warnings and removal timeline.

@@ -28,10 +28,6 @@ RStudio team portraits.
 
 But as well as us, there's also a huge number of people in the community who contribute to the tidyverse. Last year, in fact, we had 236 unique contributors, which is so amazing and feels so wonderful to me. I also made this chart of the number of unique contributors comparing 2018 to last year.
 
-![A dense list of contributor usernames fills the slide, illustrating the size of the community.](images/00127.jpg)
-
-Tidyverse community contributors.
-
 ![Both lines rise throughout the year, ending at about 170 contributors in 2018 and 245 in 2019. The 2019 line has prominent jumps early in the year and around July.](images/00140.jpg)
 
 Cumulative unique contributors in 2018 and 2019.
@@ -131,10 +127,6 @@ And think about how can we get feedback on ideas that need more feedback without
 ## The lifecycle of a function
 
 What is the lifecycle of a function? The place where most functions live is this stable lifecycle. We're pretty confident this is a function, it does what it says on the can, it's useful, we don't think it's going to change majorly.
-
-![A spotlight highlights stable in a flowchart. Experimental functions can become stable; arrows also connect stable to questioning, superseded, and deprecated.](images/00825.jpg)
-
-The stable stage of a function’s lifecycle.
 
 Some functions, when we introduce them, we're like, seems like a good idea. I think when we first started introducing the pipe, I was like, this seems like a really cool idea, but no one's going to understand how it works. And it turns out that doesn't matter. The pipe is useful because it does something. It allows you to write code in a clear way. It doesn't matter if you don't understand how it works. You can still use it.
 

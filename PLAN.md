@@ -13,10 +13,11 @@ Start with a small batch that tests the gaps in the pilot workflow. Once we know
 | Excluded | 1 | Advanced R is a 51-second book promo. Kept the source and archived the preview locally. |
 | [Batch 4](scripts/batches/04.txt) | 6 | Reviewed. Updated speaker names, trimmed acknowledgments, the cattle discussion and sponsor breaks. Approved 260 px caption-free interview images with desktop wrapping and mobile stacking. |
 | [Batch 5](scripts/batches/05.txt) | 6 | Applied review notes and restored five openings. All six revised readers passed browser checks with 806 paragraphs and 95 images. Cuts approved. Show all changes expanded by default in future reviews, side by side, with Before on the left and After on the right. |
-| Queued | 37 | Six manifests totaling 28 h 37 min. |
+| [Batch 6](scripts/batches/06.txt) | 4 | Reviewed 140 screenshots. Removed the duplicate State of the Tidyverse upload and retained the alternate URL. |
+| Queued | 32 | Five manifests totaling 25 h 37 min. |
 | Clip on hold | 1 | Graphical inference (2018) is an 18-second musical clip with a plot overlay. Check inclusion separately from the 2013 talk. |
 | Source on hold | 1 | Introducing Gadgets. The 00:12 title card identifies Hadley Wickham and January 2016. The catalog has no reference duration or slides to confirm the Vimeo match. |
-| **Total** | **72** | All raw transcripts present. 32 reviewed readers with 774 images. All 32 passed regression and browser checks. |
+| **Total** | **71** | All raw transcripts present. 36 reviewed readers with 912 images. All 36 passed regression and browser checks. |
 
 - [x] Add [GitHub Pages publishing](.github/workflows/pages.yml) for reviewed manifests. Workflow lint passed and Chromium verified all 20 talks and 605 images locally. Pages uses the shared reader (commit `6014dad`). All 20 talks passed browser comparison with the review reader.
 - [x] Resume five missing Gemini transcripts and check the joins. Corrections are in [chunk-joins.csv](data/reviews/chunk-joins.csv).
@@ -42,13 +43,19 @@ Start with a small batch that tests the gaps in the pilot workflow. Once we know
 - Removed repeated slides, transition frames and redundant views of the same code. Added navigation to the Whole game and Cupcakes demos. The 2009 recording has no public URL and uses local playback.
 - Logged list-price estimate is $0.349 for Terra and $0.046 for Decisions. No Gemini calls. Batches 2 and 3 together added about 15 MiB of recording directories. Browser checks passed on all ten new readers.
 
+### Batch 6 review
+
+- Rechecked the four remaining recordings and reduced 279 selected frames to 140. Preserved all explicit additions and removals. The dplyr tutorial now starts after the microphone check.
+- Compared the two remaining Bilibili recordings against the 71-recording inventory using transcript overlap and sampled audio. The Future of Interactive Graphics in R (2011) and Expressing yourself with R (2017) are distinct. The latter is separate from Expressing yourself in R (2014).
+- The Joy of Functional Programming and State of the Tidyverse each have one catalog entry with Bilibili as an alternate source.
+
 ### Next batches
 
 | Manifest | Focus | Count | Duration |
 |---|---|---:|---:|
 | [Batch 4](scripts/batches/04.txt) | Interviews and video podcasts | 6 | 5 h 24 min |
 | [Batch 5](scripts/batches/05.txt) | Discussions and extended Q&A | 6 | 5 h 45 min |
-| [Batch 6](scripts/batches/06.txt) | Tutorials and recordings needing a format check | 5 | 3 h 00 min |
+| [Batch 6](scripts/batches/06.txt) | Tutorials and recordings needing a format check | 4 | 2 h 54 min |
 | [Batch 7](scripts/batches/07.txt) | Short talks | 6 | 2 h 25 min |
 | [Batch 8](scripts/batches/08.txt) | Medium talks | 6 | 3 h 44 min |
 | [Batch 9](scripts/batches/09.txt) | Keynotes | 7 | 5 h 36 min |
@@ -73,7 +80,7 @@ The 66 remaining recordings run for 44 h 40 min. Only 3 h 54 min still need tran
 
 ## 1. Make one recording reproducible
 
-- Use the year-prefixed slug in `recordings/index.csv` as the job key. Join metadata through `data/filenames.csv` and source IDs. The catalog has 70 entries. Two local recordings have no URL, and the Gadgets archive URL differs from its Vimeo entry. Allow local playback without a source link.
+- Use the year-prefixed slug in `recordings/index.csv` as the job key. Join metadata through `data/filenames.csv` and source IDs. The catalog has 69 entries. Two local recordings have no URL, and the Gadgets archive URL differs from its Vimeo entry. Allow local playback without a source link.
 - Replace the six hard-coded prefixes in `scripts/pilot.py` and the implicit 2016 defaults with explicit recording selection. Extend `scripts/preview.sh` to run a single slug or a manifest of slugs, with a dry run, resume and a way to rerun a single stage.
 - Record input hashes, prompt and model versions, stage status, elapsed time, usage, output paths and errors per recording. Reuse successful stages. A caption change should never trigger transcription.
 - Write each recording into its own working directory. Validate before replacing its preview. Build the shared catalog once after each batch. The current renderer rewrites a shared `data.js`, so parallel renders can lose each other's updates. Load only the selected recording's data while preserving local file links.
@@ -118,4 +125,4 @@ Measure actual API usage, elapsed time, disk growth and human review minutes in 
 - For each recording, check the beginning, a middle transition and the end. Review all flagged alignment problems, uncertain speakers, Q&A boundaries, code changes and suspected duplicate screenshots.
 - Automatically verify that every selected image loads and has alt text and a caption, every contents link reaches its heading, and editor Markdown exports match the standalone build. Test narrow and desktop layouts, zoom, direct links and reloads.
 - Produce a review queue with a local link per recording, status, warnings, duration, section and image counts, and cost. Keep new outputs uncommitted until reviewed. Commit approved batches separately.
-- Finish with a reconciliation against all 72 source rows. Each should have a reviewed output or a documented unresolved issue. List any exclusions explicitly.
+- Finish with a reconciliation against all 71 unique recordings. Each should have a reviewed output or a documented unresolved issue. List any exclusions explicitly.

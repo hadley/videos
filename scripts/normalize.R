@@ -106,8 +106,7 @@ catalog$event[match_url(
 )] <- "Duke Center for Computational Thinking"
 catalog$type[match_url("BKbG0LFNjic")] <- "clip"
 catalog$type[match_url("C98di7BnnyA")] <- "clip"
-catalog$type[match_url("BV1wz4y1k7t3")] <- "video"
-catalog$notes[match_url("BV1wz4y1k7t3")] <- "Check participation and title"
+merge_copy("OwwYfxB8CA0", "BV1wz4y1k7t3")
 catalog$notes[match_url("mgKLSd8rnP0")] <- "Estimated date; check archive match"
 if (file.exists("data/overrides.csv")) {
   changes <- read.csv("data/overrides.csv", colClasses = "character")

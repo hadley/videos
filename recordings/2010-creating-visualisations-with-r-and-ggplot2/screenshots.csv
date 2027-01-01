@@ -1,0 +1,32 @@
+image,time,paragraph,anchor,alt,caption
+images/00051.jpg,51,2,2,"The slide lists three questions—why use a programming language, R, and ggplot2—followed by two case studies.",Talk outline
+images/00096.jpg,96,4,4,"A composite photograph shows the same woman at several stages of baking, from mixing ingredients to taking cupcakes out of the oven and tasting one.",Reproducibility
+images/00169.jpg,169,7,7,"A toy robot appears beside the word “Automation,” introducing planning for future data updates.",Automation slide
+images/00238.jpg,238,10,10,"A slide titled “Just text” shows an R script that loads and subsets data, merges it with geographic data, and creates maps.",Code shown as text.
+images/00290.jpg,290,13,13,A megaphone labeled “Communication” illustrates the idea of code as a way to communicate with other people and one’s future self.,Communication slide
+images/00361.jpg,361,15,15,"A man shouts at a laptop, illustrating the frustration of learning R.",The learning curve
+images/00405.jpg,405,18,18,The presenter addresses an audience seated around tables while discussing unfamiliar programming concepts.,Discussing programming abstractions
+images/00497.jpg,497,23,23,A roll of US dollar bills illustrates that R costs nothing to use.,Freedom
+images/00518.jpg,518,24,24,"A group of lemurs huddles together, illustrating R’s community of users and contributors.",Community
+images/00578.jpg,578,27,27,A spiny hedgehog illustrates the speaker’s warning that some members of the R community can be prickly.,Prickly
+images/00620.jpg,620,29,29,"A person sits high on a traffic-light structure against the sky, illustrating R’s ability to run on many platforms.",Runs anywhere
+images/00644.jpg,644,30,30,A pile of assorted Lego pieces illustrates R’s building-block approach to creating tools.,Build it yourself
+images/00710.jpg,710,33,33,"A turtle appears beside the word “Slow,” illustrating R’s relative speed compared with other programming languages.",R can be slow
+images/00832.jpg,832,39,39,"An illustration of Euclid writing appears beside his lengthy verbal description of a mathematical relationship, attributed to around 300 BC.",A statement attributed to Euclid
+images/00986.jpg,986,46,46,"A grid of small maps uses grayscale pixels to show ozone levels, with months in columns and years in rows. The ggplot code below uses tiles, facets and a white-to-black fill gradient.",Ozone maps arranged by month and year.
+images/01044.jpg,1044,48,48,"A grid of maps uses darker shading for higher ozone levels. July and August are relatively uniform, while January and February show darker areas in the north. The R code below creates the tiled, faceted plot.",Ozone levels by month and year
+images/01190.jpg,1190,55,55,"A grid of glyphs represents temporal changes at individual locations. Large, nearly circular shapes appear across the top, while smaller dots and more irregular star shapes appear farther down.",Ozone variation shown with star glyphs.
+images/01317.jpg,1317,59,59,"A grid of glyphs appears above code that positions and groups polygons by longitude and latitude, then adds a map layer. The glyphs are larger and rounder at the top and generally smaller and more pointed below.",R code for the ozone glyph plot.
+images/01517.jpg,1517,67,67,"The slide identifies about 250,000 sales and three variables: address, date and sale price. The data will illustrate graphics and modelling in R.",Bay Area house sales data
+images/01552.jpg,1552,68,68,"Small plots show average sale price over time for Bay Area cities. The traces are noisy, with a particularly large spike in Berkeley.",Raw house prices by city
+images/01651.jpg,1651,71,71,"The same city panels now show smooth curves rather than weekly spikes. Many rise and then fall, while Berkeley and Mountain View rise and level off.",Smoothed house prices by city
+images/01756.jpg,1756,75,75,"The indexed curve peaks around 2006 at roughly 1.7, then falls to below 1 by 2009. Red points mark the peak and the final low value.",Peak and plummet marked on Brentwood's price curve.
+images/01799.jpg,1799,76,76,"The labeled scatter plot compares each city's peak with its later value. Mountain View and Berkeley are high on the plot, while Fairfield and several overlapping cities sit lower.",City-level peak and plummet values.
+images/01814.jpg,1814,77,77,"Points generally trend downward as peak values rise, though there is considerable scatter. Individual cities are not labeled.",Scatter plot of housing peak and plummet values.
+images/01867.jpg,1867,79,79,"The scatter plot shows a strong upward association: cities with lower percentages of graduates generally have larger price declines, while those with higher percentages have smaller declines or gains.",Housing-price change and college graduates.
+images/01976.jpg,1976,83,83,The slide proposes comparing per capita sales of new and existing houses in 25 Texas cities to illustrate data manipulation challenges and the use of R.,The Texas housing data challenge
+images/02016.jpg,2016,85,85,"Small time-series plots compare houses sold and built per capita in each city. Most sales lines are relatively smooth, but Midland and Odessa have sharply jagged sales lines.",House sales and construction across Texas cities
+images/02197.jpg,2197,92,92,"The text table separates authorized housing units by building size and counts structures with five or more units. Albany, Georgia, shows 96 units in 12 such structures.",January 2000 housing construction data by metropolitan area.
+images/02237.jpg,2237,94,94,"Callouts identify different headers, column widths, name-wrapping conventions, and variables as obstacles to combining monthly files.",A January 2008 construction data file.
+images/02373.jpg,2373,99,99,"Small-multiple plots show houses sold and built per 10,000 people over time. Several cities have incomplete series, and Midland and Odessa show only sales lines.",Homes sold and built across Texas cities.
+images/02543.jpg,2543,106,106,"The slide summarizes programming’s benefits and learning curve, R’s strengths and drawbacks, and ggplot2’s support for describing visualizations and creating plots.","Conclusions about programming, R, and ggplot2."

@@ -63,8 +63,10 @@ if (any(talks$url %in% url & talks$type %in% c("interview", "podcast", "discussi
 }
 shots$paragraph <- shots$anchor
 # Preserve explicit review choices and reuse descriptions for the same frame.
-if(file.exists(preview)){
- old <- read.csv(preview, colClasses="character", na.strings=c("NA",""))
+prior_file <- file.path(folder, "preview.csv")
+if (!file.exists(prior_file)) prior_file <- preview
+if(file.exists(prior_file)){
+ old <- read.csv(prior_file, colClasses="character", na.strings=c("NA",""))
  same <- match(shots$image,old$image)
  for (field in c("alt","caption")){
    prior <- old[[field]][same]
@@ -79,6 +81,6 @@ if(file.exists(review)){
  stopifnot(!anyNA(matched))
  shots$keep[matched] <- as.logical(edits$keep)
  shots$paragraph[matched] <- as.integer(edits$paragraph)
- for(field in c("alt","caption"))shots[[field]][matched] <- edits[[field]]
+ for(field in intersect(c("alt","caption"), names(edits)))shots[[field]][matched] <- edits[[field]]
 }
 write.csv(shots, preview, row.names = FALSE)

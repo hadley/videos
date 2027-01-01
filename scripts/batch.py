@@ -9,7 +9,7 @@ import sys
 import time
 
 from download import identifier, slugs
-from editorial import read
+from editorial import cut, read
 from metrics import usage
 from regression import payload
 from publication import reviewed
@@ -73,6 +73,7 @@ def plans(slug):
             folder/"selection.csv",paras,Path("site/pilot/EDITORIAL.md")
         ], [preview]
     yield "render", [sys.executable,"scripts/models-preview.py"], [
+        Path("data/reviews/cuts.csv"),Path("recordings/index.csv"),
         preview,paras,sections,md,proof,Path("scripts/reviewed.py"),Path("data/reviews/omissions.csv"),
         Path("data/reviews/sections")/(slug+".csv"),site/slug/"sections.csv",Path("scripts/editorial.py"),
         Path("data/reviews/headings")/(slug+".csv"),Path("data/reviews/heading-repeats.csv")
@@ -88,7 +89,10 @@ def publish(slug, outputs):
             return [(p["number"],p["text"]) for p in t["paras"]]
         previous = payload(old)
         if keys(previous) != keys(talk):
-            apply_review(previous)
+            if slug in timings:
+                apply_review(previous)
+            elif any(r["slug"] == slug for r in read(Path("data/reviews/cuts.csv"))):
+                cut(slug, previous["paras"], previous["shots"])
         if keys(previous) != keys(talk):
             raise ValueError("Review changed paragraph IDs before publishing")
     for shot in talk["shots"]:
