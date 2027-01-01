@@ -12,6 +12,9 @@ from publication import reviewed
 from reviewed import apply_review, timings
 
 
+SITE_TITLE = "Hadley Wickham’s Talks & Interviews"
+
+
 @dataclass
 class Entry:
     slug: str
@@ -61,20 +64,20 @@ class Entry:
 
 def write_catalog(out, entries, kind=None):
     root = "../" if kind else ""
-    title = f"{kind.capitalize()}s" if kind else "Illustrated transcripts"
-    byline = '<div class="byline">Hadley Wickham</div>'
+    title = f"{kind.capitalize()}s" if kind else SITE_TITLE
+    byline = '<div class="byline">Illustrated transcripts</div>'
     show_all = ""
     if kind:
         out = out / f"{kind}s"
         out.mkdir()
-        byline = '<a class="byline" href="../">← Illustrated transcripts</a>'
+        byline = '<a class="byline" href="../">← Back to home</a>'
         show_all = f'<a class="show-all" href="./">Show all {len(entries)} {kind}s</a>'
     links = "\n".join(entry.listing(root) for entry in entries)
     (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Hadley Wickham</title>
+<title>{escape(title)}{" · " + SITE_TITLE if kind else ""}</title>
 <link rel="stylesheet" href="{root}reader.css">
 <link rel="stylesheet" href="{root}pages.css">
 <body class="reading">
@@ -98,15 +101,17 @@ def write_transcript(target, entry, talk):
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(entry.title)} · Hadley Wickham</title>
+<title>{escape(entry.title)} · {SITE_TITLE}</title>
 <link rel="stylesheet" href="../reader.css">
 <link rel="stylesheet" href="../zoom.css">
 <link rel="stylesheet" href="../sections.css">
 <link rel="stylesheet" href="../pages.css">
 <body class="reading">
-<header><a href="../">← Illustrated transcripts</a></header>
 <main><section id="text" aria-label="Transcript">
+<div class="talk-title">
+<a class="home" href="../">← Back to home</a>
 {entry.eyebrow}<h1>{escape(entry.title)}</h1>
+</div>
 {entry.details("../", transcript=True)}
 </section></main>
 <script src="../reader.js"></script>
