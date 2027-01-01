@@ -71,3 +71,14 @@ aside>label{display:block;margin-top:16px}
  .gallery{grid-template-columns:repeat(3,1fr)}.prose{font-size:17px}
  .reading h1{font-size:32px}
 }
+figure.portrait{max-width:260px;margin-inline:auto}
+.reading .conversation{display:flow-root}
+.reading .portrait{margin-block:6px 14px}
+@media(min-width:660px){
+ .reading .conversation .images{float:right;width:260px;margin-left:24px}
+}
+.reading figure.portrait>a{margin-inline:0}
+@media(max-width:659.98px){
+ .reading .conversation{display:flex;flex-direction:column}
+ .reading .conversation .images{order:1;margin-top:12px}
+}

@@ -1,0 +1,13 @@
+image,time,paragraph,anchor,alt,caption
+images/00152.jpg,152,2,2,Hadley appears on camera in front of bookshelves and a ggplot2 wall plaque; a dog rests beside him.,Hadley introduces the tidyverse.
+images/00323.jpg,323,9,9,"The interviewer appears on camera, with a window and sofa behind him.",The interviewer asks about alternatives to tidy data.
+images/00517.jpg,517,16,16,The interviewer speaks to the camera; no slides or data are shown.,The interviewer recalls a lecture on tidy data and relations.
+images/00588.jpg,588,18,18,The interviewer remains on camera as the discussion turns to converting data representations.,The interviewer asks about moving data between statistical packages.
+images/00807.jpg,807,26,26,"A speaker sits in front of bookshelves, with a ggplot2 plaque on the wall and a dog resting nearby.",Discussing R’s interactive approach to data.
+images/00836.jpg,836,27,27,"A second speaker, wearing a burgundy shirt and earbuds, appears on camera.",Turning to dplyr and SQL.
+images/01204.jpg,1204,42,42,Three participants appear side by side as the center speaker puts the question to Joe.,"Considering data frames, relations, and tables."
+images/01518.jpg,1518,57,57,The speaker in the burgundy shirt appears on camera while describing checks on join output.,Discussing ways to catch join errors.
+images/01639.jpg,1639,62,62,A podcast host in a maroon shirt appears on camera as he asks about ggplot2’s origins and future.,The conversation turns to ggplot2.
+images/01927.jpg,1927,76,76,Wickham sits in front of a bookcase and a wall displaying a ggplot2 sign; a dog lies beside him.,Hadley Wickham discusses experimentation.
+images/02257.jpg,2257,91,91,Wickham appears on camera with his arms folded; the dog remains curled up beside him.,Wickham considers how people learn useful functions.
+images/02665.jpg,2665,108,108,A different host appears on camera as he thanks Wickham for joining the podcast.,A host closes the interview.

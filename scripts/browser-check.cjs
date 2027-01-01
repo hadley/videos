@@ -38,7 +38,7 @@ for(const slug of fs.readFileSync(process.argv[2]||'scripts/regression.txt','utf
  assert(await page.evaluate(async()=>{
   const imgs=Array.from(document.images).filter(i=>i.closest('figure'))
   for(const img of imgs){const probe=new Image();probe.src=img.src;await probe.decode()}
-  return imgs.every(i=>i.alt&&i.closest('figure').querySelector('figcaption').textContent.trim()) &&
+  return imgs.every(i=>i.alt&&(i.closest('figure').querySelector('figcaption')?.textContent.trim() || i.closest('figure').getBoundingClientRect().width<=341)) &&
     Array.from(document.querySelectorAll('a[href^="#"]')).every(a=>document.getElementById(a.hash.slice(1)))
  }))
  if(await page.locator('figure img').count()){

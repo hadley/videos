@@ -101,7 +101,8 @@ function renderImages(number){
    const figure=element('figure',parent)
    target=element('button',figure)
    const caption=element('figcaption',figure,s.caption)
-   caption.hidden=!s.caption
+   caption.hidden=talk.compact||!s.caption
+   if(talk.compact)figure.className='portrait'
   }else{
    if(!gallery){
     gallery=document.createElement('div')
@@ -197,7 +198,7 @@ for(const key of ['caption','alt']){
   }else if(shot.keep){
    const label=frame.nextElementSibling
    label.textContent=shot.caption
-   label.hidden=!shot.caption
+   label.hidden=talk.compact||!shot.caption
   }
   persist()
  }
@@ -312,7 +313,7 @@ function markdown(){
   parts.push(p.text)
   for(const s of shots.filter(s=>s.keep&&s.paragraph===p.number)){
    parts.push('!['+(s.alt||'Frame at '+stamp(s.time)).replaceAll('[','\\[').replaceAll(']','\\]')+']('+s.image+')')
-   if(s.caption)parts.push(s.caption)
+   if(!talk.compact&&s.caption)parts.push(s.caption)
   }
  }
  return parts.join('\n\n')+'\n'

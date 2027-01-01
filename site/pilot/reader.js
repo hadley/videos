@@ -50,13 +50,18 @@ function renderTranscript(text,talk,shots,link,imageBase,editor){
    anchor.href=imageBase+s.image
    anchor.target='_blank'
    const target=element('div',anchor)
-   if(talk.slug.startsWith('2016-')&&s.time>=30&&s.time<2800)target.className=s.time===1931?'screen table':'screen'
+   if(talk.slug==='2016-managing-many-models-with-r'&&s.time>=30&&s.time<2800)target.className=s.time===1931?'screen table':'screen'
    const img=element('img',target)
    img.loading='lazy'
    img.src=anchor.href
    img.alt=s.alt||'Frame at '+stamp(s.time)
-   const caption=element('figcaption',figure,s.caption)
-   caption.hidden=!s.caption
+   if(talk.compact){
+    figure.className='portrait'
+    const article=parent.parentElement
+    article.classList.add('conversation')
+    article.querySelector('.prose').before(parent)
+   }
+   else if(s.caption)element('figcaption',figure,s.caption)
   }
  }
  addContents(text,text.querySelector('h1'))

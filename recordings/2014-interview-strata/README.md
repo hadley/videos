@@ -14,8 +14,6 @@ But if it's just you looking at that plot and you're getting a momentary insight
 
 ![Julie Steele listens as Hadley Wickham gestures with both hands, seated opposite her against a city skyline.](images/00085.jpg)
 
-Hadley describes the trade-off between polished graphics and quick exploration.
-
 **Julie Steele:** So ggvis aims to be that more polished?
 
 **Hadley:** ggvis and ggplot2 are definitely on the exploratory side. D3 and Tableau are a bit more on the polished communication side, I think.
@@ -25,8 +23,6 @@ Hadley describes the trade-off between polished graphics and quick exploration.
 **Hadley:** Yeah. A lot of it's like, if that's all you do, if all you do is communicate, then you don't realize that there's people using exploration. If all you're doing is exploration, you don't realize about that side.
 
 ![The two speakers sit facing each other and gesture with open hands against a cityscape backdrop.](images/00118.jpg)
-
-Discussing exploration and communication.
 
 **Julie Steele:** Yeah. The way you see it, are job functions really so neatly split between exploring and communicating, or should a data visualizer or designer be doing both?
 
@@ -41,8 +37,6 @@ Those plots, you're not reaching hundreds of thousands of people, but you're rea
 **Hadley:** ggvis, there's the R side of it, and then the way it's drawn is a regular HTML page. It's in-browser, it's using HTML, CSS, JavaScript, all that standard stuff.
 
 ![A close-up shows the man speaking; no ggvis graphics or code are visible.](images/00199.jpg)
-
-Explaining how ggvis displays graphics.
 
 That's really cool because you can show it to your boss on their iPad, and it's a nice win if you're a data scientist. You can make this stuff that gives you superpowers, it makes you look really good because you're creating these nice web graphics, and it's five lines of R code or 10 lines of R code.
 
@@ -59,8 +53,6 @@ But the whole tool stack, HTML and JavaScript and CSS, it's all still improving 
 **Julie Steele:** When you talk about the R community, there's some idea out there that that mostly comprises people who've come up through a formal statistics background, but do you see people coming into that community from backgrounds other than statistics or—
 
 ![The woman gestures as she speaks, while the man listens from the adjacent chair.](images/00295.jpg)
-
-Discussing backgrounds in the R community.
 
 **Hadley:** Yeah, definitely. R is definitely a quirky programming language, but one thing that's really cool is that people can pick it up without much formal training or any formal training and start creating nice plots and doing little models and exploring their data. People from anywhere you can imagine are starting to use it and play with it.
 
@@ -79,8 +71,6 @@ There's no one doing data science in just one language. Going from one to two is
 **Julie Steele:** If you could have one superpower that you could add to R or add to your toolkit, what would that be?
 
 ![A close-up shows the man seated against the cityscape backdrop.](images/00437.jpg)
-
-Considering a superpower for R.
 
 **Hadley:** I think making R super fast. This happened with JavaScript because people spent millions and millions of dollars. If the same thing could happen to R, that would be the icing on the cake. That would be really cool.
 

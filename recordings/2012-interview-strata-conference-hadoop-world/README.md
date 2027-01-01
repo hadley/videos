@@ -6,8 +6,6 @@
 
 ![Slocum, identified as O’Reilly Media’s online managing editor, sits behind a laptop across from the guest.](images/00002.jpg)
 
-Mac Slocum introduces the visualization topic.
-
 **Hadley:** I think one of the big differences right now, and I’m thinking mainly of D3, which is one of the most popular toolkits, is the investment, how much time you need to put in to make a compelling visualization. I think web visualization tools currently, you need to put in hours or days. And that’s only worthwhile if you’re trying to reach thousands or hundreds of thousands of people.
 
 That said, the reason you have to put so much time in is you have an incredible amount of power and flexibility, which is fantastic when you’re trying to tailor something really unique for a given problem. The type of visualization I do, however, most of the time there’s only one person who sees the visualization, that’s me, and I look at it for five seconds and I throw it in the trash.
@@ -31,8 +29,6 @@ I think there’s a lot of really interesting stuff going on. We’ll see some c
 **Mac:** Switching gears a little bit and picking up on tools, what do you feel are the two or three most important data science tools?
 
 ![Slocum gestures across the table toward the guest, who listens beside an open laptop.](images/00144.jpg)
-
-Slocum asks about data science tools.
 
 **Hadley:** One thing I’ve noticed at this conference is that there’s many ways to split up data science, but one thing that I think is a useful way of thinking about it is discovery data science versus production data science. First of all, you’ve got to figure out what is it you’re interested in and what’s useful for your company, and then you have to go and roll it out.
 

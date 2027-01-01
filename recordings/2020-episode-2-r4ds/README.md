@@ -6,8 +6,6 @@
 
 ![Wickham appears on camera, seated in front of bookshelves and framed pictures.](images/00072.jpg)
 
-Hadley Wickham during a question about reproducible examples.
-
 **Hadley:** In those cases where there's some error in `R CMD check` that I can't figure out, I will progressively delete parts of the package to try and figure out exactly where it's coming from. I think that's useful. A lot of the time, if you do that, you'll eventually figure out what is causing the problem anyway, and you might eliminate the need for a reprex because you figured it out yourself.
 
 That's the reductive approach. The other approach is to, depending on the problem, start from scratch with usethis and use usethis to create a little package that illustrates the problem. Typically that tends to be more of a workflow-y question, like, “Why doesn't this thing work?” Because if you've got some package that's failing `R CMD check`, you don't know exactly what the problem was. But that's a pretty good approach too.
@@ -43,8 +41,6 @@ Anything in an untitled feels pretty ephemeral to me. I've had a few situations 
 **Interviewer:** In a different direction, Maya was asking, do you know how the whole hex sticker thing started with R packages?
 
 ![Several hexagonal designs are visible on the wall behind Wickham, including one labeled ggplot2.](images/00472.jpg)
-
-The discussion turns to R package hex stickers.
 
 **Hadley:** I remember seeing it—there's this Hexbin site which defines the sticker spec, which was done by, I feel like, a Max someone. Let's see if I can find this on the Google. Yeah, Max Ogden, I guess, did this around 2015, and I do not remember how I came across it. Maybe it was at an O'Reilly conference or something similar.
 
@@ -124,8 +120,6 @@ But it's tough. I sometimes think if I ever get sick of R programming I'll becom
 
 ![Wickham smiles on camera, seated with one arm across his body.](images/01510.jpg)
 
-Wickham discusses the obligation to maintain packages.
-
 The packages that I think about this the most with are old packages that we don't work on anymore but continue to keep alive on CRAN. If a package is dormant, if you're not making changes to it, just doing enough fixes to keep it on CRAN so that people can keep using it is not a lot of work. The reshape and reshape2 packages, I have to put in a couple of hours of work every couple of years just to fix any new `R CMD check` notes that come up, and I will be obligated to those until I die. It doesn't feel to me like it's a huge obligation.
 
 Again, it's tough for me to give that answer because I'm developing packages all the time. With reshape, reshape is the worst because it was written so long ago, it doesn't use any of the tools that I'm familiar with anymore. I think reshape2 is well before devtools, well before roxygen. I don't think it uses testthat.
@@ -202,8 +196,6 @@ Most ideas, most things, we do say no to. So there's an unfortunate asymmetry in
 
 ![Wickham speaks on camera from the same room.](images/02550.jpg)
 
-Saying no to proposed features.
-
 **Interviewer:** Related to that, in the chat, Jake asked, do you have an opinion on the new discussions on GitHub?
 
 **Hadley:** We have not looked into them yet.
@@ -257,8 +249,6 @@ And then we need to figure out how we're going to slowly convert our packages to
 **Hadley:** I think if you care about a package, you should submit it to CRAN. It can be painful, I don't want to conceal that, but the vast majority of packages, most of the time, it is very painless, particularly if you follow the advice in *R Packages*. I think there's some stuff that we haven't written up yet, and it's a little tricky because it's in flux, the initial submission always, but us internally now, our success rate for getting a package on CRAN on the first attempt is probably 90%, 95%.
 
 ![In the same room, Wickham speaks to the camera while describing his team's high first-attempt submission success rate.](images/03156.jpg)
-
-Wickham discusses submitting packages to CRAN.
 
 It's absolutely possible that you can have a really negative experience when submitting to CRAN, but that is thankfully pretty unusual, so I don't think that should weigh against you. And you can avoid most of the negative times by never getting into an email back-and-forth with CRAN. If they ask you to do something and it doesn't make sense to you or you don't understand, ask on a mailing list, ask on RStudio Community, ask on Twitter, find some other way to get the answer rather than going back and forth with them.
 

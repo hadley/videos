@@ -1,0 +1,12 @@
+image,time,paragraph,anchor,alt,caption
+images/00293.jpg,293,7,7,"A split-screen interview identifies Nantz on the left and Wickham on the right, with their social media handles beneath them.",Hadley Wickham and Eric Nantz discuss Shiny.
+images/00456.jpg,456,15,15,Wickham appears on the right in front of a bookcase; Nantz listens on the left behind a microphone.,Wickham discusses writing about Shiny.
+images/00575.jpg,575,20,20,"In the split-screen interview, Wickham gestures with his hands while Nantz listens.",Wickham discusses larger Shiny apps.
+images/00756.jpg,756,29,29,"The introduction outlines the app’s UI, server function, and reactive expressions. Visible code shows how to install and load Shiny; a table of contents appears at left, with the interview participants in small windows below.",The “Your first Shiny app” chapter of Mastering Shiny.
+images/00906.jpg,906,35,35,"The chapter introduces wrapping ggplot2 and dplyr functions in Shiny, with a partial example of an app that filters a numeric variable by a threshold.",The tidy evaluation chapter in Mastering Shiny.
+images/01183.jpg,1183,47,47,The introduction describes Shiny’s apparent magic and argues that a mental model of reactivity helps users predict behavior and debug problems.,The book’s “Why reactivity?” chapter.
+images/01460.jpg,1460,57,57,"The page recommends a small reproducible example that others can run, and shows partial code for a Shiny app with a numeric selection and a plot.",The book’s section on getting help with Shiny.
+images/02008.jpg,2008,80,80,A split-screen view identifies Nantz as @theRcast and Wickham as @hadleywickham.,Eric Nantz and Hadley Wickham in conversation.
+images/02104.jpg,2104,85,85,Eric Nantz and Hadley Wickham appear side by side. Nantz sits at a microphone in front of a backdrop of R package logos; Wickham sits in front of a bookcase.,Discussing the Shiny package ecosystem.
+images/02353.jpg,2353,98,98,"The split-screen conversation continues, with Nantz on the left and Wickham on the right. Their names and social handles appear below them.",Discussing open publishing and community feedback.
+images/02481.jpg,2481,105,105,The split-screen shows Nantz and Wickham with the handles @theRcast and @hadleywickham displayed beneath their respective names.,Wickham shares how to get in touch.

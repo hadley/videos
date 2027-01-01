@@ -28,8 +28,6 @@
 
 ![The interviewer sits on the right, gesturing toward the guest across a coffee table.](images/00074.jpg)
 
-The interview turns to the guest’s first data analysis.
-
 **Hadley:** That would have been at the University of Auckland, where I did my undergraduate in statistics. I don't remember my first data analysis, but I remember my first R code because I still have some of the files where it's like R code written inside a Word document that I clearly copied and pasted to run it somewhere else. But we didn't really do data analysis in the statistics undergrad, which is a little odd in retrospect.
 
 I think probably it would have been during my PhD when I started to learn more about exploratory data analysis, and I also had an assistantship that was helping PhD students in other departments analyze their data. That's when I was forced to be like, okay, now I've got to take this random PhD student in a random discipline with some data and some questions and think about, how do I use what I know about statistics to answer those?
@@ -66,8 +64,6 @@ I also remember one of Dad's friends at AgResearch in New Zealand was really int
 
 ![Seated on a sofa, the guest gestures with both hands as he talks about a rotating 3D scatter plot.](images/00319.jpg)
 
-The guest recalls an early Excel visualization.
-
 And then, while I was in university, I developed a database for the Northern Regional Health Genetic Health Service, which is one of the health departments that helps people do prenatal screenings and detect genetic anomalies and stuff. And then I completely forgot about that, but then one of my friends graduated from med school, ended up working at the Northern Regional Health Genetic Service like 10 years later, and they were like, “I open it up and it had your name on it,” and they were like, “We're still using your database.”
 
 **Michael Chow:** Yeah, that's fun.
@@ -96,8 +92,6 @@ What that effectively means is there's a lot of freedom. As long as your major a
 
 ![In a wide shot, the guest listens from the sofa while the interviewer gestures from a chair opposite him.](images/00556.jpg)
 
-The interviewer reflects on the origins of the early packages.
-
 ## Joining RStudio and learning C++
 
 **Michael Chow:** I think one thing I'm really curious about is as you transitioned from more academic work and as you rolled out some of these packages and they got adoption, I know in 2012 you joined RStudio, and I'm really curious what that looked like as you had this little system of packages going and made that jump. What was that like?
@@ -111,8 +105,6 @@ Around that time, I guess that was when I started learning C++, and there was so
 **Michael Chow:** I saw you mentioned JJ helped you with C++. Are you saying you're throwing emails at each other, or like?
 
 ![The camera focuses on the guest listening as the interviewer, partly visible in the foreground, asks about JJ’s help.](images/00676.jpg)
-
-The conversation turns to help with C++.
 
 **Hadley:** Yeah, we were chatting. I was reading books and stuff, but he was there whenever I got stuck with something I couldn't understand, whenever I needed to talk something through with someone. He was there, and that was incredible. That was so valuable.
 
@@ -142,8 +134,6 @@ Both Jim and Lionel I had interacted with a bunch on GitHub already, so they fel
 
 ![A wide shot shows two men seated across from each other in a lounge. The long-haired interviewer gestures as the other man listens.](images/00865.jpg)
 
-Discussing how to choose which tools to focus on.
-
 **Hadley:** It was around that time where I had so many R packages that I couldn't work on all of them simultaneously. There's too much context and background knowledge to load up into my brain, and so I started being pretty disciplined about saying I'm only going to focus on this repo for now and I'm going to ignore everything else.
 
 That's obviously going to be bad because you end up in these situations where someone does a cool, useful contribution and it sits there for a year. But I decided I had to do that in order to remain sane and a functioning human and to keep making traction on stuff. Keeping my focus narrow, but regularly switching it between different projects, I think that has been super useful.
@@ -162,8 +152,6 @@ I think the other thing that I took away from that is the importance of having t
 
 ![The man in a white shirt gestures with both hands while talking; the interviewer is blurred in the foreground.](images/01029.jpg)
 
-The value of a trusted team.
-
 I felt the benefit of having a team of people you trust and you work closely with and who can call you out when you're making a mistake in a way that I wouldn't listen to if it was coming from a stranger. That was very important.
 
 ## Developing vctrs and handing over package ownership
@@ -179,8 +167,6 @@ I don't know, we spent a lot of effort on that package.
 I'm still not 100% convinced it was worth it, or maybe we could have found a way to solve the same problem with less effort, but it certainly did force us to think about some of the low-lying invariants about data frames and things where base R is a little bit murky or sloppy. Base R has these recycling rules, which are, when you have vectors of two different lengths, what happens.
 
 ![In a wide shot, the man in white gestures as he speaks, while the interviewer listens from across the room.](images/01164.jpg)
-
-Discussing data frames and recycling rules in R.
 
 We talk about recycling rules like there's one set of recycling rules, but if you look carefully, you can figure out in different functions I've implemented things slightly differently. There are three or four different variations of recycling rules. That was interesting, thinking about that, and that ended up with our own tidyverse recycling rules, where we only ever recycle vectors of length one.
 
@@ -212,8 +198,6 @@ What I'm still hoping to do more of is get into how can you use LLMs as an R pro
 
 ![A close-up shows the long-haired interviewer extending a hand toward the other man, who is blurred in the foreground.](images/01398.jpg)
 
-Asking about using LLMs effectively.
-
 **Hadley:** Not really, I guess. I think it feels to me it's in this stage where I don't have any kind of big cohesive theory in my head of how all the pieces fit together. That means trying stuff out, playing around, figuring out lots of little things that might be useful in the hope that over time that accumulates, and then I'm eventually able to say, “Okay, there's four main ways you're going to find using LLMs useful, and those four ways can be divided up further into these seven subways.”
 
 But no, I have no real sense of what that is yet, which is a totally new thing, which is both exciting and a little scary. What does that mean to be a data scientist today? It's very clearly very different than when I started my career.
@@ -239,8 +223,6 @@ But I think certainly it feels like LLMs give you the ability to be an intermedi
 Because you do have so many books, what do you like about it? Like, what?
 
 ![Two men sit facing each other, with a stack of books on the table between them.](images/01578.jpg)
-
-Two people discuss writing books.
 
 **Hadley:** I don't know, now I'm in the habit of it, and so it's easy to keep going with the habit. I think I do generally like this sort of tidying idea: how do you organize information in a way that makes sense and is elegant and helps people learn it better? I think there's something I find intellectually satisfying about that.
 

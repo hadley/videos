@@ -5,7 +5,12 @@ from editorial import read
 timings = {p.parent.name:p for p in Path("recordings").glob("*/timings.csv")}
 
 
+conversations = {r["url"] for r in read(Path("data/talks.csv"))
+                 if r["type"] in ("interview", "podcast", "discussion") and r["url"]}
+
+
 def apply_review(talk):
+    talk["compact"] = talk.get("source") in conversations
     slug = talk["slug"]
     if slug not in timings:
         return

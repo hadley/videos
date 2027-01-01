@@ -147,10 +147,14 @@ for p in paragraphs:
             continue
         t=int(s["time"])
         alt=s["alt"].replace("[",r"\[").replace("]",r"\]")
-        markdown.extend([f"![{alt}]({s['image']})",s["caption"]])
+        markdown.append(f"![{alt}]({s['image']})")
+        if not talk["compact"]:
+            markdown.append(s["caption"])
         image_root = timings[folder.name].parent if folder.name in timings else folder
         assert (image_root/s["image"]).is_file() and s["alt"] and s["caption"]
-        page.append(f'''<figure id="frame-{t}"><a target="_blank" href="{s['image']}"><img loading="lazy" src="{s['image']}" alt="{html.escape(s['alt'])}"></a><figcaption>{stamp(t)}{html.escape(s['caption'])}</figcaption></figure>''')
+        caption = "" if talk["compact"] else f'<figcaption>{stamp(t)}{html.escape(s["caption"])}</figcaption>'
+        size = ' style="max-width:340px;margin-inline:auto"' if talk["compact"] else ""
+        page.append(f'''<figure id="frame-{t}"{size}><a target="_blank" href="{s['image']}"><img loading="lazy" src="{s['image']}" alt="{html.escape(s['alt'])}"></a>{caption}</figure>''')
 assert len(selected)==sum(x.startswith('<figure') for x in page)
 (output/'decisions.html').write_text('\n'.join(page)+ '</main><script src="../sections.js"></script><script>addContents(document.querySelector("main"),document.querySelector("main>nav:last-of-type"))</script></html>')
 (output/'decisions.md').write_text('\n\n'.join(markdown)+'\n')

@@ -11,11 +11,14 @@ Start with a small batch that tests the gaps in the pilot workflow. Once we know
 | [Batch 2](scripts/second.txt) | 4 | Reviewed. Retained 144 paragraphs and 21 images. |
 | [Batch 3](scripts/third.txt) | 5 | Reviewed. Retained 220 paragraphs and 113 images. |
 | Excluded | 1 | Advanced R is a 51-second book promo. Kept the source and archived the preview locally. |
-| Queued | 49 | Eight manifests grouped by format and duration, totaling 39 h 46 min. |
+| [Batch 4](scripts/batches/04.txt) | 6 | Reviewed. Updated speaker names, trimmed acknowledgments, the cattle discussion and sponsor breaks. Approved 260 px caption-free interview images with desktop wrapping and mobile stacking. |
+| [Batch 5](scripts/batches/05.txt) | 6 | Running locally. See `cache/batch05.log`. |
+| Queued | 37 | Six manifests totaling 28 h 37 min. |
 | Clip on hold | 1 | Graphical inference (2018) is an 18-second musical clip with a plot overlay. Check inclusion separately from the 2013 talk. |
 | Source on hold | 1 | Introducing Gadgets. The 00:12 title card identifies Hadley Wickham and January 2016. The catalog has no reference duration or slides to confirm the Vimeo match. |
-| **Total** | **72** | All raw transcripts present. 20 reviewed readers with 605 images. All 20 passed regression and browser checks. |
+| **Total** | **72** | All raw transcripts present. 26 reviewed readers with 679 images. All 26 passed regression and browser checks. |
 
+- [x] Add [GitHub Pages publishing](.github/workflows/pages.yml) for reviewed manifests. Workflow lint passed and Chromium verified all 20 talks and 605 images locally. Pages uses the shared reader (commit `6014dad`). All 20 talks passed browser comparison with the review reader.
 - [x] Resume five missing Gemini transcripts and check the joins. Corrections are in [chunk-joins.csv](data/reviews/chunk-joins.csv).
 - [x] Add resumable stages, offline readers, local autosave and browser tests (commit `82e9f5f`).
 - [x] Move all recordings to [per-recording directories](recordings/README.md) and track 471 selected frames. All 11 readers passed clean-checkout checks (commit `1cdf546`).
