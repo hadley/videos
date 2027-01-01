@@ -15,7 +15,7 @@ function addContents(root, after) {
     link.href = href
     link.textContent = title
     const time = document.createElement('span')
-    const source = heading.nextElementSibling?.querySelector('.meta a, small a')
+    const source = heading.nextElementSibling?.querySelector('.meta a, .meta span:first-child, small a')
     time.textContent = source?.textContent.replace(' ↗','') || ''
     link.append(time)
     nav.append(link)

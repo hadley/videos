@@ -3,81 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Illustrated transcripts</title>
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;color:#192f2b;background:#f7f8f4;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}
-header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{padding:15px 2.3vw;border-bottom:1px solid #d9dfda;background:#fff}
-header strong{font:25px Georgia;letter-spacing:-.6px}
-button,select,input,textarea{font:14px system-ui;color:inherit;background:white;padding:9px 12px;border:1px solid #ced6cf;border-radius:7px;max-width:100%}
-button,select{cursor:pointer}
-button:hover,select:hover{border-color:#175a48}
-:focus-visible{outline:3px solid #639b89;outline-offset:2px}
-#pick{flex:1;min-width:160px;margin-right:auto;text-overflow:ellipsis}
-#toggle.add{background:#175a48;color:white;border-color:#175a48}
-main{display:grid;grid-template-columns:58% 42%;min-height:0;flex:1}
-section,aside{overflow:auto;overscroll-behavior:contain}
-section{background:#fff;padding:24px max(4%,calc((100% - 690px)/2));border-right:1px solid #dce2dc;overflow-anchor:none}
-aside{padding:24px clamp(16px,2.4vw,42px)}
-h1{font:36px/1.1 Georgia;letter-spacing:-1px;margin:8px 0 16px}
-h2{font:24px Georgia;margin:0 auto 0 0}
-a{color:#175a48;text-decoration:none}
-a:hover{text-decoration:underline}
-img{display:block;width:100%;background:#e9eee9;border-radius:5px}
-article{padding:17px 0 18px;position:relative;overflow-wrap:anywhere}
-.speaker{display:block;color:#175a48;font:600 15px/1.6 system-ui}
-.prose .speaker:not(:first-child){margin-top:16px}
-.prose{font:19px/1.55 Georgia,serif;white-space:pre-wrap}
-code{font-size:.85em;background:#f1f4ef;padding:1px 3px;border-radius:3px}
-.meta,small,figcaption,summary{font:13px/1.4 system-ui;color:#546c62}
-.meta{margin-bottom:8px}
-.meta a,#time{font-variant-numeric:tabular-nums}
-.note{margin-left:auto;background:none;border:0;padding:3px 6px;color:#477164;font-size:13px}
-.note:hover,.noted{background:#eef4ec}
-summary{cursor:pointer;font-weight:600}
-details{padding:12px 14px;background:#f2f5f0;border-radius:8px;margin-bottom:8px}
-textarea{display:block;width:100%;resize:vertical;line-height:1.45;margin-top:6px}
-.editorial{background:#fff9e9;border-color:#e3d5a9}
-figure{margin:18px 0 0}
-figcaption{margin-top:7px;font-size:14px}
-.frame{display:block;padding:0;border:0;width:100%;position:relative;border-radius:6px}
-.frame img{aspect-ratio:16/9;object-fit:contain;background:#11211e}
-.frame:hover{outline:2px solid #90b6a8}
-.frame.active{outline:3px solid #167554;outline-offset:2px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(114px,100%),1fr));gap:10px;margin-top:14px}
-.gallery .frame span{position:absolute;bottom:4px;right:4px;color:white;background:#10241fea;font:11px system-ui;padding:2px 5px;border-radius:4px}
-#full{display:block;margin:16px 0}
-#full img{max-height:36vh;object-fit:contain;background:#14201e}
-#total{margin-left:auto}
-#toggle{margin-left:auto}
-aside label{font-size:14px;font-weight:600}
-aside>label{display:block;margin-top:16px}
-#paragraph{width:75px}
-#navigation button{padding:5px 10px}
-#hint{display:block;margin-top:18px}
-.reading{height:auto}
-.reading main{display:block}
-.reading aside,.reading .review{display:none}
-.reading section{background:transparent;border:0;max-width:708px;margin:auto;padding:26px;overflow:visible}
-.reading .prose{font-size:20px}
-.reading h1{font-size:44px;margin:22px 0}
-.reading .screen{aspect-ratio:4/3;overflow:hidden}
-.reading .screen img{width:188%;transform:translate(-.65%,-14.7%)}
-.reading .screen.table{aspect-ratio:680/320}
-.reading .screen.table img{transform:translate(-.65%,-40%)}
-@media(min-width:920px){.reading .meta{position:absolute;right:103%;white-space:nowrap;top:21px}}
-@media(max-width:1000px){header strong{display:none}header{gap:6px}header button{padding:7px}}
-@media(max-width:760px){
- main{grid-template-columns:100%;grid-template-rows:56% 44%}
- header{padding:8px}#pick{flex-basis:100%;padding:6px}
- header button{font-size:12px;flex:1;white-space:nowrap;padding:6px 3px}
- aside,section{padding:14px}aside{border-top:1px solid #c7d2ca}
- #full img{max-height:20vh}#full{margin:8px 0}h1{font-size:26px}
- .gallery{grid-template-columns:repeat(3,1fr)}.prose{font-size:17px}
- .reading h1{font-size:32px}
-}
-</style>
+<link rel="stylesheet" href="reader.css"><script src="reader.js"></script>
 <link rel="stylesheet" href="zoom.css"><link rel="stylesheet" href="sections.css"><script defer src="zoom.js"></script>
 <header>
 <strong>Illustrated transcripts</strong>
@@ -112,19 +38,10 @@ const $=s=>document.querySelector(s)
 const text=$('#text')
 let talk,shots,current,notes,ordered
 let reading=location.hash==='#read'||location.hash.startsWith('#section-')
-function element(tag,parent,text){
- const node=document.createElement(tag)
- parent.append(node)
- if(text!==undefined)node.textContent=text
- return node
-}
-function stamp(seconds){
- return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
-}
 function sourceLink(seconds){
  const t=Math.floor(seconds)
  if(!talk.source||talk.video.endsWith('.mp3'))return '../../'+talk.video+'#t='+t
- return talk.source.includes('youtube.com')?talk.source+'&t='+t+'s':talk.source+'#t='+t+'s'
+ return publicLink(talk.source,t)
 }
 function reviewKey(){return talk.slug+(talk.edition?':'+talk.edition:'')}
 function persist(changed=true){
@@ -154,22 +71,7 @@ function noteField(parent,key,title){
  }
  return field
 }
-function renderParagraph(p){
- const article=element('article',text)
- article.id='p'+p.number
- const meta=element('div',article)
- meta.className='row meta'
- const time=element('a',meta,stamp(p.start)+' ↗')
- time.href=sourceLink(p.start)
- time.target='_blank'
- const prose=element('div',article)
- prose.className='prose'
- p.text.split('\\\n').forEach(turn=>{
-  const label=turn.match(/^\*\*([^*\n]+):\*\* /)
-  if(label)element('strong',prose,label[1]).className='speaker'
-  turn.slice(label?label[0].length:0).split('`').forEach((part,j)=>j%2?element('code',prose,part):prose.append(part))
- })
- if(!reading){
+function paragraphNotes(article,meta,p){
   element('span',meta,'¶ '+p.number+(!talk.draft&&p.match<.75?' · Check timing':''))
   const button=element('button',meta)
   button.className='note'
@@ -187,25 +89,17 @@ function renderParagraph(p){
   }
   field.addEventListener('input',label)
   label()
- }
- element('div',article).className='images'
 }
 function renderImages(number){
  const parent=$('#p'+number+' .images')
  parent.replaceChildren()
  let gallery
  for(const [i,s] of shots.entries()){
-  if(s.paragraph!==number||(!s.keep&&reading))continue
+  if(s.paragraph!==number)continue
   let target
   if(s.keep){
    const figure=element('figure',parent)
-   if(reading){
-    const link=element('a',figure)
-    link.href=talk.slug+'/'+s.image
-    link.target='_blank'
-    target=element('div',link)
-    if(talk.slug.startsWith('2016-')&&s.time>=30&&s.time<2800)target.className=s.time===1931?'screen table':'screen'
-   }else target=element('button',figure)
+   target=element('button',figure)
    const caption=element('figcaption',figure,s.caption)
    caption.hidden=!s.caption
   }else{
@@ -397,12 +291,7 @@ function load(){
 
   element('small',row).id='total'
  }
- for(const p of talk.paras){
-  if(p.heading)element('h2',text,p.heading).id=(reading?'section-':'review-section-')+p.number
-  renderParagraph(p)
-  renderImages(p.number)
- }
- addContents(text,text.querySelector('h1'))
+ renderTranscript(text,talk,shots,sourceLink,talk.slug+'/',reading?null:{paragraphNotes,renderImages})
  orderFrames()
  text.scrollTop=0
  $('aside').scrollTop=0

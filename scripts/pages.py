@@ -1,11 +1,11 @@
 """Build standalone illustrated transcripts in a new directory."""
 from html import escape
 from pathlib import Path
-import re
+import json
 import shutil
 import sys
 
-from markdown_it import MarkdownIt
+from reviewed import apply_review, timings
 
 from editorial import read
 from publication import reviewed
@@ -35,7 +35,8 @@ time {{display: block}}
 
 def build(out):
     out.mkdir(parents=True)
-    md = MarkdownIt("commonmark", {"html": False})
+    for asset in ("reader.css", "reader.js", "zoom.css", "zoom.js", "sections.css", "sections.js"):
+        shutil.copyfile(Path("site/pilot") / asset, out / asset)
     rows = {Path(r["media"]).stem: r for r in read(Path("recordings/index.csv"))}
     links = []
     for slug in sorted(reviewed, key=lambda s: (rows[s]["date"], s), reverse=True):
@@ -43,24 +44,42 @@ def build(out):
         title = row["title"]
         date = escape(row["date"])
         links.append(f'<li><time>{date}</time><a href="{slug}/">{escape(title)}</a></li>')
-        nav = '<nav><a href="../">All talks</a> · ' + date
-        if row["url"].startswith(("https://", "http://")):
-            nav += f' · <a href="{escape(row["url"])}">Watch video</a>'
-        source = Path("recordings") / slug
-        tokens = md.parse((source / "README.md").read_text())
+        if slug not in timings:
+            raise ValueError(f"Missing reviewed timings for {slug}")
+        source = row["url"] if row["url"].startswith(("https://", "http://")) else ""
+        talk = dict(slug=slug, source=source, paras=[], shots=[])
+        apply_review(talk)
         target = out / slug
         target.mkdir()
-        page(target, title, nav + "</nav>" + md.renderer.render(tokens, md.options, {})
-             + '<footer><a href="../">All talks</a></footer>')
-        for token in tokens:
-            for child in token.children or []:
-                if child.type != "image":
-                    continue
-                src = child.attrGet("src")
-                if not re.fullmatch(r"images/\d+\.jpg", src):
-                    raise ValueError(f"Unexpected image in {slug}: {src}")
-                (target / "images").mkdir(exist_ok=True)
-                shutil.copyfile(source / src, target / src)
+        for shot in talk["shots"]:
+            image = Path("recordings") / slug / shot["image"]
+            (target / "images").mkdir(exist_ok=True)
+            shutil.copyfile(image, target / shot["image"])
+        (target / "talk.js").write_text("const recording = " + json.dumps(talk) + ";\n")
+        watch = f'<a href="{escape(source)}">Original recording ↗</a>' if source else ""
+        (target / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(talk["title"])} · Hadley Wickham</title>
+<link rel="stylesheet" href="../reader.css">
+<link rel="stylesheet" href="../zoom.css">
+<link rel="stylesheet" href="../sections.css">
+<body class="reading">
+<header><strong><a href="../">Illustrated transcripts</a></strong><time>{date}</time>{watch}</header>
+<main><section id="text" aria-label="Transcript"></section></main>
+<script src="../reader.js"></script>
+<script src="../sections.js"></script>
+<script src="../zoom.js"></script>
+<script src="talk.js"></script>
+<script>
+const root=document.querySelector('#text')
+element('h1',root,recording.title)
+renderTranscript(root,recording,recording.shots,t=>publicLink(recording.source,t),'')
+document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script>
+</body></html>
+""")
     page_index = "<nav>Hadley Wickham</nav><h1>Illustrated transcripts</h1>"
     page(out, "Illustrated transcripts", page_index + "<ul>" + "".join(links) + "</ul>")
 
