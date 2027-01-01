@@ -296,8 +296,9 @@ function load(){
  orderFrames()
  text.scrollTop=0
  $('aside').scrollTop=0
- $('#paragraph').min=talk.paras[0].number
- $('#paragraph').max=talk.paras.at(-1).number
+ const ids=talk.paras.map(p=>p.number)
+ $('#paragraph').min=Math.min(...ids)
+ $('#paragraph').max=Math.max(...ids)
  persist(false)
  const key=reviewKey()
  const hasEdits=localStorage.getItem('selection-edits:'+key)!=='{}'||Object.values(notes).some(v=>v.trim())

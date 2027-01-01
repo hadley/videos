@@ -1,0 +1,23 @@
+image,time,paragraph,anchor,alt,caption
+images/00204.jpg,204,4,4,Wickham appears on camera in front of a bookshelf while discussing support for multiple R versions.,Hadley Wickham discusses R7 adoption.
+images/00291.jpg,291,7,7,Wickham speaks on camera; no code or slides are shown.,Wickham discusses the cost of generic functions.
+images/00373.jpg,373,11,11,"Seated in front of the bookshelf, Wickham holds a hand near his chin.",Wickham discusses possible updates to Advanced R.
+images/00479.jpg,479,16,16,Wickham appears on camera as he explains why lubridate uses S4 and might try R7.,Wickham discusses S4 and R7 in lubridate.
+images/00629.jpg,629,22,22,"Jon, identified on screen as jonthegeek, wears headphones and an orange-and-blue bow tie. Bookshelves and artwork are behind him.",Jon Harmon asks who should learn object-oriented programming.
+images/00824.jpg,824,31,31,"Jon speaks from the same room, seated in front of bookshelves beneath a print of The Starry Night.",Jon asks about chapters left out of Advanced R.
+images/01066.jpg,1066,41,41,"Hadley appears on camera wearing earbuds, with bookshelves and framed pictures behind him.",Hadley Wickham explains tidyr’s convention for existing column names.
+images/01142.jpg,1142,44,44,"Hadley continues speaking from the same room, seated in front of the bookshelves.",Hadley discusses the future of purrr-style anonymous functions.
+images/01282.jpg,1282,50,50,Wickham appears on camera in front of a bookshelf; no code is displayed.,Hadley Wickham discusses embracing in tidyverse functions.
+images/01685.jpg,1685,63,63,"Harmon, wearing headphones and an orange-and-blue bow tie, appears on camera. The book itself is not shown.",Jon Harmon identifies the book being discussed.
+images/01699.jpg,1699,64,64,Harmon appears on camera with bookshelves and a starry-night painting behind him; no documentation is displayed.,Harmon introduces a question about ggplot2 documentation.
+images/01972.jpg,1972,75,75,"Wickham appears on camera, seated in front of a bookshelf; no search results are shown.",Wickham reflects on searching for R-related material.
+images/01986.jpg,1986,76,76,"Harmon wears headphones and an orange-and-blue bow tie, seated in front of bookshelves and a Starry Night print.",Jon Harmon asks about beginner-friendly S3 and S4 examples.
+images/02178.jpg,2178,83,83,Wickham appears on camera in front of a cubby bookshelf filled with books and colorful objects.,Hadley Wickham discusses areas where R is growing.
+images/02425.jpg,2425,91,91,Wickham leans forward in front of the same bookshelf.,Wickham describes alternating between large projects and smaller releases.
+images/02439.jpg,2439,92,92,"Harmon sits with his arms crossed, wearing headphones and a bow tie.",Harmon asks how new contributors can find good first issues.
+images/02798.jpg,2798,108,108,Wickham speaks from a room with bookshelves behind him; no code or examples are shown.,Hadley Wickham discusses datetime ambiguity.
+images/02852.jpg,2852,110,110,"Harmon wears headphones and an orange-and-blue bow tie, with bookshelves and artwork behind him.",Jon Harmon introduces a question about debugging pipes.
+images/02914.jpg,2914,113,113,Harmon appears on camera; the data browser is not shown.,Harmon reads a question about RStudio’s data browser.
+images/03066.jpg,3066,120,120,Wickham speaks on camera in front of his bookshelves.,Wickham cautions against automating too early.
+images/03326.jpg,3326,134,134,"Harmon wears headphones and an orange-and-blue bow tie, seated in front of bookshelves and framed art.",Jon Harmon on camera.
+images/03363.jpg,3363,138,138,Wickham sits in front of shelves filled with books and objects. The monitor and laptop stands he mentions are not visible.,Hadley Wickham discusses refreshing his office.

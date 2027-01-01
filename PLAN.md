@@ -12,11 +12,11 @@ Start with a small batch that tests the gaps in the pilot workflow. Once we know
 | [Batch 3](scripts/third.txt) | 5 | Reviewed. Retained 220 paragraphs and 113 images. |
 | Excluded | 1 | Advanced R is a 51-second book promo. Kept the source and archived the preview locally. |
 | [Batch 4](scripts/batches/04.txt) | 6 | Reviewed. Updated speaker names, trimmed acknowledgments, the cattle discussion and sponsor breaks. Approved 260 px caption-free interview images with desktop wrapping and mobile stacking. |
-| [Batch 5](scripts/batches/05.txt) | 6 | All six previews built after retrying three API failures. Awaiting review. |
+| [Batch 5](scripts/batches/05.txt) | 6 | Applied review notes and restored five openings. All six revised readers passed browser checks with 806 paragraphs and 95 images. Cuts approved. Show all changes expanded by default in future reviews, side by side, with Before on the left and After on the right. |
 | Queued | 37 | Six manifests totaling 28 h 37 min. |
 | Clip on hold | 1 | Graphical inference (2018) is an 18-second musical clip with a plot overlay. Check inclusion separately from the 2013 talk. |
 | Source on hold | 1 | Introducing Gadgets. The 00:12 title card identifies Hadley Wickham and January 2016. The catalog has no reference duration or slides to confirm the Vimeo match. |
-| **Total** | **72** | All raw transcripts present. 26 reviewed readers with 679 images. All 26 passed regression and browser checks. |
+| **Total** | **72** | All raw transcripts present. 32 reviewed readers with 774 images. All 32 passed regression and browser checks. |
 
 - [x] Add [GitHub Pages publishing](.github/workflows/pages.yml) for reviewed manifests. Workflow lint passed and Chromium verified all 20 talks and 605 images locally. Pages uses the shared reader (commit `6014dad`). All 20 talks passed browser comparison with the review reader.
 - [x] Resume five missing Gemini transcripts and check the joins. Corrections are in [chunk-joins.csv](data/reviews/chunk-joins.csv).
