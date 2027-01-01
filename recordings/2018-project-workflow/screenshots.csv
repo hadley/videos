@@ -1,0 +1,5 @@
+image,time,paragraph,anchor,alt,caption
+images/00062.jpg,62,4,4,"The query “tidyr” returns tidyr.Rproj as the highlighted first result, above a Keynote file.",Finding the tidyr project with Alfred.
+images/00074.jpg,74,5,5,"Over the open tidyr project in RStudio, Alfred shows results for “dply,” with dplyr.Rproj highlighted at the top.",Searching for the dplyr project.
+images/00109.jpg,109,7,7,The preferences window shows file-search options and a search-scope list. The pointer is over the Advanced button for additional file types.,Alfred’s default results preferences.
+images/00135.jpg,135,7,8,"In Alfred Preferences, the file-type list contains a Keynote Presentation entry and a second entry shown as a long identifier. The dialog says files can be dropped in to add their types to the default results.",Alfred’s user-defined file types

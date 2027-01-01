@@ -1,0 +1,11 @@
+image,time,paragraph,anchor,alt,caption
+images/00014.jpg,14,1,1,The slide identifies ggplot2 as a package built on S7 since ggplot2 4.0.0.,S7 in production
+images/00018.jpg,18,2,2,The code defines Dog with a character name property and a numeric age property. An outline drawing of a dog illustrates the class as a definition without data.,Defining a Dog class
+images/00023.jpg,23,2,2,"The code creates a Dog named Lola with age 11, then uses @ to change her age to 12. A colored dog illustration represents the object.",Creating and updating an object
+images/00029.jpg,29,2,2,"Assigning the text ""twelve"" to Lola's age produces an error: age must be an integer or double, not a character.",Property validation
+images/00033.jpg,33,3,3,"The speak generic has separate methods for Dog and Cat, returning ""Woof"" and ""Meow"" respectively.",Defining methods for a generic
+images/00037.jpg,37,3,3,"speak(lola) returns ""Woof"", while speak(fluffy) returns ""Meow"".",Calling the speak generic
+images/00042.jpg,42,3,3,"A diagram shows Dog and Cat inheriting from Pet. A describe method for Pet lets describe(lola) return ""Lola is 11 years old"".",Inheritance from a shared parent
+images/00049.jpg,49,4,4,"The slide contrasts an S3 class label with an S7 class definition. class(lola) returns both ""Dog"" and ""S7_object"".",S7 compared with S3
+images/00055.jpg,55,4,4,"The slide replaces crossed-out S4 features—multiple inheritance, distance-based dispatch, and a clean break from S3—with single inheritance, simple dispatch, and compatibility with S3.",S7 compared with S4
+images/00060.jpg,60,5,5,"The slide shows the command install.packages(""S7"") and directs viewers to the S7 basics article at rconsortium.github.io/S7.",Getting started with S7
