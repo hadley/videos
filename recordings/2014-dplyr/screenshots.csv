@@ -1,0 +1,19 @@
+image,time,paragraph,anchor,alt,caption
+images/00026.jpg,26,1,1,Overlapping circles show thinking and precise description on the cognitive side; a person passing in front obscures part of the diagram.,A diagram introduces data analysis bottlenecks.
+images/00032.jpg,32,2,2,"A Venn diagram places “Think it” on the cognitive side and “Do it” on the computational side, with “Describe it (precisely)” in the overlap.",Cognitive and computational bottlenecks.
+images/00091.jpg,91,5,5,"The slide lists filter for matching rows, select for choosing columns, arrange for reordering rows, mutate for adding variables, and summarise for reducing variables to values.",Five dplyr verbs.
+images/00146.jpg,146,7,7,"The slide lists left join as all X plus matching Y, inner join as matching X and Y, semi-join as X rows with a match in Y, and anti-join as X rows without a match in Y.",Four types of joins
+images/00223.jpg,223,9,9,"The symbol %>% fills the slide, introducing the first influence on dplyr’s design.",The pipe operator
+images/00260.jpg,260,10,10,A Venn diagram places “Describe it (precisely)” at the overlap between the cognitive task “Think it” and the computational task “Do it.”,From thinking to computing
+images/00288.jpg,288,11,11,"Code pipes flights through filtering, grouping by date and hour, and summarising mean departure delay and count, then retains groups with more than 10 observations.",A dplyr pipeline for flight delays
+images/00314.jpg,314,12,12,"The same operations are nested inside one another: flights and the first filter appear deepest, while the final filter and its n > 10 argument are separated by the intervening code.",Flight-delay calculation without pipes
+images/00337.jpg,337,13,13,"The code filters out missing departure delays, groups flights by date and hour, calculates mean delay and count, then keeps groups with more than 10 flights.",A dplyr pipeline calculates hourly flight delays.
+images/00350.jpg,350,14,14,The slide says pipelines make data-analysis languages easier to build and compares them to method chaining in JavaScript or Python. It notes that functions can participate when their output matches the type of their first input.,Slide on implications of piping.
+images/00389.jpg,389,15,15,"An arrow leads from Tidy, labeled tidyr, to Transform, labeled dplyr. Transform is also linked to visualization and modeling, whose labels are partly cropped.",A diagram of data-analysis operations.
+images/00420.jpg,420,16,16,A Venn diagram places “Describe it (precisely)” between the cognitive task “Think it” and the computational task “Do it (fast).”,Cognitive and computational work
+images/00438.jpg,438,16,16,"The slide says Rcpp helps connect high-performance code to R, and that dplyr uses it to achieve performance competitive with data.table.",Implications of Rcpp for dplyr
+images/00470.jpg,470,17,17,"Three code examples use dplyr, plyr, and data.table to calculate each player's mean at-bats and number of records.",Code for a performance benchmark
+images/00477.jpg,477,18,18,The dplyr example groups by playerID and summarizes mean AB and the number of observations; the plyr and data.table examples perform the same calculation.,Grouping and summarizing batting data
+images/00585.jpg,585,22,22,"The pipeline filters flights, groups them by date and hour, calculates mean departure delay and counts, then retains groups with more than 10 observations. The generated SQL uses a nested query to perform the equivalent operations.",A dplyr pipeline and its SQL translation.
+images/00639.jpg,639,24,24,"The outputs quote column names and translate R’s 1 and 1L to SQL’s 1.0 and 1, respectively. Destination comparisons are translated using OR and IN.",Examples of translating R expressions to SQL.
+images/00757.jpg,757,30,30,"The slide lists more remote data sources, more disciplined non-standard evaluation, easier self joins, and bug fixes.",Plans for dplyr 0.3 and beyond.

@@ -1,0 +1,22 @@
+image,time,paragraph,anchor,alt,caption
+images/00041.jpg,41,2,2,The slide pairs a list of ingredients and quantities with detailed instructions for mixing and baking the cupcakes.,Vanilla cupcake recipe from the Hummingbird Bakery Cookbook.
+images/00120.jpg,120,7,7,"The recipe closely resembles the vanilla version. Cocoa powder, its addition to the mixing instructions, and the changed flour quantity are highlighted in red.",Chocolate cupcake recipe.
+images/00181.jpg,181,11,11,"The recipe lists flour, sugar and butter in grams, milk in millilitres, and the oven temperature in Celsius, alongside detailed mixing and baking instructions.",Converting the vanilla cupcake recipe’s units
+images/00189.jpg,189,12,12,"The detailed directions are reduced to a few lines: beat the dry ingredients and butter until sandy, mix in the wet ingredients, and bake for 20–25 minutes at 170°C.",Shortening the recipe using baking knowledge
+images/00245.jpg,245,15,15,"Flour, sugar and baking powder are colored to match “dry ingredients” in the instructions; milk, egg and vanilla match “wet ingredients.” Butter remains separate.",Grouping ingredients as variables
+images/00251.jpg,251,15,15,"The slide uses the color-coded dry and wet ingredient groups in the mixing directions, allowing the same instructions to be applied to different ingredient lists.",The generalized vanilla cupcake recipe
+images/00257.jpg,257,15,15,"The slide separates one set of mixing and baking instructions from two ingredient lists, allowing both recipes to fit on one page.",Shared instructions for vanilla and chocolate cupcakes.
+images/00269.jpg,269,16,16,The vanilla recipe uses 120 g flour; the chocolate recipe uses 100 g flour and 20 g cocoa. The other listed ingredients match.,Comparing vanilla and chocolate cupcake ingredients.
+images/00294.jpg,294,18,18,"A table arranges vanilla, chocolate, lemon and red velvet recipes in rows, with columns for common ingredients and extras.",Cupcake recipes presented as data.
+images/00317.jpg,317,19,19,"The vanilla and lemon rows have the same amounts of flour, baking powder, sugar, butter and egg. Their extras differ: vanilla versus lemon zest.",Comparing vanilla and lemon cupcakes.
+images/00370.jpg,370,22,22,Both loops allocate an output vector and iterate over the columns of mtcars. One stores column means; the other stores medians. Both omit missing values.,Comparing two R for loops.
+images/00451.jpg,451,26,26,The script defines x as a vector of three numbers and begins a seq_along expression; no result for it is shown yet.,Setting up a seq_along demonstration in RStudio.
+images/00476.jpg,476,27,27,"The console shows seq_along returning 1, 2 for a two-element vector and 1 for a one-element vector. For the two-element vector, 1:length(x) also returns 1, 2.",Testing sequences for shorter vectors.
+images/00494.jpg,494,28,28,"With x set to c(), seq_along(x) returns integer(0), while 1:length(x) returns 1, 0.",Comparing sequences for an empty vector.
+images/00560.jpg,560,31,31,"The function names mean and median are bolded amid otherwise similar loop code, making the small difference between the actions visible.",The actions within the loops are highlighted.
+images/00572.jpg,572,31,31,"Two short purrr calls use map_dbl on mtcars, with mean and median highlighted as the differing function arguments.",Functional programming emphasises the actions.
+images/00607.jpg,607,33,33,"The function allocates a double vector, loops over its indices, applies the supplied function f to each input element, and returns the output. A note says the actual implementation is a little different.",A simplified implementation of map_dbl.
+images/00666.jpg,666,35,35,"The code for map_int creates an integer vector, applies f to each element of x, and stores the results in the vector.",An integer-output mapping function.
+images/00672.jpg,672,35,35,"The code for map stores each application of f in a list, allowing more general outputs. A note says this is the same as lapply().",A list-output mapping function.
+images/00706.jpg,706,36,36,The map2 loop applies f to corresponding elements of x and y and stores each result in a list.,Mapping over two inputs.
+images/00725.jpg,725,37,37,"A list contains mean, median, and sd. Nested map calls apply each function to the columns of mtcars.",Treating functions as data.

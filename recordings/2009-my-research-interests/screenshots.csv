@@ -1,0 +1,7 @@
+image,time,paragraph,anchor,alt,caption
+images/00044.jpg,44,3,3,"The slide highlights statistical graphics and visualization alongside data preparation, manipulation, and cleaning before modeling.",Wickham outlines his research interests.
+images/00105.jpg,105,6,6,"Small line charts are arranged by location. Most are nearly flat, while a few show sharp jumps or oscillations.",Ozone time series plotted on a map of the Americas.
+images/00267.jpg,267,13,13,Small histograms plot density against gallons per hundred miles from 1978 to 2007. The distributions do not show an obvious shift to lower consumption over time; the speaker’s video obscures some panels.,Fuel consumption histograms by year
+images/00306.jpg,306,14,14,The slide asks how to turn an imagined plot into a graphic and which plots to create. It also highlights the need for tools to understand and critique complex models.,Research questions in graphics and modeling
+images/00379.jpg,379,17,17,"The statistical computing and graphics course emphasizes R, graphics, large data and communication. Past projects include blackjack simulations and analysis of baseball player performance over 100 years.",Teaching STAT 405
+images/00478.jpg,478,21,21,The slide lists http://had.co.nz/ and hadley@rice.edu. The speaker appears in a small video inset at the lower left.,Closing slide with contact information.
