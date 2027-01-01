@@ -1,4 +1,3 @@
-.home, .byline {font: 600 16px system-ui; color: #175a48}
 .reading h1 {margin-bottom: 12px; text-wrap: balance; overflow-wrap: anywhere}
 .eyebrow {
  color: #286453;
@@ -10,14 +9,19 @@
 }
 .talk-title {position: relative; margin-top: 22px}
 .talk-title h1 {margin-top: 0}
-.home {display: inline-block; margin-bottom: 20px; font-size: 14px}
+.home {
+ display: grid; place-items: center; width: 44px; height: 44px;
+ margin: -12px 0 8px -12px; border-radius: 50%;
+}
+.home:hover, .home:focus-visible {background: #e4f0e9}
 @media(min-width: 960px){
- .home {position: absolute; right: calc(100% + 24px); top: 15px; white-space: nowrap}
+ .home {position: absolute; right: calc(100% + 12px); top: 15px}
  .talk-title:has(.eyebrow) .home {top: 41px}
 }
 .details {color: #49635a; font: 15px/1.55 system-ui; overflow-wrap: anywhere}
-.format, .times {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px}
-.format span {flex: 1 1 12em}
+.times {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px}
+.credit {color: #49635a; font: 17px/1.4 Georgia, serif; letter-spacing: normal}
+h1 .credit {font-size: .65em}
 .badge {
  display: inline-block;
  border: 1px solid #bbd7cb;
@@ -27,15 +31,15 @@
  padding: 3px 11px;
  font: 600 13px/1.35 system-ui;
 }
-.badge:hover, .badge:focus-visible {background: #175a48; color: white; border-color: #175a48; text-decoration: none}
-.original, .show-all {
+a.badge:hover, a.badge:focus-visible {background: #175a48; color: white; border-color: #175a48; text-decoration: none}
+.original {
  display: block;
  width: fit-content;
  margin-top: 7px;
  text-decoration: underline;
  text-underline-offset: 3px;
 }
-.original:hover, .show-all:hover {color: #102e24}
+.original:hover {color: #102e24}
 #text > .details {margin-bottom: 24px}
 .times {
  color: #49635a;
@@ -56,13 +60,14 @@
 }
 .catalog ul {list-style: none; padding: 0; margin: 32px 0}
 .catalog li {
- display: flex;
- align-items: center;
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 28%;
+ align-items: start;
  gap: 24px;
  padding: 22px 0;
  border-top: 1px solid #c6d7cf;
 }
-.summary {flex: 1; min-width: 0}
+.summary {position: relative; min-width: 0}
 .catalog .eyebrow {font-size: 13px}
 .catalog .title {
  font: 21px/1.35 Georgia, serif;
@@ -73,29 +78,29 @@
  overflow-wrap: anywhere;
 }
 .catalog .title:hover {text-decoration-thickness: 2px}
-.catalog .details {margin-top: 10px}
-.preview {flex: none; width: 28%}
+.catalog .original {margin-top: 10px; font-size: 14px}
+@media(min-width: 601px){
+ .catalog li:not(:has(.preview))::after {content: ""; aspect-ratio: 16 / 9; width: 100%}
+}
 .preview img {aspect-ratio: 16 / 9; object-fit: contain; box-shadow: 0 0 0 1px #192f2b1a}
 .preview:hover img {box-shadow: 0 0 0 2px #286453}
-.entry {position: relative}
 @media(min-width: 920px){
+ .summary {min-height: 84px}
+ .summary:has(.eyebrow) .times {top: -1px}
  .entry .times {
   position: absolute;
   right: calc(100% + 24px);
   top: 4px;
   flex-direction: column;
   align-items: end;
-  gap: 3px;
+  gap: 8px;
   white-space: nowrap;
  }
 }
 @media(max-width: 600px){
- .catalog li {flex-direction: column; gap: 16px}
+ .catalog li {display: flex; flex-direction: column; align-items: center; gap: 16px}
  .summary {width: 100%}
  .preview {width: min(100%, 260px)}
  .catalog .title {font-size: 20px}
  .details {font-size: 14px}
 }
-/* A format link omits the originating recording unless it is the only entry. */
-.catalog li:target:not(:only-child), .show-all {display: none}
-.catalog:has(li:target:not(:only-child)) .show-all {display: block}

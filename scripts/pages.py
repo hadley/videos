@@ -15,6 +15,13 @@ from reviewed import apply_review, timings
 SITE_TITLE = "Hadley Wickham’s Talks & Interviews"
 
 
+HOME_LINK = """<a class="home" href="../" aria-label="Home" title="Home">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>
+</svg></a>"""
+
+
 @dataclass
 class Entry:
     slug: str
@@ -31,23 +38,28 @@ class Entry:
     def eyebrow(self):
         return f'<div class="eyebrow">{escape(self.event)}</div>' if self.event else ""
 
-    def times(self):
+    @property
+    def credit(self):
+        return f' <span class="credit">with&nbsp;{escape(self.participants)}</span>' if self.participants else ""
+
+    def times(self, root, current_kind=None):
+        badge = (f'<a class="badge" href="{root}{self.kind}s/" '
+                 f'aria-label="Browse {self.kind}s">{self.kind.capitalize()}</a>')
+        if self.kind == current_kind:
+            badge = f'<span class="badge">{self.kind.capitalize()}</span>'
         minutes, seconds = divmod(self.seconds, 60)
         hours, minutes = divmod(minutes, 60)
         runtime = f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
         return (f'<div class="times"><time datetime="{escape(self.date)}">{escape(self.date)}</time>'
-                f'<time class="duration" title="Duration" datetime="PT{self.seconds}S">{runtime}</time></div>')
+                f'<time class="duration" title="Duration" datetime="PT{self.seconds}S">{runtime}</time>{badge}</div>')
 
-    def details(self, root, *, transcript=False):
-        badge = (f'<a class="badge" href="{root}{self.kind}s/#except-{self.slug}" '
-                 f'aria-label="Browse {self.kind}s">{self.kind.capitalize()}</a>')
-        people = f'<span>With {escape(self.participants)}</span>' if self.participants else ""
-        original = (f'<a class="original" href="{escape(self.source)}">Original recording ↗</a>'
-                    if self.source else "")
-        return (f'<div class="details">{self.times() if transcript else ""}'
-                f'<div class="format">{badge}{people}</div>{original}</div>')
+    @property
+    def original(self):
+        if not self.source:
+            return ""
+        return f'<a class="original" href="{escape(self.source)}">Original recording ↗</a>'
 
-    def listing(self, root):
+    def listing(self, root, current_kind):
         url = f"{root}{self.slug}/"
         preview = ""
         if self.shot:
@@ -55,24 +67,22 @@ class Entry:
             alt = escape(self.shot["alt"])
             preview = (f'<a class="preview" href="{url}" aria-label="Read {escape(self.title)}">'
                        f'<img loading="lazy" src="{url}{image}" alt="{alt}"></a>')
-        return f"""<li id="except-{self.slug}">
+        return f"""<li>
 <div class="summary">{self.eyebrow}
-<div class="entry">{self.times()}<a class="title" href="{url}">{escape(self.title)}</a></div>
-{self.details(root)}</div>{preview}
+<div class="entry">{self.times(root, current_kind)}<a class="title" href="{url}">{escape(self.title)}</a>{self.credit}</div>
+{self.original}</div>{preview}
 </li>"""
 
 
 def write_catalog(out, entries, kind=None):
     root = "../" if kind else ""
     title = f"{kind.capitalize()}s" if kind else SITE_TITLE
-    byline = '<div class="byline">Illustrated transcripts</div>'
-    show_all = ""
+    heading = f'<h1>{title}</h1>'
     if kind:
         out = out / f"{kind}s"
         out.mkdir()
-        byline = '<a class="byline" href="../">← Back to home</a>'
-        show_all = f'<a class="show-all" href="./">Show all {len(entries)} {kind}s</a>'
-    links = "\n".join(entry.listing(root) for entry in entries)
+        heading = f'<div class="talk-title">{HOME_LINK}<h1>{title}</h1></div>'
+    links = "\n".join(entry.listing(root, kind) for entry in entries)
     (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -82,9 +92,7 @@ def write_catalog(out, entries, kind=None):
 <link rel="stylesheet" href="{root}pages.css">
 <body class="reading">
 <main><section class="catalog">
-{byline}
-<h1>{title}</h1>
-{show_all}
+{heading}
 <ul>{links}</ul>
 </section></main></body></html>
 """)
@@ -109,10 +117,10 @@ def write_transcript(target, entry, talk):
 <body class="reading">
 <main><section id="text" aria-label="Transcript">
 <div class="talk-title">
-<a class="home" href="../">← Back to home</a>
-{entry.eyebrow}<h1>{escape(entry.title)}</h1>
+{HOME_LINK}
+{entry.eyebrow}<h1>{escape(entry.title)}{entry.credit}</h1>
 </div>
-{entry.details("../", transcript=True)}
+<div class="details">{entry.times("../")}{entry.original}</div>
 </section></main>
 <script src="../reader.js"></script>
 <script src="../sections.js"></script>

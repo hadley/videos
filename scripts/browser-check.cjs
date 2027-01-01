@@ -44,7 +44,7 @@ for(const slug of fs.readFileSync(process.argv[2]||'scripts/regression.txt','utf
  const entry=site && entries.find(e=>e.url===new URL(slug+'/',site).href)
  if(site){
   const snapshot=()=>Array.from(document.querySelectorAll('#text h1,#text h2,.prose,figcaption,figure img,.meta,.contents a'),node=>[
-   node.tagName,node.id,node.textContent.replace(' ↗',''),node.alt,node.src?.split('/').pop(),getComputedStyle(node).font
+   node.tagName,node.id,(node.matches('h1')?node.firstChild.textContent.trimEnd():node.textContent).replace(' ↗',''),node.alt,node.src?.split('/').pop(),getComputedStyle(node).font
   ])
   const expected=await page.evaluate(snapshot)
   assert(entry,slug)
@@ -79,10 +79,11 @@ for(const slug of fs.readFileSync(process.argv[2]||'scripts/regression.txt','utf
   badge.pathname+='index.html' // Directory URLs need an explicit filename under file://.
   await page.goto(badge.href)
   const format=entries.filter(e=>e.format===entry.format)
-  const others=format.filter(e=>e.url!==entry.url)
+  assert.equal(entry.badge,new URL(entry.format.toLowerCase()+'s/',site).href)
   const visible=await page.locator('.title:visible').evaluateAll(links=>links.map(a=>a.href))
-  assert.deepStrictEqual(visible,(others.length?others:format).map(e=>e.url),slug)
-  assert.equal(await page.locator('.show-all').isVisible(),others.length>0)
+  assert.deepStrictEqual(visible,format.map(e=>e.url),slug)
+  assert.equal(await page.locator('.show-all, a.badge').count(),0)
+  assert.equal(await page.locator('span.badge').count(),format.length)
  }
  console.log('PASS',slug)
 }
